@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nexus · Citas de venta para logística</title>
+<meta name="description" content="Más de 15 años generando citas de venta para empresas de logística. 5 citas garantizadas al mes. Primer mes garantizado o te devolvemos tu dinero.">
+<meta property="og:title" content="Nexus · Citas de venta para logística">
+<meta property="og:description" content="5 citas garantizadas al mes para paqueterías, transportistas y operadores logísticos de todo México.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sales-energy landing for logistics. Warm orange CTA on trusted navy; illustrated scenes of trucks, boxes and calendars. */
+:root{
+  --bg:#FFF9F4; --surface:#FFFFFF; --ink:#13233F; --muted:#5B6880; --line:#EADFD6;
+  --orange:#FF6A1A; --orange-ink:#FFFFFF; --sun:#FFC23D; --mint:#13A887; --navy:#13233F; --navy-fg:#FFF6EE; --navy-muted:#B7C1D3;
+  --soft:#FFE9DA;
+  --f-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1626; --surface:#162238; --ink:#F3F5F9; --muted:#A7B2C6; --line:#25344F;
+  --orange:#FF7B33; --orange-ink:#1A0A00; --sun:#FFD066; --mint:#3DD3B0; --navy:#091120; --navy-fg:#FFF6EE; --navy-muted:#A7B2C6; --soft:#2A2330; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --surface:#162238; --ink:#F3F5F9; --muted:#A7B2C6; --line:#25344F;
+  --orange:#FF7B33; --orange-ink:#1A0A00; --sun:#FFD066; --mint:#3DD3B0; --navy:#091120; --navy-fg:#FFF6EE; --navy-muted:#A7B2C6; --soft:#2A2330; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--navy)}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.04;text-wrap:balance;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.5rem,6vw,4.6rem);font-weight:800}
+h2{font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:750}
+h3{font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:600 .8rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.lead{font-size:1.2rem;max-width:58ch;color:var(--muted)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.ph{font-family:var(--f-mono);font-size:.85em;border:1.5px dashed currentColor;padding:0 .35em;border-radius:4px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 1.02rem/1 var(--f-body);padding:16px 24px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-orange{background:var(--orange);color:var(--orange-ink);box-shadow:0 8px 24px -10px var(--orange)}
+.btn-line{background:transparent;color:inherit;border:2px solid currentColor}
+.btn-sm{padding:11px 16px;font-size:.92rem}
+
+/* Header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);color:var(--navy-fg)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy-fg)}
+.logo b{font:800 1.4rem/1 var(--f-display);letter-spacing:.06em}
+.logo small{display:block;font:600 .62rem/1 var(--f-mono);letter-spacing:.14em;color:var(--sun);margin-top:4px}
+nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+nav a:not(.btn){text-decoration:none;padding:8px 12px;font-weight:500;font-size:.95rem;color:var(--navy-muted)}
+nav a:not(.btn):hover{color:var(--navy-fg)}
+
+/* Hero */
+.hero{background:var(--navy);color:var(--navy-fg);overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-block:56px 72px}
+.hero .lead{color:var(--navy-muted)}
+.hero-copy{display:grid;gap:24px;min-width:0}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.guarantee-pill{display:inline-flex;gap:10px;align-items:center;background:rgba(255,194,61,.14);border:1px solid rgba(255,194,61,.45);color:var(--sun);padding:10px 14px;border-radius:12px;font-weight:600;font-size:.95rem;justify-self:start}
+.scene{min-width:0}
+.scene svg{width:100%;height:auto;display:block}
+@keyframes drive{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+@keyframes pop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.truck{animation:drive 2.4s ease-in-out infinite alternate}
+.float1{animation:pop 3s ease-in-out infinite}
+.float2{animation:pop 3.4s ease-in-out .6s infinite}
+.float3{animation:pop 2.8s ease-in-out 1.1s infinite}
+
+/* Stats */
+.stats{background:var(--orange);color:var(--orange-ink)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:28px}
+.stat{display:grid;gap:2px}
+.stat b{font:800 clamp(2rem,4vw,2.8rem)/1 var(--f-display);font-variant-numeric:tabular-nums}
+.stat span{font-weight:500;opacity:.9}
+
+section.band{padding-block:84px}
+section.soft{background:var(--soft)}
+section.dark{background:var(--navy);color:var(--navy-fg)}
+section.dark .lead{color:var(--navy-muted)}
+.sec-head{display:grid;gap:14px;margin-bottom:40px;max-width:760px}
+
+/* Segments */
+.segs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.seg{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:12px;align-content:start}
+.seg svg{width:64px;height:64px}
+.seg p{color:var(--muted);font-size:.98rem}
+.pain{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.pain div{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.pain svg{flex:none;width:28px;height:28px}
+
+/* Clients */
+.clients{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.client{font:700 1.3rem/1 var(--f-display);padding:18px 24px;border:2px solid var(--line);border-radius:14px;background:var(--surface)}
+.note{font-size:.82rem;color:var(--muted)}
+
+/* System */
+.system{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.system > *{min-width:0}
+.funnel svg{width:100%;height:auto;display:block}
+.steps{display:grid;gap:16px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--orange);color:var(--orange-ink);font:800 1.2rem var(--f-display)}
+.steps h3{font-size:1.15rem}
+.steps p{color:var(--navy-muted);font-size:.98rem}
+
+/* Guarantee */
+.guar{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:var(--surface);border:2px solid var(--ink);border-radius:28px;padding:40px}
+.seal{width:200px;height:200px}
+.guar ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.guar li{display:flex;gap:10px;align-items:flex-start}
+.guar li svg{flex:none;width:24px;height:24px;margin-top:2px}
+
+/* Calc */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.split > *{min-width:0}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:18px}
+.field{display:grid;gap:6px}
+.field-row{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.field-row output{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--orange)}
+.compare{display:grid;gap:12px;padding-top:8px;border-top:1px solid var(--line)}
+.cbar{display:grid;gap:4px}
+.cbar .lbl{display:flex;justify-content:space-between;gap:8px;font-size:.95rem}
+.cbar .lbl b{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.track{height:16px;background:var(--soft);border-radius:999px;overflow:hidden}
+.fill{height:100%;border-radius:999px;transition:width .35s ease}
+.fill.emp{background:var(--muted)}
+.fill.nx{background:var(--orange)}
+.saving{font:800 1.7rem/1.15 var(--f-display);color:var(--orange)}
+.cost-list{display:grid;margin-top:22px}
+.cost-list div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.cost-list b{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:600}
+
+/* Plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:14px;align-content:start}
+.plan.feat{border:2px solid var(--orange);box-shadow:0 20px 40px -24px var(--orange)}
+.plan .price{font:800 2.6rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+.plan .price small{font:500 .95rem var(--f-body);color:var(--muted)}
+.plan ul{margin:0;padding-left:1.1em;color:var(--muted);display:grid;gap:6px}
+.chip{justify-self:start;font:700 .72rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--sun);color:#2A1C00;padding:7px 10px;border-radius:999px}
+.citas{font:600 .9rem var(--f-mono);color:var(--mint)}
+
+/* Coverage */
+.cov{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:start}
+.cov > *{min-width:0}
+.cov svg{width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--line);border-radius:22px}
+.city-btns{display:flex;flex-wrap:wrap;gap:8px}
+.city-btns button{font:600 .88rem var(--f-body);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.city-btns button[aria-pressed="true"]{background:var(--orange);color:var(--orange-ink);border-color:var(--orange)}
+.city-btns button.off{opacity:.55;text-decoration:line-through;cursor:not-allowed}
+.city-info{margin-top:16px;padding:18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);min-height:96px}
+
+details{border-bottom:1px solid var(--line);padding-block:18px}
+summary{cursor:pointer;font-weight:700;font-size:1.08rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-family:var(--f-mono);color:var(--orange);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--muted);max-width:65ch}
+
+form.lead-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--surface);color:var(--ink);padding:28px;border-radius:22px}
+form.lead-form .full{grid-column:1/-1}
+form.lead-form label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
+form.lead-form input,form.lead-form select{font:inherit;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.form-ok{grid-column:1/-1;padding:14px;border-radius:12px;background:var(--soft);color:var(--ink)}
+.wa{font-family:var(--f-mono);font-size:.9rem;color:var(--navy-muted)}
+footer{padding-block:32px;font-size:.85rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:920px){
+  .hero .wrap,.split,.cov,.system{grid-template-columns:1fr}
+  .segs,.stats .wrap{grid-template-columns:1fr 1fr}
+  .plans,.pain{grid-template-columns:1fr}
+  .guar{grid-template-columns:1fr;justify-items:start}
+}
+@media (max-width:540px){
+  .segs,form.lead-form{grid-template-columns:1fr}
+  section.band{padding-block:56px}
+  .guar{padding:24px}
+  .seal{width:150px;height:150px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--mint)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--orange)"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Nexus, inicio">
+      <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+        <rect width="38" height="38" rx="11" fill="#FF6A1A"/>
+        <path d="M11 27V11l16 16V11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="27" cy="11" r="3.4" fill="#FFC23D"/>
+      </svg>
+      <span><b>NEXUS</b><small>VENTAS PARA LOGÍSTICA</small></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#a-quien">A quién ayudamos</a>
+      <a href="#sistema">Sistema</a>
+      <a href="#garantia">Garantía</a>
+      <a href="#planes">Planes</a>
+      <a class="btn btn-orange btn-sm" href="#contacto">Quiero mis citas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="kicker" style="color:var(--sun)">Consultoría de ventas · Sector logístico</span>
+      <h1>Más de 15 años llenando la agenda de <em>empresas de logística</em>.</h1>
+      <p class="lead">Generamos citas de venta para paqueterías, transportistas y operadores logísticos. Lo hicimos en CDMX por más de 15 años. Ahora llevamos nuestro sistema a todo México.</p>
+      <span class="guarantee-pill"><svg width="22" height="22" aria-hidden="true"><use href="#i-check"/></svg>5 citas garantizadas al mes. Primer mes garantizado o te devolvemos tu dinero.</span>
+      <div class="hero-ctas">
+        <a class="btn btn-orange" href="#contacto">Quiero mis 5 citas</a>
+        <a class="btn btn-line" href="#sistema">Ver cómo funciona</a>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 560 440">
+        <!-- road -->
+        <path d="M0 360 H560" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+        <path d="M0 392 H560" stroke="rgba(255,255,255,.12)" stroke-width="2" stroke-dasharray="18 14"/>
+        <!-- warehouse -->
+        <g>
+          <path d="M360 360 V230 L440 190 L520 230 V360 Z" fill="#1E3358"/>
+          <rect x="392" y="280" width="96" height="80" rx="4" fill="#2B4573"/>
+          <path d="M392 296 H488 M392 312 H488 M392 328 H488 M392 344 H488" stroke="#13233F" stroke-width="3"/>
+          <rect x="420" y="214" width="40" height="18" rx="4" fill="#FF6A1A"/>
+        </g>
+        <!-- truck -->
+        <g class="truck">
+          <rect x="40" y="258" width="210" height="92" rx="10" fill="#FFF6EE"/>
+          <text x="60" y="300" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="30" fill="#13233F">NEXUS</text>
+          <text x="61" y="326" font-family="JetBrains Mono, monospace" font-size="12" fill="#FF6A1A" font-weight="600">CITAS EN RUTA</text>
+          <path d="M250 284 H300 L330 316 V350 H250 Z" fill="#FF6A1A"/>
+          <path d="M262 294 H296 L316 318 H262 Z" fill="#13233F" opacity=".55"/>
+          <circle cx="92" cy="356" r="20" fill="#13233F" stroke="#FFF6EE" stroke-width="5"/>
+          <circle cx="292" cy="356" r="20" fill="#13233F" stroke="#FFF6EE" stroke-width="5"/>
+        </g>
+        <!-- calendar card -->
+        <g class="float1">
+          <rect x="66" y="40" width="190" height="168" rx="16" fill="#FFFFFF"/>
+          <rect x="66" y="40" width="190" height="42" rx="16" fill="#FF6A1A"/>
+          <rect x="66" y="66" width="190" height="16" fill="#FF6A1A"/>
+          <text x="84" y="68" font-family="DM Sans, sans-serif" font-weight="700" font-size="16" fill="#fff">Agenda · Semana 1</text>
+          <g font-family="JetBrains Mono, monospace" font-size="12" fill="#13233F">
+            <rect x="82" y="96" width="158" height="28" rx="8" fill="#E5F7F2"/><text x="92" y="115">Lun 10:00 · Cita</text>
+            <rect x="82" y="132" width="158" height="28" rx="8" fill="#E5F7F2"/><text x="92" y="151">Mié 12:30 · Cita</text>
+            <rect x="82" y="168" width="158" height="28" rx="8" fill="#FFF1D6"/><text x="92" y="187">Vie 09:00 · Cita</text>
+          </g>
+        </g>
+        <!-- confirmed bubble -->
+        <g class="float2">
+          <rect x="290" y="70" width="200" height="64" rx="32" fill="#13A887"/>
+          <circle cx="322" cy="102" r="16" fill="#fff"/><path d="M314 102l6 6 10-12" fill="none" stroke="#13A887" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="348" y="98" font-family="DM Sans, sans-serif" font-weight="700" font-size="16" fill="#fff">Cita confirmada</text>
+          <text x="348" y="118" font-family="JetBrains Mono, monospace" font-size="11" fill="#E5F7F2">320 envíos / mes</text>
+        </g>
+        <!-- boxes -->
+        <g class="float3">
+          <rect x="300" y="168" width="52" height="46" rx="6" fill="#FFC23D"/><path d="M300 184 H352 M326 168 V184" stroke="#C88F12" stroke-width="3"/>
+          <rect x="326" y="214" width="52" height="46" rx="6" fill="#FFC23D"/><path d="M326 230 H378 M352 214 V230" stroke="#C88F12" stroke-width="3"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="Resultados">
+  <div class="wrap">
+    <div class="stat"><b>15+</b><span>años generando citas</span></div>
+    <div class="stat"><b><span class="ph">[X]</span></b><span>citas generadas</span></div>
+    <div class="stat"><b><span class="ph">[X]%</span></b><span>asistencia a las citas</span></div>
+    <div class="stat"><b>5</b><span>citas garantizadas al mes</span></div>
+  </div>
+</section>
+
+<section class="band" id="a-quien">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">A quién ayudamos</span><h2>Tú operas la logística. Nosotros te conseguimos con quién venderla.</h2>
+      <p class="lead">Trabajamos con empresas de logística a las que les cuesta generar citas de venta: no tienen equipo comercial, o el que tienen no llena la agenda.</p></div>
+    <div class="segs">
+      <div class="seg">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="var(--soft)"/><rect x="16" y="22" width="32" height="26" rx="3" fill="#FFC23D"/><path d="M16 30h32M32 22v8" stroke="#C88F12" stroke-width="2.5"/></svg>
+        <h3>Paqueterías y franquicias de envío</h3><p>Puntos de envío y mensajería que necesitan empresas con volumen constante.</p></div>
+      <div class="seg">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="var(--soft)"/><path d="M14 44V28l18-10 18 10v16z" fill="#13233F"/><rect x="25" y="32" width="14" height="12" fill="#FF6A1A"/></svg>
+        <h3>Operadores logísticos independientes</h3><p>Almacenaje, fulfillment y distribución regional.</p></div>
+      <div class="seg">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="var(--soft)"/><rect x="10" y="24" width="28" height="18" rx="2" fill="#13233F"/><path d="M38 28h8l7 8v6H38z" fill="#FF6A1A"/><circle cx="19" cy="44" r="4" fill="#13233F"/><circle cx="45" cy="44" r="4" fill="#13233F"/></svg>
+        <h3>Transportistas y carga</h3><p>Flotillas, tráileres y unidades dedicadas que quieren llenar viajes.</p></div>
+      <div class="seg">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="var(--soft)"/><circle cx="32" cy="32" r="15" fill="none" stroke="#13233F" stroke-width="3"/><path d="M17 32h30M32 17c-6 8-6 22 0 30M32 17c6 8 6 22 0 30" fill="none" stroke="#13233F" stroke-width="2.5"/><circle cx="46" cy="20" r="5" fill="#FF6A1A"/></svg>
+        <h3>Envíos internacionales</h3><p>Agentes de carga, importación y exportación.</p></div>
+    </div>
+    <div class="pain">
+      <div><svg aria-hidden="true"><use href="#i-x"/></svg>Tu equipo opera, pero nadie prospecta.</div>
+      <div><svg aria-hidden="true"><use href="#i-x"/></svg>Contrataste vendedores y no llenaron la agenda.</div>
+      <div><svg aria-hidden="true"><use href="#i-x"/></svg>Tienes capacidad libre en rutas, unidades o bodega.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:24px"><span class="kicker">Empresas que han trabajado con nosotros</span><h2>Más de 15 años en el sector nos respaldan</h2></div>
+    <div class="clients">
+      <span class="client">Mail Boxes Etc.</span>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="sistema">
+  <div class="wrap system">
+    <div>
+      <div class="sec-head"><span class="kicker" style="color:var(--sun)">Nuestro sistema probado</span><h2>Así convertimos una lista de empresas en citas en tu calendario</h2></div>
+      <ol class="steps">
+        <li><div><h3>Diagnóstico de tu operación</h3><p>Zona, tipo de carga, volumen mínimo y tarifas. Definimos juntos qué es una cita que vale la pena.</p></div></li>
+        <li><div><h3>Mapa de prospectos</h3><p>Empresas que envían en tu zona: e-commerce, distribuidoras, manufactura, farmacéuticas.</p></div></li>
+        <li><div><h3>Contacto multicanal</h3><p>Llamada, WhatsApp, correo y LinkedIn, con guiones probados en más de 15 años.</p></div></li>
+        <li><div><h3>Cita confirmada</h3><p>En tu calendario, con recordatorio 24 horas y 1 hora antes.</p></div></li>
+        <li><div><h3>Reporte y seguimiento</h3><p>Qué pasó en cada cita y qué ajustamos el siguiente mes.</p></div></li>
+      </ol>
+    </div>
+    <div class="funnel">
+      <svg viewBox="0 0 480 420" role="img" aria-label="Embudo de ejemplo: 300 empresas, 90 conversaciones, 25 interesados, 5 citas garantizadas">
+        <g font-family="DM Sans, sans-serif">
+          <path d="M20 20 H460 L420 100 H60 Z" fill="#2B4573"/>
+          <path d="M60 110 H420 L380 190 H100 Z" fill="#3B5C93"/>
+          <path d="M100 200 H380 L340 280 H140 Z" fill="#FFC23D"/>
+          <path d="M140 290 H340 L300 370 H180 Z" fill="#FF6A1A"/>
+          <text x="240" y="58" text-anchor="middle" font-weight="800" font-size="26" fill="#fff">300 empresas</text>
+          <text x="240" y="82" text-anchor="middle" font-size="14" fill="#B7C1D3">en tu zona</text>
+          <text x="240" y="148" text-anchor="middle" font-weight="800" font-size="24" fill="#fff">90 conversaciones</text>
+          <text x="240" y="172" text-anchor="middle" font-size="14" fill="#D6E0F0">llamada y WhatsApp</text>
+          <text x="240" y="238" text-anchor="middle" font-weight="800" font-size="22" fill="#13233F">25 interesados</text>
+          <text x="240" y="262" text-anchor="middle" font-size="14" fill="#13233F">con volumen real</text>
+          <text x="240" y="330" text-anchor="middle" font-weight="800" font-size="22" fill="#fff">5+ citas</text>
+          <text x="240" y="352" text-anchor="middle" font-size="13" fill="#FFF6EE">garantizadas</text>
+          <text x="240" y="406" text-anchor="middle" font-size="12" fill="#B7C1D3">Cifras de ejemplo. Se reemplazan con datos reales de Nexus.</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="garantia">
+  <div class="wrap">
+    <div class="guar">
+      <svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Sello de garantía">
+        <circle cx="100" cy="100" r="96" fill="#FF6A1A"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 6"/>
+        <text x="100" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#fff">PRIMER MES</text>
+        <text x="100" y="116" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="38" font-weight="800" fill="#fff">100%</text>
+        <text x="100" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#FFF1D6">GARANTIZADO</text>
+      </svg>
+      <div>
+        <span class="kicker">Garantía</span>
+        <h2 style="margin-top:10px">Si el primer mes no te entregamos tus 5 citas, te devolvemos tu dinero.</h2>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>5 citas garantizadas cada mes durante la implementación.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Si una cita no cumple lo acordado (quién decide, volumen, zona), te la reponemos sin costo.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Una sola cuota mensual, deducible. Sin IMSS, sin comisiones, sin liquidaciones.</span></li>
+        </ul>
+        <p class="note" style="margin-top:12px">Condiciones de la garantía por definir en contrato.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="calculadora">
+  <div class="wrap split">
+    <div>
+      <div class="sec-head"><span class="kicker">Haz la cuenta</span><h2>Un vendedor te cuesta más de $35,000 al mes y tarda 3 meses en arrancar</h2></div>
+      <div class="cost-list" aria-label="Costo mensual de un vendedor">
+        <div><span>Sueldo promedio, ventas en logística</span><b>$20,630</b></div>
+        <div><span>IMSS, INFONAVIT, ISN y prestaciones</span><b>≈ $6,600</b></div>
+        <div><span>Celular, CRM y viáticos</span><b>≈ $3,000</b></div>
+        <div><span>Comisiones</span><b>≈ $5,000</b></div>
+        <div><span><strong>Total mensual</strong></span><b><strong>≈ $35,200</strong></b></div>
+      </div>
+      <p class="note" style="margin-top:10px">Sueldo: promedio de Jooble, noviembre 2026. Cargas: factor 1.32 sobre sueldo bruto. Herramientas y comisiones son estimados.</p>
+    </div>
+    <div class="calc" aria-label="Calculadora vendedor contra Nexus">
+      <h3>Vendedor contra Nexus, primer año</h3>
+      <div class="field"><div class="field-row"><label for="c-sueldo">Sueldo bruto mensual</label><output id="o-sueldo"></output></div><input id="c-sueldo" type="range" min="12000" max="40000" step="500" value="20500"></div>
+      <div class="field"><div class="field-row"><label for="c-com">Comisiones al mes</label><output id="o-com"></output></div><input id="c-com" type="range" min="0" max="15000" step="500" value="5000"></div>
+      <div class="field"><div class="field-row"><label for="c-ramp">Meses de capacitación</label><output id="o-ramp"></output></div><input id="c-ramp" type="range" min="1" max="6" step="1" value="3"></div>
+      <div class="compare">
+        <div class="cbar"><div class="lbl"><span>Vendedor contratado</span><b id="o-emp"></b></div><div class="track"><div class="fill emp" id="b-emp"></div></div></div>
+        <div class="cbar"><div class="lbl"><span>Nexus, plan Arranque</span><b id="o-nx"></b></div><div class="track"><div class="fill nx" id="b-nx"></div></div></div>
+        <p class="saving" id="o-save"></p>
+        <p class="note" id="o-ramp-note"></p>
+        <p class="note">Incluye reclutamiento (1 mes de sueldo) y herramientas por $3,000 al mes. Precio Nexus sin IVA.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="planes">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">Planes</span><h2>Una cuota mensual. Citas garantizadas.</h2></div>
+    <div class="plans">
+      <div class="plan"><h3>Arranque</h3><p class="price">$8,000 <small>/ mes + IVA</small></p><p class="citas">5 citas garantizadas</p><ul><li>Diagnóstico y mapa de prospectos</li><li>Citas en tu calendario</li><li>Reporte mensual</li><li>Primer mes garantizado</li></ul><a class="btn btn-line" href="#contacto">Empezar</a></div>
+      <div class="plan feat"><span class="chip">Más elegido</span><h3>Crecimiento</h3><p class="price">$14,000 <small>/ mes + IVA</small></p><p class="citas">10 citas garantizadas</p><ul><li>Todo lo de Arranque</li><li>Reporte semanal</li><li>Seguimiento después de cada cita</li></ul><a class="btn btn-orange" href="#contacto">Empezar</a></div>
+      <div class="plan"><h3>Exclusivo plaza</h3><p class="price">$20,000 <small>/ mes + IVA</small></p><p class="citas">10 citas · exclusividad</p><ul><li>No trabajamos con tu competencia en tu ciudad</li><li>Prospectos no compartidos</li><li>Todo lo de Crecimiento</li></ul><a class="btn btn-line" href="#contacto">Empezar</a></div>
+    </div>
+    <p class="note" style="margin-top:14px">Planes y precios propuestos, por confirmar.</p>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap cov">
+    <div><svg id="cov-map" viewBox="0 0 660 400" role="img" aria-label="Mapa de cobertura: rutas desde CDMX a las principales ciudades"></svg></div>
+    <div>
+      <div class="sec-head" style="margin-bottom:20px"><span class="kicker">Cobertura nacional</span><h2>De CDMX a todo México</h2><p class="lead">CDMX y Estado de México ya los atendemos. Ahora abrimos el resto del país.</p></div>
+      <div class="city-btns" id="city-btns"></div>
+      <div class="city-info" id="city-info" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">Preguntas frecuentes</span><h2>Antes de empezar</h2></div>
+    <details><summary>¿Qué es una cita efectiva?</summary><p>Una reunión realizada con quien toma la decisión, en una empresa que cumple el volumen de envíos que definimos contigo y que está en tu zona.</p></details>
+    <details><summary>¿Cómo funciona la garantía del primer mes?</summary><p>Si en el primer mes no te entregamos las 5 citas efectivas, te devolvemos lo que pagaste. Las condiciones exactas quedan en el contrato.</p></details>
+    <details><summary>¿Quién hace las llamadas?</summary><p>Nuestro equipo, con el sistema que usamos desde hace más de 15 años en el sector logístico.</p></details>
+    <details><summary>¿Qué pasa si el prospecto no llega?</summary><p>Esa cita no cuenta. La reagendamos o te damos una nueva sin costo.</p></details>
+    <details><summary>¿Es deducible?</summary><p>Sí. Emitimos CFDI por servicios de consultoría comercial.</p></details>
+    <details><summary>¿Atienden CDMX y Estado de México?</summary><p>Ahí ya trabajamos con clientes desde hace años. Esta oferta es para empresas del resto del país.</p></details>
+  </div>
+</section>
+
+<section class="band dark" id="contacto">
+  <div class="wrap split">
+    <div class="sec-head"><span class="kicker" style="color:var(--sun)">Diagnóstico gratis</span><h2>En 20 minutos te decimos cuántas citas podemos generar en tu zona.</h2>
+      <p class="lead">Te contactamos en menos de 24 horas hábiles.</p>
+      <p class="wa">WhatsApp: <span class="ph">[número por definir]</span></p></div>
+    <form class="lead-form" id="lead-form" novalidate>
+      <label>Nombre<input id="f-name" name="name" required autocomplete="name"></label>
+      <label>Empresa<input id="f-company" name="company" required autocomplete="organization"></label>
+      <label>WhatsApp<input id="f-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></label>
+      <label>Ciudad<select id="f-city" name="city" required><option value="">Elige tu ciudad</option></select></label>
+      <label class="full">Tipo de empresa<select id="f-type" name="type" required><option value="">Elige una opción</option><option>Paquetería o franquicia de envíos</option><option>Operador logístico</option><option>Transporte de carga</option><option>Envíos internacionales</option><option>Otra</option></select></label>
+      <button class="btn btn-orange full" type="submit">Quiero mi diagnóstico gratis</button>
+      <p class="form-ok" id="form-ok" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Nexus · Consultoría de ventas para logística. Nombre y logo provisionales.</span><span>Prototipo · el formulario aún no envía datos</span></div></footer>
+
+<script>
+(function(){
+  const cities=[["Tijuana",-117.0,32.5],["Hermosillo",-110.97,29.07],["Chihuahua",-106.09,28.63],["Culiacán",-107.39,24.8],
+    ["Monterrey",-100.31,25.67],["Saltillo",-101.0,25.42],["San Luis Potosí",-100.98,22.15],["Aguascalientes",-102.29,21.88],
+    ["Guadalajara",-103.35,20.67],["León",-101.68,21.12],["Querétaro",-100.39,20.59],["Puebla",-98.2,19.04],
+    ["Veracruz",-96.13,19.17],["Oaxaca",-96.72,17.06],["Villahermosa",-92.93,17.99],["Mérida",-89.62,20.97],["Cancún",-86.85,21.16]];
+  const hub=[-99.13,19.43];
+  const P=(lon,lat)=>[(lon+118.5)*20,(33.2-lat)*20];
+  const NS="http://www.w3.org/2000/svg";
+  const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+  const svg=document.getElementById("cov-map");
+  for(let x=10;x<660;x+=20)for(let y=10;y<400;y+=20)svg.appendChild(el("circle",{cx:x,cy:y,r:1.2,fill:"var(--line)"}));
+  const [hx,hy]=P(hub[0],hub[1]);
+  cities.forEach(c=>{const [x,y]=P(c[1],c[2]);const mx=(hx+x)/2,my=(hy+y)/2-Math.hypot(x-hx,y-hy)*.22;
+    svg.appendChild(el("path",{d:`M${hx},${hy} Q${mx},${my} ${x},${y}`,fill:"none",stroke:"var(--orange)","stroke-width":1.5,"stroke-opacity":.45,"stroke-dasharray":"5 5","data-city":c[0]}))});
+  cities.forEach(c=>{const [x,y]=P(c[1],c[2]);svg.appendChild(el("circle",{cx:x,cy:y,r:5.5,fill:"var(--ink)"}));
+    const t=el("text",{x:x+8,y:y+4,"font-size":11,"font-family":"JetBrains Mono, monospace",fill:"var(--muted)"});t.textContent=c[0];svg.appendChild(t)});
+  svg.appendChild(el("circle",{cx:hx,cy:hy,r:18,fill:"var(--orange)","fill-opacity":.2}));
+  svg.appendChild(el("circle",{cx:hx,cy:hy,r:9,fill:"var(--orange)"}));
+  const ht=el("text",{x:hx-14,y:hy+32,"font-size":12,"font-weight":600,"font-family":"JetBrains Mono, monospace",fill:"var(--ink)"});ht.textContent="CDMX · 15+ años";svg.appendChild(ht);
+
+  const info={"Monterrey":"Corredor industrial del norte: manufactura, autopartes y comercio con EUA.","Guadalajara":"E-commerce, alimentos y electrónica con alto volumen de envíos.","Querétaro":"Parques industriales y centros de distribución del Bajío.","León":"Calzado, cuero y distribución hacia todo el Bajío.","Puebla":"Automotriz, textil y paso hacia el sureste.","Tijuana":"Maquiladoras y logística transfronteriza.","Mérida":"Centro logístico de la península."};
+  const btns=document.getElementById("city-btns"),box=document.getElementById("city-info"),sel=document.getElementById("f-city");
+  function pick(n){btns.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.city===n?"true":"false"));
+    svg.querySelectorAll("path[data-city]").forEach(p=>{const on=p.dataset.city===n;p.setAttribute("stroke-opacity",on?1:.35);p.setAttribute("stroke-width",on?3:1.5);p.setAttribute("stroke-dasharray",on?"0":"5 5")});
+    box.innerHTML=`<strong>${n}</strong><br>${info[n]||"Plaza disponible. Armamos tu lista de prospectos con empresas que envían en tu zona."}<br><a href="#contacto">Pedir diagnóstico para ${n} →</a>`}
+  const feat=["Monterrey","Guadalajara","Querétaro","León","Puebla","Tijuana","Mérida"];
+  [...feat,...cities.map(c=>c[0]).filter(n=>!feat.includes(n))].forEach(n=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.dataset.city=n;b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>pick(n));btns.appendChild(b);
+    const o=document.createElement("option");o.value=n;o.textContent=n;sel.appendChild(o)});
+  const off=document.createElement("button");off.type="button";off.className="off";off.textContent="CDMX y Edomex";off.disabled=true;btns.appendChild(off);
+  const o2=document.createElement("option");o2.value="Otra";o2.textContent="Otra ciudad";sel.appendChild(o2);
+  pick("Monterrey");
+
+  const fmt=n=>"$"+Math.round(n).toLocaleString("es-MX");
+  const s=document.getElementById("c-sueldo"),c=document.getElementById("c-com"),r=document.getElementById("c-ramp");
+  function calc(){const sv=+s.value,cv=+c.value,rv=+r.value;const emp=12*(sv*1.32+3000)+(12-rv)*cv+sv,nx=96000,max=Math.max(emp,nx);
+    document.getElementById("o-sueldo").textContent=fmt(sv);document.getElementById("o-com").textContent=fmt(cv);document.getElementById("o-ramp").textContent=rv+(rv===1?" mes":" meses");
+    document.getElementById("o-emp").textContent=fmt(emp);document.getElementById("o-nx").textContent=fmt(nx);
+    document.getElementById("b-emp").style.width=(emp/max*100)+"%";document.getElementById("b-nx").style.width=(nx/max*100)+"%";
+    document.getElementById("o-save").textContent="Ahorras "+fmt(emp-nx)+" el primer año";
+    document.getElementById("o-ramp-note").textContent="El vendedor empieza a producir en el mes "+(rv+1)+". Con Nexus tienes citas desde el mes 1, garantizadas."}
+  [s,c,r].forEach(i=>i.addEventListener("input",calc));calc();
+
+  const f=document.getElementById("lead-form"),ok=document.getElementById("form-ok");
+  f.addEventListener("submit",e=>{e.preventDefault();const miss=[...f.querySelectorAll("[required]")].filter(i=>!i.value.trim());ok.hidden=false;
+    if(miss.length){ok.textContent="Completa todos los campos para enviar.";miss[0].focus();return}
+    ok.textContent="Gracias, "+document.getElementById("f-name").value.trim()+". Este es un prototipo y el formulario todavía no envía datos. En la versión final te contactamos en menos de 24 horas hábiles."});
+})();
+</script>
+
+</body>
+</html>
