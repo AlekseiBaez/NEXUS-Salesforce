@@ -67,19 +67,26 @@ nav.main a:not(.btn){text-decoration:none;padding:8px 12px;font-weight:500;font-
 nav.main a:not(.btn):hover{color:var(--ink)}
 
 /* Hero */
-.hero{padding-block:64px 80px}
-.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
-.hero-copy{display:grid;gap:22px;min-width:0}
-.hero h1 span{color:var(--accent)}
+.photo-bg{position:relative;isolation:isolate;overflow:hidden;background:#0B1220;color:#F5F7FA}
+.photo-bg>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.photo-bg::before{content:"";position:absolute;inset:0;z-index:-1}
+.hero{padding-block:120px 132px}
+.hero::before{background:linear-gradient(90deg,rgba(11,18,32,.94) 0%,rgba(11,18,32,.82) 42%,rgba(11,18,32,.25) 75%,rgba(11,18,32,.1) 100%)}
+.hero .wrap{position:relative;min-height:440px}
+.hero-copy{display:grid;gap:22px;min-width:0;max-width:620px}
+.hero h1 span{color:#FF8A4C}
+.hero .lead{color:#C9D1DD}
+.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.45)}
+.hero .btn-ghost:hover{border-color:#fff}
+.hero .checks{color:#C9D1DD}
+.hero .eyebrow{color:#FF9A5E}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .checks{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px;color:var(--muted);font-size:.95rem}
 .checks li{display:flex;gap:10px;align-items:center}
 .checks li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2L11.5 5.7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
-.hero-media{position:relative;min-width:0}
 .ph-img{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,var(--surface),var(--line));box-shadow:var(--sh-2)}
 .ph-img img{display:block;width:100%;height:100%;object-fit:cover}
-.hero-media .ph-img{aspect-ratio:5/4}
-.badge{position:absolute;left:-20px;bottom:28px;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:var(--sh-2);font-size:.9rem;max-width:calc(100% - 24px)}
+.badge{position:absolute;right:16px;bottom:0;color:var(--ink);display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:var(--sh-2);font-size:.9rem;max-width:calc(100% - 24px)}
 .badge i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ok-soft);flex:none}
 .badge b{display:block;font-weight:700}
 .badge small{color:var(--muted)}
@@ -92,11 +99,12 @@ nav.main a:not(.btn):hover{color:var(--ink)}
 
 /* Modalidades */
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.mode{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;align-content:start;box-shadow:var(--sh-1)}
-.mode .ph-img{border-radius:0;box-shadow:none;aspect-ratio:16/9}
-.mode-body{padding:28px;display:grid;gap:14px}
-.tag{justify-self:start;font:600 .78rem/1 var(--f-body);padding:7px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text)}
-.mode ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--muted);font-size:.97rem}
+.mode{border-radius:20px;min-height:560px;display:flex;align-items:flex-end;box-shadow:var(--sh-2)}
+.mode::before{background:linear-gradient(180deg,rgba(11,18,32,0) 20%,rgba(11,18,32,.7) 50%,rgba(11,18,32,.95) 100%)}
+.mode-body{padding:32px;display:grid;gap:14px}
+.mode h3{font-size:1.4rem}
+.tag{justify-self:start;font:600 .78rem/1 var(--f-body);padding:7px 10px;border-radius:999px;background:var(--accent);color:#fff}
+.mode ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:#D3DAE5;font-size:.97rem}
 .mode li{padding-left:22px;position:relative}
 .mode li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--accent)}
 
@@ -197,8 +205,8 @@ details[open] summary::after{content:"–"}
 details p{margin-top:10px;color:var(--muted);max-width:68ch}
 
 /* Contacto */
-.contact{background:var(--navy);color:var(--navy-fg)}
-.contact .lead{color:var(--navy-muted)}
+.contact::before{background:linear-gradient(90deg,rgba(11,18,32,.9) 0%,rgba(11,18,32,.72) 55%,rgba(11,18,32,.55) 100%)}
+.contact .lead{color:#C9D1DD}
 .on-dark{color:#F5A06B}
 form.lead-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--card);color:var(--ink);padding:28px;border-radius:var(--r)}
 form.lead-form .full{grid-column:1/-1}
@@ -211,7 +219,7 @@ form.lead-form .seg-ctl label{display:flex;align-items:center;gap:8px;font-weigh
 form.lead-form .seg-ctl input{width:auto;accent-color:var(--accent)}
 .form-ok{grid-column:1/-1;padding:14px;border-radius:10px;background:var(--ok-soft);color:var(--ink)}
 .contact-points{display:grid;gap:16px;margin-top:32px;padding:0;list-style:none;counter-reset:c}
-.contact-points li{display:grid;grid-template-columns:32px 1fr;gap:12px;color:var(--navy-muted)}
+.contact-points li{display:grid;grid-template-columns:32px 1fr;gap:12px;color:#C9D1DD}
 .contact-points li::before{counter-increment:c;content:counter(c);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid #3A4A66;color:var(--navy-fg);font-weight:700;font-size:.9rem}
 .contact-points b{color:var(--navy-fg);display:block}
 
@@ -233,7 +241,11 @@ footer nav a:hover{color:var(--ink)}
   .plans{grid-template-columns:1fr}
   .onboard,.proof .wrap{grid-template-columns:1fr 1fr}
   .guar{grid-template-columns:1fr;padding:32px}
-  .badge{left:12px}
+  .hero{padding-block:72px 64px}
+  .hero::before{background:linear-gradient(180deg,rgba(11,18,32,.88),rgba(11,18,32,.8) 60%,rgba(11,18,32,.6))}
+  .badge{position:static;margin-top:28px;width:max-content;max-width:100%}
+  .hero .wrap{min-height:0}
+  .mode{min-height:520px}
 }
 @media (max-width:640px){
   section{padding-block:64px}
@@ -265,7 +277,8 @@ footer nav a:hover{color:var(--ink)}
 </header>
 
 <main id="top">
-<section class="hero">
+<section class="hero photo-bg">
+  <img class="bg" src="img/hero.jpg" alt="" width="1920" height="1080" fetchpriority="high">
   <div class="wrap">
     <div class="hero-copy">
       <span class="eyebrow">Consultoría de ventas para logística · 15+ años</span>
@@ -281,13 +294,10 @@ footer nav a:hover{color:var(--ink)}
         <li>Cuota mensual deducible. Sin IMSS ni comisiones</li>
       </ul>
     </div>
-    <div class="hero-media">
-      <div class="ph-img"><img src="img/hero.jpg" alt="Andén de un centro de distribución con un tráiler cargando al amanecer" width="1600" height="1280" fetchpriority="high"></div>
-      <div class="badge" aria-hidden="true">
+    <div class="badge" aria-hidden="true">
         <i><svg width="18" height="18" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#12936F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
         <span><b>Cita confirmada · Jueves 10:00</b><small>Ejemplo: distribuidora regional, presencial en León</small></span>
       </div>
-    </div>
   </div>
 </section>
 
@@ -305,8 +315,8 @@ footer nav a:hover{color:var(--ink)}
     <div class="sec-head"><span class="eyebrow">Modalidad de las citas</span><h2>Tú decides cómo quieres reunirte: online o en persona</h2>
       <p class="lead">Definimos la modalidad en el diagnóstico. Puedes combinar ambas: videollamada para prospectos de otras ciudades y visita para los que están en tu plaza.</p></div>
     <div class="modes">
-      <article class="mode">
-        <div class="ph-img"><img src="img/online.jpg" alt="Gerente de logística en una videollamada desde su laptop junto al almacén" loading="lazy" width="1600" height="900"></div>
+      <article class="mode photo-bg">
+        <img class="bg" src="img/online.jpg" alt="Gerente de logística en una videollamada desde su laptop junto al almacén" loading="lazy" width="1920" height="1080">
         <div class="mode-body">
           <span class="tag">Cita online</span>
           <h3>Videollamada con quien decide</h3>
@@ -318,8 +328,8 @@ footer nav a:hover{color:var(--ink)}
           </ul>
         </div>
       </article>
-      <article class="mode">
-        <div class="ph-img"><img src="img/presencial.jpg" alt="Dos directivos dándose la mano dentro de un almacén" loading="lazy" width="1600" height="900"></div>
+      <article class="mode photo-bg">
+        <img class="bg" src="img/presencial.jpg" alt="Dos directivos dándose la mano dentro de un almacén" loading="lazy" width="1920" height="1080">
         <div class="mode-body">
           <span class="tag">Cita presencial</span>
           <h3>Visita en las instalaciones del prospecto o en las tuyas</h3>
@@ -497,7 +507,8 @@ footer nav a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section class="contact" id="contacto">
+<section class="contact photo-bg" id="contacto">
+  <img class="bg" src="img/prospeccion.jpg" style="object-position:50% 12%" alt="" loading="lazy" width="1920" height="1080">
   <div class="wrap split">
     <div>
       <div class="sec-head" style="margin-bottom:0"><span class="eyebrow on-dark">Diagnóstico gratis</span><h2>En 30 minutos te decimos cuántas citas podemos generar en tu zona</h2>
