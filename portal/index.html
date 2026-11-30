@@ -20,6 +20,7 @@
 --sh-1:0 1px 2px rgba(15,27,45,.05),0 2px 8px rgba(15,27,45,.04);--sh-2:0 2px 6px rgba(15,27,45,.05),0 16px 40px -12px rgba(15,27,45,.22)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--surface);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-.025em;margin:0;line-height:1.1}
@@ -64,7 +65,15 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .meter .bar{flex:1;height:8px;border-radius:99px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
 .meter .bar i{display:block;height:100%;background:var(--ok)}
 .meter .bar i.low{background:var(--warn)}
-.meter b{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.meter b{font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.pips{display:flex;gap:4px}
+.pips i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--bg)}
+.pips i.on{background:var(--warn);border-color:var(--warn)}
+.meter.ok .pips i.on{background:var(--ok);border-color:var(--ok)}
+.meter .sub{white-space:nowrap}
+.chk{display:inline-flex;align-items:center;gap:5px;color:var(--ok);font-weight:700;font-size:13px;white-space:nowrap}
+.kpi .chk{margin-left:8px;vertical-align:middle;color:var(--ok)}
+.kpi.ok{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap;background:var(--surface)}
 .tag.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
 .tag.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
@@ -155,20 +164,20 @@ function seed(){
   {id:'c2',empresa:'Transportes Norte Express',contacto:'Ricardo Garza',puesto:'Dueño',email:'ricardo@ejemplo-norte.mx',whatsapp:'81 555 0198',ciudad:'Monterrey, N.L.',modalidad:'Online',inicio:addD(-40),estado:'Activo'},
   {id:'c3',empresa:'Envíos Peninsulares',contacto:'Ana Canul',puesto:'Gerente de ventas',email:'ana@ejemplo-peninsular.mx',whatsapp:'999 555 0123',ciudad:'Mérida, Yuc.',modalidad:'Según prospecto',inicio:addD(-15),estado:'Activo'},
   {id:'c4',empresa:'Carga Occidente',contacto:'Jorge Ibarra',puesto:'Director general',email:'jorge@ejemplo-occidente.mx',whatsapp:'33 555 0177',ciudad:'Guadalajara, Jal.',modalidad:'Presencial',inicio:addD(-120),estado:'En pausa'}];
- const P=[['Grupo Textil Alfa','Mario Ruiz','Gerente de compras'],['Refacciones Centro','Sofía León','Directora de operaciones'],['Farmacias Vida','Pedro Salas','Jefe de logística'],['Muebles Sierra','Elena Ortiz','Dueña'],['Electro Hogar MX','Luis Pardo','Gerente de e-commerce'],['Agroexport Lagos','Diana Cruz','Directora de exportación'],['Café Altura','Tomás Vega','Dueño'],['Distribuidora Omega','Karla Ríos','Gerente comercial'],['Ferretera Mayo','Hugo Marín','Jefe de almacén'],['Cosméticos Lumi','Paola Gil','Directora de e-commerce'],['Autopartes Rayo','Iván Soto','Gerente de compras'],['Vinos del Valle','Marta Peña','Dueña'],['Plásticos Unión','Raúl Lara','Director de planta'],['Dulces Reyna','Gaby Torres','Gerente de distribución'],['Moda Urbana MX','Nico Valdés','Jefe de e-commerce']];
+ const P=[['Grupo Textil Alfa','Mario Ruiz','Gerente de compras'],['Refacciones Centro','Sofía León','Directora de operaciones'],['Farmacias Vida','Pedro Salas','Jefe de logística'],['Muebles Sierra','Elena Ortiz','Dueña'],['Electro Hogar MX','Luis Pardo','Gerente de e-commerce'],['Agroexport Lagos','Diana Cruz','Directora de exportación'],['Café Altura','Tomás Vega','Dueño'],['Distribuidora Omega','Karla Ríos','Gerente comercial'],['Ferretera Mayo','Hugo Marín','Jefe de almacén'],['Cosméticos Lumi','Paola Gil','Directora de e-commerce'],['Autopartes Rayo','Iván Soto','Gerente de compras'],['Vinos del Valle','Marta Peña','Dueña'],['Plásticos Unión','Raúl Lara','Director de planta'],['Dulces Reyna','Gaby Torres','Gerente de distribución'],['Moda Urbana MX','Nico Valdés','Jefe de e-commerce'],['Herrajes Torres','Andrés Mora','Gerente de compras']];
  const plan=[ // cliente, dias, estado, etapa, valor, prox
   ['c1',-24,'Realizada','ganado',38000,''],['c1',-12,'Realizada','negociacion',52000,'Enviar contrato ajustado'],['c1',-6,'Realizada','propuesta',24000,'Llamar para resolver dudas de tarifa'],['c1',-3,'No efectiva','perdido',0,''],['c1',2,'Confirmada','agendada',0,''],['c1',6,'Agendada','agendada',0,''],
   ['c2',-9,'Realizada','propuesta',65000,'Seguimiento por WhatsApp'],['c2',-4,'Realizada','realizada',0,'Preparar cotización'],['c2',1,'Confirmada','agendada',0,''],
   ['c3',-2,'Realizada','realizada',0,'Pedir volumen mensual'],['c3',4,'Agendada','agendada',0,''],
   ['c4',-35,'Realizada','ganado',41000,''],['c4',-30,'Realizada','perdido',0,''],
-  ['c2',9,'Agendada','agendada',0,''],['c1',-18,'Realizada','negociacion',30000,'Reunión con su director']];
- const citas=plan.map((p,i)=>({id:'a'+i,clienteId:p[0],fecha:addD(p[1]),hora:['10:00','11:30','13:00','16:00','17:30'][i%5],prospecto:P[i][0],contacto:P[i][1],puesto:P[i][2],telefono:'55 5550 '+String(1000+i*37).slice(-4),ciudad:['León','Querétaro','Monterrey','Saltillo','Mérida','Guadalajara'][i%6],modalidad:i%3?'Online':'Presencial',estado:p[2],etapa:p[3],valor:p[4],proximo:p[5],fechaSeg:p[5]?addD((i%4)-1):'',notas:p[1]<0?'Interesado en envíos nacionales recurrentes. Hoy trabaja con otra paquetería y busca mejor tiempo de entrega.':'',ejecutivo:['Fernanda','Óscar','Itzel'][i%3],origen:'nexus',hist:[{f:addD(p[1]-7),t:'Cita agendada por Nexus'}]}));
+  ['c2',9,'Agendada','agendada',0,''],['c1',-18,'Realizada','negociacion',30000,'Reunión con su director'],['c1',-1,'Realizada','realizada',0,'Enviar cotización']];
+ const citas=plan.map((p,i)=>({id:'a'+i,clienteId:p[0],fecha:addD(p[1]),hora:['10:00','11:30','13:00','16:00','17:30'][i%5],prospecto:P[i][0],contacto:P[i][1],puesto:P[i][2],telefono:'55 5550 '+String(1000+i*37).slice(-4),ciudad:['León','Querétaro','Monterrey','Saltillo','Mérida','Guadalajara'][i%6],modalidad:i%3?'Online':'Presencial',direccion:i%3?'':['Blvd. Adolfo López Mateos 1102, León','Av. Constituyentes 45, Querétaro','Av. Constitución 300, Monterrey'][i%3===0?(i/3)%3:0],estado:p[2],etapa:p[3],valor:p[4],proximo:p[5],fechaSeg:p[5]?addD((i%4)-1):'',notas:p[1]<0?'Interesado en envíos nacionales recurrentes. Hoy trabaja con otra paquetería y busca mejor tiempo de entrega.':'',ejecutivo:['Fernanda','Óscar','Itzel'][i%3],origen:'nexus',hist:[{f:addD(p[1]-7),t:'Cita agendada por Nexus'}]}));
  citas.push({id:'p1',clienteId:'c1',fecha:'',hora:'',prospecto:'Lácteos San Juan',contacto:'Rosa Díaz',puesto:'Compras',telefono:'',ciudad:'Irapuato',modalidad:'',estado:'',etapa:'prospecto',valor:18000,proximo:'Pedir a Nexus que agende cita',fechaSeg:addD(3),notas:'Referido por un cliente actual.',ejecutivo:'',origen:'cliente',hist:[{f:addD(-1),t:'Prospecto agregado por el cliente'}]});
  return {clientes,citas};
 }
 // LIVE: el sitio corre en Vercel con la API /api/portal y la base Neon. Si no hay API (GitHub Pages o archivo local), modo demostración.
 let LIVE=false;
-const KEY='nexus-portal-demo-v1';
+const KEY='nexus-portal-demo-v2';
 let db={clientes:[],citas:[]};
 const loadDemo=()=>{try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!db||!db.clientes)db=seed();};
 const save=()=>{if(LIVE)return;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
@@ -179,7 +188,7 @@ async function api(a,body){
  return j;
 }
 const toCli=r=>({id:r.id,empresa:r.empresa,contacto:r.contacto||'',puesto:r.puesto||'',email:r.email||'',whatsapp:r.whatsapp||'',ciudad:r.ciudad||'',modalidad:r.modalidad||'',inicio:r.inicio||'',estado:r.estado||'Activo'});
-const toCita=(r,h)=>({id:r.id,clienteId:r.cliente_id,fecha:r.fecha||'',hora:r.hora||'',prospecto:r.prospecto,contacto:r.contacto||'',puesto:r.puesto||'',telefono:r.telefono||'',ciudad:r.ciudad||'',modalidad:r.modalidad||'',estado:r.estado||'',etapa:r.etapa,valor:+r.valor||0,proximo:r.proximo||'',fechaSeg:r.fecha_seg||'',notas:r.notas||'',ejecutivo:r.ejecutivo||'',origen:r.origen,hist:h.filter(x=>x.cita_id===r.id).map(x=>({f:x.fecha,t:x.texto}))});
+const toCita=(r,h)=>({id:r.id,clienteId:r.cliente_id,fecha:r.fecha||'',hora:r.hora||'',prospecto:r.prospecto,contacto:r.contacto||'',puesto:r.puesto||'',telefono:r.telefono||'',ciudad:r.ciudad||'',modalidad:r.modalidad||'',direccion:r.direccion||'',estado:r.estado||'',etapa:r.etapa,valor:+r.valor||0,proximo:r.proximo||'',fechaSeg:r.fecha_seg||'',notas:r.notas||'',ejecutivo:r.ejecutivo||'',origen:r.origen,hist:h.filter(x=>x.cita_id===r.id).map(x=>({f:x.fecha,t:x.texto}))});
 async function load(){const d=await api('data');db={clientes:d.clientes.map(toCli),citas:d.citas.map(r=>toCita(r,d.historial))};}
 let pend=[];
 let tt;function toast(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,4000)}
@@ -191,7 +200,9 @@ const app=document.getElementById('app');
 const cli=id=>db.clientes.find(c=>c.id===id);
 const citasDe=id=>db.citas.filter(c=>c.clienteId===id);
 const mesNexus=id=>citasDe(id).filter(c=>c.origen==='nexus'&&c.fecha&&sameMonth(c.fecha)&&['Realizada','Agendada','Confirmada'].includes(c.estado)).length;
-const meter=n=>`<div class="meter"><div class="bar"><i class="${n<GARANTIA?'low':''}" style="width:${Math.min(100,n/GARANTIA*100)}%"></i></div><b>${n} de ${GARANTIA}</b></div>`;
+const CHECK='<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.5 10.3l3 3 6-6.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const done=n=>n>=GARANTIA;
+const meter=n=>`<div class="meter ${done(n)?'ok':''}" title="${n} de ${GARANTIA} citas este mes"><div class="pips">${Array.from({length:Math.max(GARANTIA,n)},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><b>${n}/${GARANTIA}</b>${done(n)?`<span class="chk">${CHECK}Cumplido</span>`:`<span class="sub">faltan ${GARANTIA-n}</span>`}</div>`;
 
 function render(){
  if(S.loading){app.innerHTML='<div class="login"><p class="sub">Cargando…</p></div>';return}
@@ -265,10 +276,10 @@ function clientView(c){
  const pipe=cs.filter(a=>['propuesta','negociacion'].includes(a.etapa)).reduce((s,a)=>s+(+a.valor||0),0);
  const ganado=cs.filter(a=>a.etapa==='ganado').reduce((s,a)=>s+(+a.valor||0),0);
  const pend=cs.filter(a=>a.fechaSeg&&a.fechaSeg<=iso(today)&&!['ganado','perdido'].includes(a.etapa));
- const kpis=`<div class="kpis"><div class="kpi"><b>${n} de ${GARANTIA}</b><span>Citas garantizadas este mes</span></div><div class="kpi"><b>${prox.length}</b><span>Próximas citas</span></div><div class="kpi"><b>${money(pipe)}</b><span>En propuesta y negociación</span></div><div class="kpi"><b>${money(ganado)}</b><span>Ganado (valor mensual)</span></div><div class="kpi"><b style="color:${pend.length?'var(--bad)':'inherit'}">${pend.length}</b><span>Seguimientos para hoy o vencidos</span></div></div>`;
+ const kpis=`<div class="kpis"><div class="kpi ${done(n)?'ok':''}"><b>${n}/${GARANTIA}${done(n)?`<span class="chk">${CHECK}</span>`:''}</b><span>${done(n)?'Garantía del mes cumplida':'Citas garantizadas este mes'}</span></div><div class="kpi"><b>${prox.length}</b><span>Próximas citas</span></div><div class="kpi"><b>${money(pipe)}</b><span>En propuesta y negociación</span></div><div class="kpi"><b>${money(ganado)}</b><span>Ganado (valor mensual)</span></div><div class="kpi"><b style="color:${pend.length?'var(--bad)':'inherit'}">${pend.length}</b><span>Seguimientos para hoy o vencidos</span></div></div>`;
  if(S.tab==='tablero')return `<div class="head"><div><h1>Seguimiento de prospectos</h1><p>Arrastra cada tarjeta a su etapa. Abre una tarjeta para anotar el resultado y el próximo paso.</p></div><button class="btn main" data-a="newprosp">Agregar prospecto</button></div>${kpis}${board(c.id)}`;
  const past=cs.filter(a=>a.origen==='nexus'&&a.fecha&&a.fecha<iso(today)).sort((a,b)=>b.fecha.localeCompare(a.fecha));
- const li=a=>{const d=new Date(a.fecha+'T12:00');return `<li data-open="${a.id}" style="cursor:pointer"><div class="date"><b>${d.getDate()}</b><span>${d.toLocaleDateString('es-MX',{month:'short'})}</span></div><div><b>${esc(a.prospecto)}</b><div class="sub">${esc(a.contacto)}, ${esc(a.puesto)} · ${esc(a.hora)} · ${esc(a.modalidad)}</div></div><span class="tag ${estClass(a.estado)}">${esc(a.estado)}</span></li>`};
+ const li=a=>{const d=new Date(a.fecha+'T12:00');return `<li data-open="${a.id}" style="cursor:pointer"><div class="date"><b>${d.getDate()}</b><span>${d.toLocaleDateString('es-MX',{month:'short'})}</span></div><div><b>${esc(a.prospecto)}</b><div class="sub">${[a.contacto&&a.contacto+(a.puesto?', '+a.puesto:''),a.hora,a.modalidad].filter(Boolean).map(esc).join(' · ')}</div>${a.direccion&&a.modalidad==='Presencial'?`<div class="sub">${esc(a.direccion)}</div>`:''}</div><span class="tag ${estClass(a.estado)}">${esc(a.estado)}</span></li>`};
  return `<div class="head"><div><h1>Hola, ${esc(c.contacto.split(' ')[0])}</h1><p>Estas son las citas que Nexus ha agendado para ${esc(c.empresa)}.</p></div><button class="btn main" data-tab="tablero">Abrir seguimiento</button></div>${kpis}
  <div class="panel" style="padding:16px 18px"><h2 style="margin-bottom:10px">Garantía de ${today.toLocaleDateString('es-MX',{month:'long'})}</h2>${meter(n)}<p class="sub" style="margin:8px 0 0">Las citas no efectivas se reponen sin costo y no cuentan para la garantía.</p></div>
  <div class="split"><div class="panel"><div class="ph"><h2>Próximas citas</h2></div><ul class="list">${prox.map(li).join('')||'<li class="empty" style="display:block">No hay citas próximas.</li>'}</ul></div>
@@ -295,14 +306,14 @@ ${c.pass?'Contraseña: '+esc(c.pass)+'\n\nPuedes cambiarla en el botón Contrase
   return shell(m?'Nueva cita':'Agregar prospecto',m?'La verá el cliente en su portal al guardar.':'Se agrega a la columna Prospecto propio.',`${m?`<div class="f"><label for="xc">Cliente</label><select id="xc">${db.clientes.map(c=>`<option value="${c.id}">${esc(c.empresa)}</option>`).join('')}</select></div>`:''}
   <div class="f2"><div class="f"><label for="xp">Empresa prospecto</label><input id="xp" required></div><div class="f"><label for="xn">Contacto</label><input id="xn"></div></div>
   <div class="f2"><div class="f"><label for="xu">Puesto</label><input id="xu"></div><div class="f"><label for="xt">Teléfono</label><input id="xt"></div></div>
-  ${m?`<div class="f2"><div class="f"><label for="xf">Fecha</label><input id="xf" type="date" value="${addD(3)}"></div><div class="f"><label for="xh">Hora</label><input id="xh" type="time" value="11:00"></div></div><div class="f2"><div class="f"><label for="xm">Modalidad</label><select id="xm"><option>Online</option><option>Presencial</option></select></div><div class="f"><label for="xe">Ejecutivo Nexus</label><input id="xe" value="Fernanda"></div></div>`:''}
+  ${m?`<div class="f2"><div class="f"><label for="xf">Fecha</label><input id="xf" type="date" value="${addD(3)}"></div><div class="f"><label for="xh">Hora</label><input id="xh" type="time" value="11:00"></div></div><div class="f2"><div class="f"><label for="xm">Modalidad</label><select id="xm" data-dir="xdW"><option>Online</option><option>Presencial</option></select></div><div class="f"><label for="xe">Ejecutivo Nexus</label><input id="xe" value="Fernanda"></div></div><div class="f" id="xdW" hidden><label for="xd">Dirección de la cita</label><input id="xd" placeholder="Calle, número, colonia, ciudad"></div>`:''}
   <div class="f"><label for="xci">Ciudad</label><input id="xci"></div><div class="f"><label for="xo">Notas</label><textarea id="xo"></textarea></div>`,m?'savecita':'saveprosp');}
  if(!S.open)return '';
  const a=db.citas.find(x=>x.id===S.open);if(!a)return '';
  const isM=S.user.rol==='master';const c=cli(a.clienteId);
- const nexusFields=isM&&a.origen==='nexus'?`<div class="f2"><div class="f"><label for="eFe">Fecha</label><input id="eFe" type="date" value="${a.fecha}"></div><div class="f"><label for="eHo">Hora</label><input id="eHo" type="time" value="${esc(a.hora)}"></div></div><div class="f2"><div class="f"><label for="eEs">Estado de la cita</label><select id="eEs">${ESTADOS.map(e=>`<option ${a.estado===e?'selected':''}>${e}</option>`).join('')}</select></div><div class="f"><label for="eMo">Modalidad</label><select id="eMo">${['Online','Presencial'].map(e=>`<option ${a.modalidad===e?'selected':''}>${e}</option>`).join('')}</select></div></div>`:'';
+ const nexusFields=isM&&a.origen==='nexus'?`<div class="f2"><div class="f"><label for="eFe">Fecha</label><input id="eFe" type="date" value="${a.fecha}"></div><div class="f"><label for="eHo">Hora</label><input id="eHo" type="time" value="${esc(a.hora)}"></div></div><div class="f2"><div class="f"><label for="eEs">Estado de la cita</label><select id="eEs">${ESTADOS.map(e=>`<option ${a.estado===e?'selected':''}>${e}</option>`).join('')}</select></div><div class="f"><label for="eMo">Modalidad</label><select id="eMo" data-dir="eDiW">${['Online','Presencial'].map(e=>`<option ${a.modalidad===e?'selected':''}>${e}</option>`).join('')}</select></div></div><div class="f" id="eDiW" ${a.modalidad==='Presencial'?'':'hidden'}><label for="eDi">Dirección de la cita</label><input id="eDi" value="${esc(a.direccion)}" placeholder="Calle, número, colonia, ciudad"></div>`:'';
  return shell(a.prospecto,`${esc(a.contacto)}${a.puesto?', '+esc(a.puesto):''}${isM?' · Cliente: '+esc(c.empresa):''}`,`
- <dl class="ro"><h3>${a.origen==='nexus'?'Datos de la cita (agendada por Nexus)':'Prospecto agregado por el cliente'}</h3>${a.fecha?`<dt>Fecha</dt><dd>${fmt(a.fecha)} · ${esc(a.hora)}</dd>`:''}${a.modalidad?`<dt>Modalidad</dt><dd>${esc(a.modalidad)}</dd>`:''}<dt>Ciudad</dt><dd>${esc(a.ciudad)||'—'}</dd>${a.telefono?`<dt>Teléfono</dt><dd>${esc(a.telefono)}</dd>`:''}${a.estado?`<dt>Estado</dt><dd><span class="tag ${estClass(a.estado)}">${esc(a.estado)}</span></dd>`:''}${a.ejecutivo?`<dt>Ejecutivo</dt><dd>${esc(a.ejecutivo)}</dd>`:''}</dl>
+ <dl class="ro"><h3>${a.origen==='nexus'?'Datos de la cita (agendada por Nexus)':'Prospecto agregado por el cliente'}</h3>${a.fecha?`<dt>Fecha</dt><dd>${fmt(a.fecha)} · ${esc(a.hora)}</dd>`:''}${a.modalidad?`<dt>Modalidad</dt><dd>${esc(a.modalidad)}</dd>`:''}${a.direccion&&a.modalidad==='Presencial'?`<dt>Dirección</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.direccion)}" target="_blank" rel="noopener">${esc(a.direccion)}</a></dd>`:''}<dt>Ciudad</dt><dd>${esc(a.ciudad)||'—'}</dd>${a.telefono?`<dt>Teléfono</dt><dd>${esc(a.telefono)}</dd>`:''}${a.estado?`<dt>Estado</dt><dd><span class="tag ${estClass(a.estado)}">${esc(a.estado)}</span></dd>`:''}${a.ejecutivo?`<dt>Ejecutivo</dt><dd>${esc(a.ejecutivo)}</dd>`:''}</dl>
  ${nexusFields}
  <div class="f2"><div class="f"><label for="eEt">Etapa</label><select id="eEt">${ETAPAS.map(e=>`<option value="${e.k}" ${a.etapa===e.k?'selected':''}>${e.t}</option>`).join('')}</select></div><div class="f"><label for="eVa">Valor estimado mensual (MXN)</label><input id="eVa" type="number" min="0" step="500" value="${a.valor||''}"></div></div>
  <div class="f2"><div class="f"><label for="ePr">Próximo paso</label><input id="ePr" value="${esc(a.proximo)}"></div><div class="f"><label for="eFs">Fecha de seguimiento</label><input id="eFs" type="date" value="${a.fechaSeg||''}"></div></div>
@@ -339,13 +350,13 @@ async function act2(k){
   else{db.clientes.push({id:'c'+uid(),puesto:'',inicio:iso(today),estado:'Activo',...row});save();}
   S.newCli=false;}
  else if(k==='savecita'||k==='saveprosp'){if(!v('xp')){toast('Escribe la empresa del prospecto');return}const m=k==='savecita';
-  const a={id:uid(),clienteId:m?v('xc'):S.user.clienteId,fecha:m?v('xf'):'',hora:m?v('xh'):'',prospecto:v('xp'),contacto:v('xn'),puesto:v('xu'),telefono:v('xt'),ciudad:v('xci'),modalidad:m?v('xm'):'',estado:m?'Agendada':'',etapa:m?'agendada':'prospecto',valor:0,proximo:'',fechaSeg:'',notas:v('xo'),ejecutivo:m?v('xe'):'',origen:m?'nexus':'cliente',hist:[]};
+  const a={id:uid(),clienteId:m?v('xc'):S.user.clienteId,fecha:m?v('xf'):'',hora:m?v('xh'):'',prospecto:v('xp'),contacto:v('xn'),puesto:v('xu'),telefono:v('xt'),ciudad:v('xci'),modalidad:m?v('xm'):'',direccion:m&&v('xm')==='Presencial'?v('xd'):'',estado:m?'Agendada':'',etapa:m?'agendada':'prospecto',valor:0,proximo:'',fechaSeg:'',notas:v('xo'),ejecutivo:m?v('xe'):'',origen:m?'nexus':'cliente',hist:[]};
   log(a,m?'Cita agendada por Nexus':'Prospecto agregado por el cliente');
-  if(LIVE){await api('cita',{cliente_id:a.clienteId,fecha:a.fecha,hora:a.hora,prospecto:a.prospecto,contacto:a.contacto,puesto:a.puesto,telefono:a.telefono,ciudad:a.ciudad,modalidad:a.modalidad,estado:a.estado,ejecutivo:a.ejecutivo,notas:a.notas,hist:pend.map(x=>x.texto)});await load()}
+  if(LIVE){await api('cita',{cliente_id:a.clienteId,fecha:a.fecha,hora:a.hora,prospecto:a.prospecto,contacto:a.contacto,puesto:a.puesto,telefono:a.telefono,ciudad:a.ciudad,modalidad:a.modalidad,direccion:a.direccion,estado:a.estado,ejecutivo:a.ejecutivo,notas:a.notas,hist:pend.map(x=>x.texto)});await load()}
   else{db.citas.push(a);save();}
   S.newCita=S.newProsp=false;}
  else if(k==='savecard'){const a=db.citas.find(x=>x.id===S.open);const f={};
-  if(document.getElementById('eEs')){const ne=v('eEs');if(ne!==a.estado)log(a,'Estado: '+ne);a.estado=ne;if(v('eFe')!==a.fecha)log(a,'Cita movida al '+fmt(v('eFe')));a.fecha=v('eFe');a.hora=v('eHo');a.modalidad=v('eMo');Object.assign(f,{estado:a.estado,fecha:a.fecha,hora:a.hora,modalidad:a.modalidad});}
+  if(document.getElementById('eEs')){const ne=v('eEs');if(ne!==a.estado)log(a,'Estado: '+ne);a.estado=ne;if(v('eFe')!==a.fecha)log(a,'Cita movida al '+fmt(v('eFe')));a.fecha=v('eFe');a.hora=v('eHo');a.modalidad=v('eMo');a.direccion=a.modalidad==='Presencial'?v('eDi'):'';Object.assign(f,{estado:a.estado,fecha:a.fecha,hora:a.hora,modalidad:a.modalidad,direccion:a.direccion});}
   const et=v('eEt');if(et!==a.etapa)log(a,'Etapa: '+ETAPAS.find(e=>e.k===et).t);a.etapa=et;
   a.valor=+v('eVa')||0;a.proximo=v('ePr');a.fechaSeg=v('eFs');if(v('eNo')!==a.notas&&v('eNo'))log(a,'Notas actualizadas');a.notas=v('eNo');
   Object.assign(f,{etapa:a.etapa,valor:a.valor,proximo:a.proximo,fecha_seg:a.fechaSeg,notas:a.notas});
@@ -381,6 +392,7 @@ app.addEventListener('click',e=>{
  if(t.dataset.open){S.open=t.dataset.open;render();}
 });
 app.addEventListener('change',e=>{
+ if(e.target.dataset.dir){const w=document.getElementById(e.target.dataset.dir);if(w)w.hidden=e.target.value!=='Presencial'}
  if(e.target.id==='fCli'){S.fCli=e.target.value;render()}
  if(e.target.id==='fEst'){S.fEst=e.target.value;render()}
  if(e.target.id==='selCli'){S.fCli=e.target.value;render()}

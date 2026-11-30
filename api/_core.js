@@ -78,6 +78,7 @@ export function makeHandler(sql, secret) {
       etapa text not null default 'agendada', valor numeric default 0, proximo text, fecha_seg date, notas text,
       creado timestamptz default now(), actualizado timestamptz default now())`;
     await sql`create index if not exists citas_cliente on citas (cliente_id, fecha)`;
+    await sql`alter table citas add column if not exists direccion text`;
     await sql`create table if not exists historial (
       id bigserial primary key,
       cita_id uuid not null references citas on delete cascade,
@@ -133,7 +134,7 @@ export function makeHandler(sql, secret) {
   async function selectCitas(clienteId) {
     // El filtro va como parámetro: null = todas (solo master llega aquí con null)
     return sql`select id, cliente_id, origen, to_char(fecha,'YYYY-MM-DD') fecha, to_char(hora,'HH24:MI') hora,
-      prospecto, contacto, puesto, telefono, ciudad, modalidad, estado, ejecutivo, etapa, valor::float valor,
+      prospecto, contacto, puesto, telefono, ciudad, modalidad, direccion, estado, ejecutivo, etapa, valor::float valor,
       proximo, to_char(fecha_seg,'YYYY-MM-DD') fecha_seg, notas
       from citas where (${clienteId}::uuid is null or cliente_id = ${clienteId}::uuid)`;
   }
@@ -216,9 +217,9 @@ export function makeHandler(sql, secret) {
       const clienteId = m ? b.cliente_id : u.cliente_id;
       if (!clienteId || !b.prospecto) throw httpErr(400, 'Falta el cliente o la empresa del prospecto.');
       const estado = m ? (ESTADOS.includes(b.estado) ? b.estado : 'Agendada') : null;
-      const r = await sql`insert into citas (cliente_id, origen, fecha, hora, prospecto, contacto, puesto, telefono, ciudad, modalidad, estado, ejecutivo, etapa, notas)
+      const r = await sql`insert into citas (cliente_id, origen, fecha, hora, prospecto, contacto, puesto, telefono, ciudad, modalidad, direccion, estado, ejecutivo, etapa, notas)
         values (${clienteId}, ${m ? 'nexus' : 'cliente'}, ${m ? nz(b.fecha) : null}, ${m ? nz(b.hora) : null}, ${txt(b.prospecto, 200)},
-          ${txt(b.contacto, 200)}, ${txt(b.puesto, 200)}, ${txt(b.telefono, 50)}, ${txt(b.ciudad, 100)}, ${m ? txt(b.modalidad, 50) : null},
+          ${txt(b.contacto, 200)}, ${txt(b.puesto, 200)}, ${txt(b.telefono, 50)}, ${txt(b.ciudad, 100)}, ${m ? txt(b.modalidad, 50) : null}, ${m && b.modalidad === 'Presencial' ? txt(b.direccion, 300) : null},
           ${estado}, ${m ? txt(b.ejecutivo, 100) : null}, ${m ? 'agendada' : 'prospecto'}, ${txt(b.notas)}) returning id`;
       await addHist(r[0].id, u.id, b.hist);
       return { id: r[0].id };
@@ -242,7 +243,7 @@ export function makeHandler(sql, secret) {
       if (u.rol === 'master' && f.estado !== undefined) {
         if (!ESTADOS.includes(f.estado)) throw httpErr(400, 'Estado no válido.');
         await sql`update citas set estado = ${f.estado}, fecha = ${nz(f.fecha) ?? null}::date, hora = ${nz(f.hora) ?? null}::time,
-          modalidad = ${txt(f.modalidad, 50)} where id = ${b.id}`;
+          modalidad = ${txt(f.modalidad, 50)}, direccion = ${f.modalidad === 'Presencial' ? txt(f.direccion, 300) : null} where id = ${b.id}`;
       }
       await addHist(b.id, u.id, b.hist);
       return { ok: true };
