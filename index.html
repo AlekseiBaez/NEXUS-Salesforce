@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-MX">
+<html lang="es-MX" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<script>document.documentElement.classList.replace("no-js","js")</script>
 <style>
 /* Dirección: consultoría B2B limpia. Blanco y gris claro, tinta azul marino, un solo acento naranja para acciones. Fotografía real como protagonista. */
 :root{
@@ -177,6 +178,21 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .fill.nx{background:var(--accent)}
 .saving{font:800 1.5rem/1.2 var(--f-display);color:var(--accent-text)}
 
+/* Vendedor vs Nexus */
+#calculadora .split{row-gap:40px}
+.full-row{grid-column:1/-1}
+th.nx-col{color:var(--accent-text)}
+.vs td{vertical-align:top}
+/* Quién hace qué */
+.roles{margin-top:44px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.role{border-radius:var(--r);padding:24px;display:grid;gap:12px;align-content:start}
+.role.us{background:var(--navy);color:var(--navy-fg)}
+.role.us .eyebrow{color:#FF9A5E}
+.role.you{background:var(--card);border:1px solid var(--line)}
+.role ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.role li{display:flex;gap:10px}
+.role li::before{content:"✓";font-weight:800;color:var(--ok)}
+.role.us li::before{color:#3CC79E}
 /* Garantía */
 .guar{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;color:var(--navy-fg);border-radius:24px;padding:56px 48px;box-shadow:var(--sh-2)}
 .guar::before{background:linear-gradient(90deg,rgba(11,18,32,.93) 0%,rgba(11,18,32,.85) 55%,rgba(11,18,32,.6) 100%)}
@@ -237,7 +253,7 @@ footer nav a:hover{color:var(--ink)}
   .flow::before{left:27px;right:auto;top:28px;bottom:28px;width:2px;height:auto;background:linear-gradient(180deg,var(--line),var(--accent))}
   .step{grid-template-columns:56px 1fr;justify-items:start;text-align:left;column-gap:16px;row-gap:4px;padding:0}
   .step .dot{grid-row:span 3}
-  .gate{grid-template-columns:1fr}
+  .gate,.roles{grid-template-columns:1fr}
   .gate-mid{max-width:none}
   .plans{grid-template-columns:1fr}
   .onboard,.proof .wrap{grid-template-columns:1fr 1fr}
@@ -256,6 +272,36 @@ footer nav a:hover{color:var(--ink)}
   .m-cta .btn{width:100%}
   body{padding-bottom:76px}
 }
+/* ===== Movimiento ===== */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.js .reveal.in{opacity:1;transform:none}
+.js .hero-copy>*{opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.js .hero-copy>*:nth-child(2){animation-delay:.08s}.js .hero-copy>*:nth-child(3){animation-delay:.16s}.js .hero-copy>*:nth-child(4){animation-delay:.24s}.js .hero-copy>*:nth-child(5){animation-delay:.32s}
+.js .hero .badge{opacity:0;animation:rise .8s .6s cubic-bezier(.2,.7,.2,1) forwards,bob 5s 1.6s ease-in-out infinite}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.hero>img.bg{animation:kb 18s ease-out both}
+@keyframes kb{from{scale:1.12}to{scale:1}}
+.photo-bg>img.bg{will-change:transform}
+.js .flow::before{transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.4,0,.2,1)}
+.js .flow.in::before{transform:scaleX(1)}
+.js .flow .step{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--i)*220ms + 200ms)}
+.js .flow.in .step{opacity:1;transform:none}
+.js .flow .step .dot{transition:background .3s,border-color .3s,color .3s,box-shadow .3s;transition-delay:calc(var(--i)*220ms + 300ms)}
+.js .flow.in .step .dot{border-color:var(--accent);box-shadow:0 0 0 6px var(--accent-soft)}
+.mode,.plan,.gate-box,.role,.ob{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.mode:hover,.plan:hover,.gate-box:hover{transform:translateY(-6px);box-shadow:var(--sh-2)}
+.mode>img.bg{transition:scale .8s cubic-bezier(.2,.7,.2,1)}
+.mode:hover>img.bg{scale:1.05}
+.plan.feat{animation:glow 3.5s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:var(--sh-2)}50%{box-shadow:0 0 0 6px var(--accent-soft),var(--sh-2)}}
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%)}
+.btn-primary:hover::after{transform:translateX(120%);transition:transform .7s ease}
+.js .guar.in .seal{animation:stamp .7s .2s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes stamp{from{scale:1.6;opacity:0}to{scale:1;opacity:1}}
+@media (max-width:980px){.js .flow::before{transform:scaleY(0);transform-origin:top}.js .flow.in::before{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.js .reveal,.js .hero-copy>*,.js .hero .badge,.js .flow .step{opacity:1!important;transform:none!important}.js .flow::before{transform:none!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -282,9 +328,9 @@ footer nav a:hover{color:var(--ink)}
   <img class="bg" src="img/hero.jpg" alt="" width="2000" height="1125" fetchpriority="high">
   <div class="wrap">
     <div class="hero-copy">
-      <span class="eyebrow">Consultoría de ventas para logística · 15+ años</span>
+      <span class="eyebrow">Para dueños, directores y áreas comerciales de logística</span>
       <h1>Citas de venta con empresas que <span>sí envían</span>.</h1>
-      <p class="lead">Prospectamos, calificamos y agendamos reuniones con quien decide la logística en e‑commerce, distribuidoras y manufactura de tu ciudad. Online o presenciales, tú eliges.</p>
+      <p class="lead">Nosotros hacemos lo más difícil: las llamadas en frío de primer contacto. Investigamos, llamamos, calificamos y te entregamos la reunión agendada con quien decide los envíos. Tú o tu vendedor solo llegan a vender, online o en persona.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="#contacto">Agenda tu diagnóstico gratis</a>
         <a class="btn btn-ghost" href="#proceso">Ver el proceso</a>
@@ -304,10 +350,57 @@ footer nav a:hover{color:var(--ink)}
 
 <section class="proof" aria-label="Respaldo" style="padding-block:28px">
   <div class="wrap">
-    <div class="kpi"><b>15+ años</b><span>generando citas para logística en CDMX</span></div>
-    <div class="kpi"><b>5 citas al mes</b><span>garantizadas desde el primer mes</span></div>
+    <div class="kpi"><b><span data-count="15">15</span>+ años</b><span>de modelo probado en CDMX, ahora en toda la República</span></div>
+    <div class="kpi"><b><span data-count="5">5</span> citas al mes</b><span>garantizadas desde el primer mes</span></div>
     <div class="kpi"><b>Online o presencial</b><span>la modalidad la eliges tú</span></div>
     <div class="kpi"><b>Mail Boxes Etc.</b><span>entre las marcas que han confiado en nosotros</span></div>
+  </div>
+</section>
+
+<section id="calculadora">
+  <div class="wrap split">
+    <div>
+      <div class="sec-head" style="margin-bottom:24px"><span class="eyebrow">Vendedor propio vs Nexus</span><h2>Un vendedor te cuesta más de $35,000 al mes y tarda hasta 4 meses en traerte la primera cita</h2></div>
+      <div class="cost-list" aria-label="Costo mensual de un vendedor">
+        <div><span>Sueldo promedio, ventas en logística</span><b>$20,630</b></div>
+        <div><span>IMSS, INFONAVIT, ISN y prestaciones</span><b>≈ $6,600</b></div>
+        <div><span>Celular, CRM y viáticos</span><b>≈ $3,000</b></div>
+        <div><span>Comisiones</span><b>≈ $5,000</b></div>
+        <div><span><strong>Total mensual</strong></span><b><strong>≈ $35,200</strong></b></div>
+      </div>
+      <p class="note" style="margin-top:10px">Sueldo: promedio de Jooble, noviembre 2026. Cargas: factor 1.32 sobre sueldo bruto. Herramientas y comisiones son estimados.</p>
+    </div>
+    <div class="calc" aria-label="Calculadora vendedor contra Nexus">
+      <h3>Vendedor contra Nexus, primer año</h3>
+      <div class="field"><div class="field-row"><label for="c-sueldo">Sueldo bruto mensual</label><output id="o-sueldo"></output></div><input id="c-sueldo" type="range" min="12000" max="40000" step="500" value="20500"></div>
+      <div class="field"><div class="field-row"><label for="c-com">Comisiones al mes</label><output id="o-com"></output></div><input id="c-com" type="range" min="0" max="15000" step="500" value="5000"></div>
+      <div class="field"><div class="field-row"><label for="c-ramp">Meses de reclutamiento y capacitación</label><output id="o-ramp"></output></div><input id="c-ramp" type="range" min="1" max="6" step="1" value="3"></div>
+      <div class="compare">
+        <div class="cbar"><div class="lbl"><span>Vendedor contratado</span><b id="o-emp"></b></div><div class="track"><div class="fill emp" id="b-emp"></div></div></div>
+        <div class="cbar"><div class="lbl"><span>Nexus, plan Arranque</span><b id="o-nx"></b></div><div class="track"><div class="fill nx" id="b-nx"></div></div></div>
+        <p class="saving" id="o-save"></p>
+        <p class="note" id="o-ramp-note"></p>
+        <p class="note">Incluye reclutamiento (1 mes de sueldo) y herramientas por $3,000 al mes. Precio Nexus sin IVA.</p>
+      </div>
+    </div>
+
+    <div class="vs full-row">
+      <div class="table-wrap" style="margin-top:0">
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">Vendedor propio</th><th scope="col" class="nx-col">Nexus</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Reclutamiento</th><td>1 a 2 meses para encontrarlo</td><td class="y">No aplica</td></tr>
+            <tr><th scope="row">Capacitación</th><td>2 a 3 meses en conocer tu servicio, tarifas y mercado</td><td class="y">Diagnóstico de 3 días</td></tr>
+            <tr><th scope="row">Primeras citas</th><td>Mes 3 o 4</td><td class="y">Semana 2 o 3</td></tr>
+            <tr><th scope="row">Costo mensual</th><td>≈ $35,200 con cargas, herramientas y comisiones</td><td class="y">Desde $8,000 + IVA, deducible</td></tr>
+            <tr><th scope="row">Llamadas en frío</th><td>Las hace él, si tiene tiempo y no se desanima</td><td class="y">Las hacemos nosotros, todos los días</td></tr>
+            <tr><th scope="row">Si no funciona</th><td>Liquidación y volver a empezar</td><td class="y">Cancelas; el primer mes está garantizado</td></tr>
+            <tr><th scope="row">Resultado garantizado</th><td class="n">No</td><td class="y">5 citas calificadas al mes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:10px">Tiempos de reclutamiento y capacitación estimados para un puesto de ventas B2B en logística.</p>
+    </div>
   </div>
 </section>
 
@@ -351,13 +444,18 @@ footer nav a:hover{color:var(--ink)}
     <div class="sec-head"><span class="eyebrow">Proceso de citas</span><h2>De la lista de empresas a la cita confirmada, en 6 pasos</h2>
       <p class="lead">El mismo sistema que usamos desde hace más de 15 años. Las primeras citas llegan entre la semana 2 y la 3.</p></div>
     <ol class="flow" aria-label="Proceso de generación de citas">
-      <li class="step"><span class="dot">1</span><span class="when">Días 1 a 3</span><h3>Diagnóstico</h3><p>Zona, tipo de carga, volumen mínimo, tarifas y modalidad de cita.</p></li>
-      <li class="step"><span class="dot">2</span><span class="when">Semana 1</span><h3>Cliente ideal y lista</h3><p>Empresas que envían en tu zona y quién decide en cada una. Tú la apruebas.</p></li>
-      <li class="step"><span class="dot">3</span><span class="when">Semanas 1 a 4</span><h3>Contacto multicanal</h3><p>Llamada, WhatsApp, correo y LinkedIn con guiones del sector.</p></li>
-      <li class="step"><span class="dot">4</span><span class="when">Cada prospecto</span><h3>Calificación</h3><p>Validamos volumen, zona, necesidad y que hablamos con quien decide.</p></li>
-      <li class="step"><span class="dot">5</span><span class="when">Semana 2 en adelante</span><h3>Cita agendada</h3><p>Online o presencial, en tu calendario, con ficha del prospecto y recordatorios.</p></li>
-      <li class="step"><span class="dot">6</span><span class="when">Cada mes</span><h3>Reporte y ajuste</h3><p>Resultado de cada cita, reposición de las no efectivas y ajuste de la lista.</p></li>
+      <li class="step" style="--i:0"><span class="dot">1</span><span class="when">Días 1 a 3</span><h3>Diagnóstico</h3><p>Zona, tipo de carga, volumen mínimo, tarifas y modalidad de cita.</p></li>
+      <li class="step" style="--i:1"><span class="dot">2</span><span class="when">Semana 1</span><h3>Cliente ideal y lista</h3><p>Empresas que envían en tu zona y quién decide en cada una. Tú la apruebas.</p></li>
+      <li class="step" style="--i:2"><span class="dot">3</span><span class="when">Semanas 1 a 4</span><h3>Contacto multicanal</h3><p>Llamada, WhatsApp, correo y LinkedIn con guiones del sector.</p></li>
+      <li class="step" style="--i:3"><span class="dot">4</span><span class="when">Cada prospecto</span><h3>Calificación</h3><p>Validamos volumen, zona, necesidad y que hablamos con quien decide.</p></li>
+      <li class="step" style="--i:4"><span class="dot">5</span><span class="when">Semana 2 en adelante</span><h3>Cita agendada</h3><p>Online o presencial, en tu calendario, con ficha del prospecto y recordatorios.</p></li>
+      <li class="step" style="--i:5"><span class="dot">6</span><span class="when">Cada mes</span><h3>Reporte y ajuste</h3><p>Resultado de cada cita, reposición de las no efectivas y ajuste de la lista.</p></li>
     </ol>
+
+    <div class="roles">
+      <div class="role us"><span class="eyebrow">Nosotros hacemos</span><ul><li>Investigación de empresas y de quién decide</li><li>Llamadas en frío de primer contacto</li><li>Seguimiento por WhatsApp, correo y LinkedIn</li><li>Calificación y agenda de la reunión</li><li>Confirmaciones y reposición de citas no efectivas</li></ul></div>
+      <div class="role you"><span class="eyebrow">Tú o tu vendedor</span><ul><li>Llegan a la reunión, online o en persona</li><li>Presentan su servicio y cotizan</li><li>Cierran la venta</li></ul></div>
+    </div>
 
     <div class="gate">
       <div class="gate-box yes">
@@ -429,34 +527,7 @@ footer nav a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section class="alt" id="calculadora">
-  <div class="wrap split">
-    <div>
-      <div class="sec-head" style="margin-bottom:24px"><span class="eyebrow">Haz la cuenta</span><h2>Un vendedor te cuesta más de $35,000 al mes y tarda 3 meses en arrancar</h2></div>
-      <div class="cost-list" aria-label="Costo mensual de un vendedor">
-        <div><span>Sueldo promedio, ventas en logística</span><b>$20,630</b></div>
-        <div><span>IMSS, INFONAVIT, ISN y prestaciones</span><b>≈ $6,600</b></div>
-        <div><span>Celular, CRM y viáticos</span><b>≈ $3,000</b></div>
-        <div><span>Comisiones</span><b>≈ $5,000</b></div>
-        <div><span><strong>Total mensual</strong></span><b><strong>≈ $35,200</strong></b></div>
-      </div>
-      <p class="note" style="margin-top:10px">Sueldo: promedio de Jooble, noviembre 2026. Cargas: factor 1.32 sobre sueldo bruto. Herramientas y comisiones son estimados.</p>
-    </div>
-    <div class="calc" aria-label="Calculadora vendedor contra Nexus">
-      <h3>Vendedor contra Nexus, primer año</h3>
-      <div class="field"><div class="field-row"><label for="c-sueldo">Sueldo bruto mensual</label><output id="o-sueldo"></output></div><input id="c-sueldo" type="range" min="12000" max="40000" step="500" value="20500"></div>
-      <div class="field"><div class="field-row"><label for="c-com">Comisiones al mes</label><output id="o-com"></output></div><input id="c-com" type="range" min="0" max="15000" step="500" value="5000"></div>
-      <div class="field"><div class="field-row"><label for="c-ramp">Meses de capacitación</label><output id="o-ramp"></output></div><input id="c-ramp" type="range" min="1" max="6" step="1" value="3"></div>
-      <div class="compare">
-        <div class="cbar"><div class="lbl"><span>Vendedor contratado</span><b id="o-emp"></b></div><div class="track"><div class="fill emp" id="b-emp"></div></div></div>
-        <div class="cbar"><div class="lbl"><span>Nexus, plan Arranque</span><b id="o-nx"></b></div><div class="track"><div class="fill nx" id="b-nx"></div></div></div>
-        <p class="saving" id="o-save"></p>
-        <p class="note" id="o-ramp-note"></p>
-        <p class="note">Incluye reclutamiento (1 mes de sueldo) y herramientas por $3,000 al mes. Precio Nexus sin IVA.</p>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <section id="garantia">
   <div class="wrap">
@@ -485,9 +556,9 @@ footer nav a:hover{color:var(--ink)}
 
 <section class="alt">
   <div class="wrap cov">
-    <div><svg id="cov-map" viewBox="0 0 660 400" role="img" aria-label="Mapa de cobertura: rutas desde CDMX a las principales ciudades"></svg></div>
+    <div><svg id="cov-map" viewBox="0 0 660 400" role="img" aria-label="Mapa de cobertura: principales ciudades de la República"></svg></div>
     <div>
-      <div class="sec-head" style="margin-bottom:20px"><span class="eyebrow">Cobertura</span><h2>De CDMX a todo México</h2><p class="lead">En CDMX y Estado de México ya trabajamos desde hace años. Esta oferta es para el resto del país.</p></div>
+      <div class="sec-head" style="margin-bottom:20px"><span class="eyebrow">Cobertura</span><h2>Probado en CDMX. Ahora en toda la República.</h2><p class="lead">Generamos citas con empresas de tu propia plaza, estés donde estés. El modelo lleva más de 15 años funcionando en CDMX y Estado de México; esta oferta es para el resto del país.</p></div>
       <div class="city-btns" id="city-btns"></div>
       <div class="city-info" id="city-info" aria-live="polite"></div>
     </div>
@@ -502,9 +573,10 @@ footer nav a:hover{color:var(--ink)}
       <details><summary>¿Qué es una cita calificada?</summary><p>Una reunión con quien decide los envíos, en una empresa que cumple el volumen que definimos contigo y que está en tu zona de servicio.</p></details>
       <details><summary>¿Cómo funciona la garantía del primer mes?</summary><p>Si en el primer mes no te entregamos las 5 citas calificadas, te devolvemos lo que pagaste. Las condiciones exactas quedan en el contrato.</p></details>
       <details><summary>¿Qué pasa si el prospecto no llega?</summary><p>Esa cita no cuenta. La reagendamos o te damos una nueva sin costo.</p></details>
-      <details><summary>¿Quién hace las llamadas?</summary><p>Nuestro equipo, con el sistema que usamos desde hace más de 15 años en el sector logístico.</p></details>
+      <details><summary>¿Quién hace las llamadas?</summary><p>Nuestro equipo. Hacemos las llamadas en frío de primer contacto, que es la parte más pesada de la venta, con el sistema que usamos desde hace más de 15 años en el sector logístico.</p></details>
+      <details><summary>¿Quién atiende las citas?</summary><p>Tú, tu director comercial o tu vendedor. Si hoy no tienes vendedor, el dueño o director atiende las reuniones y nosotros nos encargamos de llenarle la agenda.</p></details>
       <details><summary>¿Es deducible?</summary><p>Sí. Emitimos CFDI por servicios de consultoría comercial.</p></details>
-      <details><summary>¿Atienden CDMX y Estado de México?</summary><p>Ahí ya trabajamos con clientes desde hace años. Esta oferta es para empresas del resto del país.</p></details>
+      <details><summary>¿Tengo que estar en CDMX?</summary><p>No. El modelo se probó en CDMX y Estado de México, donde ya trabajamos desde hace años. Ahora generamos citas para empresas de toda la República, con prospectos de su propia plaza o de la cobertura que manejen.</p></details>
     </div>
   </div>
 </section>
@@ -516,22 +588,30 @@ footer nav a:hover{color:var(--ink)}
       <div class="sec-head" style="margin-bottom:0"><span class="eyebrow on-dark">Diagnóstico gratis</span><h2>En 30 minutos te decimos cuántas citas podemos generar en tu zona</h2>
         <p class="lead">Sin costo y sin compromiso. Te contactamos en menos de 24 horas hábiles.</p></div>
       <ol class="contact-points">
-        <li><span><b>Nos cuentas tu operación</b>Zona, tipo de carga y a quién quieres venderle.</span></li>
+        <li><span><b>Nos cuentas tu operación</b>Servicios, cobertura y a quién quieres venderle.</span></li>
         <li><span><b>Te mostramos empresas reales de tu zona</b>Una muestra de prospectos que podrían enviar contigo.</span></li>
         <li><span><b>Te proponemos plan y modalidad</b>Citas online, presenciales o ambas.</span></li>
       </ol>
     </div>
     <form class="lead-form" id="lead-form" novalidate>
       <label>Nombre<input id="f-name" name="name" required autocomplete="name"></label>
+      <label>Puesto<select id="f-role" name="role" required><option value="">Elige tu puesto</option><option>Dueño o socio</option><option>Director general</option><option>Director o gerente comercial</option><option>Otro</option></select></label>
       <label>Empresa<input id="f-company" name="company" required autocomplete="organization"></label>
       <label>WhatsApp<input id="f-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></label>
-      <label>Ciudad<select id="f-city" name="city" required><option value="">Elige tu ciudad</option></select></label>
-      <label class="full">Tipo de empresa<select id="f-type" name="type" required><option value="">Elige una opción</option><option>Paquetería o franquicia de envíos</option><option>Operador logístico</option><option>Transporte de carga</option><option>Envíos internacionales</option><option>Otra</option></select></label>
-      <fieldset class="full"><legend>Modalidad de citas que prefieres</legend>
+      <label class="full">Servicios que ofrece tu empresa<input id="f-services" name="services" required placeholder="Ej. paquetería, carga consolidada, almacenaje, última milla"></label>
+      <label>Ciudad de servicio<select id="f-city" name="city" required><option value="">Elige tu ciudad</option></select></label>
+      <label>Cobertura<select id="f-cov" name="coverage" required><option value="">Elige una opción</option><option>Local (mi ciudad)</option><option>Estatal</option><option>Regional (varios estados)</option><option>Nacional</option><option>Internacional</option></select></label>
+      <fieldset class="full"><legend>Modalidad de citas</legend>
         <div class="seg-ctl">
           <label><input type="radio" name="mode" value="online">Online</label>
           <label><input type="radio" name="mode" value="presencial">Presencial</label>
-          <label><input type="radio" name="mode" value="ambas" checked>Ambas</label>
+          <label><input type="radio" name="mode" value="segun-prospecto" checked>Según el prospecto</label>
+        </div>
+      </fieldset>
+      <fieldset class="full"><legend>¿Hoy tienes un vendedor que pueda atender las reuniones?</legend>
+        <div class="seg-ctl">
+          <label><input type="radio" name="seller" value="si" required>Sí</label>
+          <label><input type="radio" name="seller" value="no">No, las atiendo yo</label>
         </div>
       </fieldset>
       <button class="btn btn-primary full" type="submit">Quiero mi diagnóstico gratis</button>
@@ -560,21 +640,18 @@ footer nav a:hover{color:var(--ink)}
   const svg=document.getElementById("cov-map");
   for(let x=10;x<660;x+=20)for(let y=10;y<400;y+=20)svg.appendChild(el("circle",{cx:x,cy:y,r:1.1,fill:"var(--line)"}));
   const [hx,hy]=P(hub[0],hub[1]);
-  cities.forEach(c=>{const [x,y]=P(c[1],c[2]);const mx=(hx+x)/2,my=(hy+y)/2-Math.hypot(x-hx,y-hy)*.22;
-    svg.appendChild(el("path",{d:`M${hx},${hy} Q${mx},${my} ${x},${y}`,fill:"none",stroke:"var(--accent)","stroke-width":1.3,"stroke-opacity":.35,"stroke-dasharray":"4 5","data-city":c[0]}))});
+  const ring=el("circle",{r:16,fill:"none",stroke:"var(--accent)","stroke-width":2,"stroke-opacity":.5});svg.appendChild(ring);
   cities.forEach(c=>{const [x,y]=P(c[1],c[2]);svg.appendChild(el("circle",{cx:x,cy:y,r:5,fill:"var(--ink)","data-dot":c[0]}))});
-  svg.appendChild(el("circle",{cx:hx,cy:hy,r:16,fill:"var(--accent)","fill-opacity":.15}));
-  svg.appendChild(el("circle",{cx:hx,cy:hy,r:8,fill:"var(--accent)"}));
-  const ht=el("text",{x:hx-14,y:hy+30,"font-size":12,"font-weight":600,"font-family":"Inter, sans-serif",fill:"var(--ink)"});ht.textContent="CDMX · 15+ años";svg.appendChild(ht);
+  svg.appendChild(el("circle",{cx:hx,cy:hy,r:6,fill:"var(--muted)"}));
+  const ht=el("text",{x:hx-30,y:hy+24,"font-size":11,"font-weight":600,"font-family":"Inter, sans-serif",fill:"var(--muted)"});ht.textContent="CDMX · modelo probado";svg.appendChild(ht);
   const tag=el("g",{}),tagBg=el("rect",{rx:6,height:24,fill:"var(--ink)"}),tagT=el("text",{"font-size":12,"font-weight":600,"font-family":"Inter, sans-serif",fill:"var(--bg)"});
   tag.append(tagBg,tagT);svg.appendChild(tag);
 
   const info={"Monterrey":"Corredor industrial del norte: manufactura, autopartes y comercio con EUA.","Guadalajara":"E‑commerce, alimentos y electrónica con alto volumen de envíos.","Querétaro":"Parques industriales y centros de distribución del Bajío.","León":"Calzado, cuero y distribución hacia todo el Bajío.","Puebla":"Automotriz, textil y paso hacia el sureste.","Tijuana":"Maquiladoras y logística transfronteriza.","Mérida":"Centro logístico de la península."};
   const btns=document.getElementById("city-btns"),box=document.getElementById("city-info"),sel=document.getElementById("f-city");
   function pick(n){btns.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.city===n?"true":"false"));
-    svg.querySelectorAll("path[data-city]").forEach(p=>{const on=p.dataset.city===n;p.setAttribute("stroke-opacity",on?1:.3);p.setAttribute("stroke-width",on?2.6:1.3);p.setAttribute("stroke-dasharray",on?"0":"4 5")});
-    const cc=cities.find(c=>c[0]===n);if(cc){const [x,y]=P(cc[1],cc[2]);tagT.textContent=n;const w=n.length*7.2+16;const tx=Math.min(x+10,650-w);tagBg.setAttribute("x",tx);tagBg.setAttribute("y",y-30);tagBg.setAttribute("width",w);tagT.setAttribute("x",tx+8);tagT.setAttribute("y",y-14);
-      svg.querySelectorAll("circle[data-dot]").forEach(d=>{const on=d.dataset.dot===n;d.setAttribute("r",on?7:5);d.setAttribute("fill",on?"var(--accent)":"var(--ink)")})}
+    const cc=cities.find(c=>c[0]===n);if(cc){const [x,y]=P(cc[1],cc[2]);tagT.textContent=n;const w=n.length*7.2+16;const tx=Math.min(x+10,650-w);tagBg.setAttribute("x",tx);tagBg.setAttribute("y",y-30);tagBg.setAttribute("width",w);tagT.setAttribute("x",tx+8);tagT.setAttribute("y",y-14);ring.setAttribute("cx",x);ring.setAttribute("cy",y);
+      svg.querySelectorAll("circle[data-dot]").forEach(d=>{const on=d.dataset.dot===n;d.setAttribute("r",on?8:5);d.setAttribute("fill",on?"var(--accent)":"var(--ink)")})}
     box.innerHTML=`<strong>${n}</strong><br>${info[n]||"Plaza disponible. Armamos tu lista de prospectos con empresas que envían en tu zona."}<br><a href="#contacto">Pedir diagnóstico para ${n} →</a>`}
   const feat=["Monterrey","Guadalajara","Querétaro","León","Puebla","Tijuana","Mérida"];
   [...feat,...cities.map(c=>c[0]).filter(n=>!feat.includes(n))].forEach(n=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.dataset.city=n;b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>pick(n));btns.appendChild(b);
@@ -593,8 +670,26 @@ footer nav a:hover{color:var(--ink)}
     document.getElementById("o-ramp-note").textContent="El vendedor empieza a producir en el mes "+(rv+1)+". Con Nexus tienes citas desde el primer mes, garantizadas."}
   [s,c,r].forEach(i=>i.addEventListener("input",calc));calc();
 
+
+  // ===== Movimiento =====
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revSel=".sec-head,.mode,.plan,.table-wrap,.ob,.gate-box,.gate-mid,.role,.calc,.cost-list,.guar,.cov>div,.faq details,.kpi,.contact-points li,form.lead-form,.vs";
+  const els=[...document.querySelectorAll(revSel)];
+  els.forEach(e=>{e.classList.add("reveal");const sib=[...e.parentElement.children].filter(x=>x.matches(revSel));const k=sib.indexOf(e);if(k>0)e.style.setProperty("--d",Math.min(k,6)*90+"ms")});
+  const flow=document.querySelector(".flow");
+  const countUp=el=>{const t=+el.dataset.count;if(reduce){el.textContent=t;return}const t0=performance.now();const tick=n=>{const p=Math.min((n-t0)/1200,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};el.textContent=0;requestAnimationFrame(tick)};
+  if("IntersectionObserver" in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");en.target.querySelectorAll("[data-count]").forEach(countUp);io.unobserve(en.target)}}),{threshold:.15,rootMargin:"0px 0px -40px 0px"});
+    els.forEach(e=>io.observe(e));if(flow)io.observe(flow);
+  }else{els.forEach(e=>e.classList.add("in"));flow&&flow.classList.add("in")}
+  if(!reduce){
+    const bgs=[...document.querySelectorAll(".photo-bg:not(.mode)>img.bg")];let ticking=false;
+    const par=()=>{const vh=innerHeight;bgs.forEach(img=>{const r=img.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const c=(r.top+r.height/2-vh/2)/vh;img.style.transform=`translate3d(0,${(c*-40).toFixed(1)}px,0) scale(1.1)`});ticking=false};
+    addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(par)}},{passive:true});par();
+  }
+
   const f=document.getElementById("lead-form"),ok=document.getElementById("form-ok");
-  f.addEventListener("submit",e=>{e.preventDefault();const miss=[...f.querySelectorAll("[required]")].filter(i=>!i.value.trim());ok.hidden=false;
+  f.addEventListener("submit",e=>{e.preventDefault();const miss=[...f.querySelectorAll("input:not([type=radio])[required],select[required]")].filter(i=>!i.value.trim());if(!f.querySelector("input[name=seller]:checked"))miss.push(f.querySelector("input[name=seller]"));ok.hidden=false;
     if(miss.length){ok.textContent="Completa todos los campos para enviar.";miss[0].focus();return}
     ok.textContent="Gracias, "+document.getElementById("f-name").value.trim()+". El envío de este formulario todavía se está configurando; muy pronto podrás mandarnos tus datos desde aquí."});
 })();
