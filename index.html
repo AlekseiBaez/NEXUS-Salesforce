@@ -245,6 +245,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 footer nav a{text-decoration:none;color:var(--muted);padding:4px 8px}
 footer nav a:hover{color:var(--ink)}
 .m-cta{display:none}
+.m-login{display:none}
+nav.main .btn-ghost{margin-left:8px}
 
 @media (max-width:980px){
   .hero .wrap,.split,.cov,.modes{grid-template-columns:1fr}
@@ -267,6 +269,7 @@ footer nav a:hover{color:var(--ink)}
 @media (max-width:640px){
   section{padding-block:64px}
   nav.main{display:none}
+  .m-login{display:inline-flex;white-space:nowrap;padding:8px 12px;font-size:.86rem;flex-shrink:0}
   form.lead-form,.onboard{grid-template-columns:1fr}
   .m-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:29;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
   .m-cta .btn{width:100%}
@@ -318,8 +321,10 @@ footer nav a:hover{color:var(--ink)}
       <a href="#proceso">Proceso</a>
       <a href="#plan">Plan</a>
       <a href="#garantia">Garantía</a>
+      <a class="btn btn-ghost btn-sm" href="https://nexus-salesforce.vercel.app/portal/">Acceso clientes</a>
       <a class="btn btn-primary btn-sm" href="#contacto">Agenda tu diagnóstico</a>
     </nav>
+    <a class="btn btn-ghost btn-sm m-login" href="https://nexus-salesforce.vercel.app/portal/">Acceso clientes</a>
   </div>
 </header>
 
@@ -624,7 +629,7 @@ footer nav a:hover{color:var(--ink)}
 
 <footer><div class="wrap">
   <span>© 2026 Nexus · Consultoría de ventas especializada en logística</span>
-  <nav aria-label="Pie"><a href="#modalidad">Modalidad</a><a href="#proceso">Proceso</a><a href="#plan">Plan</a><a href="#contacto">Diagnóstico gratis</a></nav>
+  <nav aria-label="Pie"><a href="#modalidad">Modalidad</a><a href="#proceso">Proceso</a><a href="#plan">Plan</a><a href="#contacto">Diagnóstico gratis</a><a href="https://nexus-salesforce.vercel.app/portal/">Acceso clientes</a></nav>
 </div></footer>
 <div class="m-cta"><a class="btn btn-primary" href="#contacto">Agenda tu diagnóstico gratis</a></div>
 
