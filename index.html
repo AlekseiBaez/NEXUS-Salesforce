@@ -614,6 +614,7 @@ footer nav a:hover{color:var(--ink)}
           <label><input type="radio" name="seller" value="no">No, las atiendo yo</label>
         </div>
       </fieldset>
+      <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button class="btn btn-primary full" type="submit">Quiero mi diagnóstico gratis</button>
       <p class="form-ok" id="form-ok" hidden></p>
     </form>
@@ -700,9 +701,15 @@ footer nav a:hover{color:var(--ink)}
   }
 
   const f=document.getElementById("lead-form"),ok=document.getElementById("form-ok");
-  f.addEventListener("submit",e=>{e.preventDefault();const miss=[...f.querySelectorAll("input:not([type=radio])[required],select[required]")].filter(i=>!i.value.trim());if(!f.querySelector("input[name=seller]:checked"))miss.push(f.querySelector("input[name=seller]"));ok.hidden=false;
+  f.addEventListener("submit",async e=>{e.preventDefault();const miss=[...f.querySelectorAll("input:not([type=radio])[required],select[required]")].filter(i=>!i.value.trim());if(!f.querySelector("input[name=seller]:checked"))miss.push(f.querySelector("input[name=seller]"));ok.hidden=false;
     if(miss.length){ok.textContent="Completa todos los campos para enviar.";miss[0].focus();return}
-    ok.textContent="Gracias, "+document.getElementById("f-name").value.trim()+". El envío de este formulario todavía se está configurando; muy pronto podrás mandarnos tus datos desde aquí."});
+    const btn=f.querySelector("button[type=submit]"),nombre=document.getElementById("f-name").value.trim();
+    btn.disabled=true;ok.textContent="Enviando…";
+    try{const r=await fetch("/api/contacto",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+      if(!r.ok)throw new Error(r.status);
+      ok.textContent="Gracias, "+nombre+". Recibimos tus datos y te escribiremos por WhatsApp.";f.reset();
+    }catch(err){ok.textContent="No pudimos enviar tus datos en este momento. Intenta de nuevo en unos minutos.";}
+    btn.disabled=false});
 })();
 </script>
 </body>

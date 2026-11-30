@@ -7,10 +7,57 @@ const DIAS = 30;
 const ESTADOS = ['Agendada', 'Confirmada', 'Realizada', 'No efectiva', 'Reagendada', 'Cancelada'];
 const ETAPAS = ['prospecto', 'agendada', 'realizada', 'propuesta', 'negociacion', 'ganado', 'perdido'];
 
+async function initLeads(sql) {
+  await sql`create table if not exists leads (
+    id bigserial primary key, nombre text, puesto text, empresa text, whatsapp text, servicios text,
+    ciudad text, cobertura text, modalidad text, vendedor text, creado timestamptz default now())`;
+}
+
+// Formulario de la web pública: guarda la solicitud en Neon y, si Resend está configurado, avisa por correo.
+export function makeContacto(sql) {
+  let ready = null;
+  const t = (x, n = 300) => String(x ?? '').trim().slice(0, n);
+  return async function handler(req, res) {
+    try {
+      if (req.method !== 'POST') return send(res, 405, { error: 'Usa POST' });
+      if (!sql) return send(res, 503, { error: 'nodb' });
+      const b = req.body || {};
+      if (b.web) return send(res, 200, { ok: true }); // campo trampa para bots
+      const d = { nombre: t(b.name, 120), puesto: t(b.role, 80), empresa: t(b.company, 160), whatsapp: t(b.phone, 40),
+        servicios: t(b.services, 400), ciudad: t(b.city, 80), cobertura: t(b.coverage, 80), modalidad: t(b.mode, 40), vendedor: t(b.seller, 10) };
+      if (!d.nombre || !d.empresa || !d.whatsapp) return send(res, 400, { error: 'Faltan datos.' });
+      await (ready ??= initLeads(sql).catch((e) => { ready = null; throw e; }));
+      await sql`insert into leads (nombre, puesto, empresa, whatsapp, servicios, ciudad, cobertura, modalidad, vendedor)
+        values (${d.nombre}, ${d.puesto}, ${d.empresa}, ${d.whatsapp}, ${d.servicios}, ${d.ciudad}, ${d.cobertura}, ${d.modalidad}, ${d.vendedor})`;
+      let correo = false;
+      const key = process.env.RESEND_API_KEY, to = process.env.CONTACT_TO;
+      if (key && to) {
+        const esc = (x) => x.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const filas = [['Nombre', d.nombre], ['Puesto', d.puesto], ['Empresa', d.empresa], ['WhatsApp', d.whatsapp], ['Servicios', d.servicios],
+          ['Ciudad', d.ciudad], ['Cobertura', d.cobertura], ['Modalidad', d.modalidad], ['¿Tiene vendedor?', d.vendedor]];
+        try {
+          const r = await fetch('https://api.resend.com/emails', {
+            method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              from: process.env.CONTACT_FROM || 'Nexus <onboarding@resend.dev>', to: to.split(',').map((x) => x.trim()),
+              subject: `Nueva solicitud: ${d.empresa} (${d.ciudad || 'sin ciudad'})`,
+              html: '<table cellpadding="6">' + filas.map(([k, v]) => `<tr><td><b>${k}</b></td><td>${esc(v || '—')}</td></tr>`).join('') + '</table>',
+            }),
+          });
+          correo = r.ok;
+          if (!r.ok) console.error('Resend', r.status, await r.text());
+        } catch (e) { console.error('Resend', e); }
+      }
+      send(res, 200, { ok: true, correo });
+    } catch (e) { console.error(e); send(res, 500, { error: 'Error del servidor' }); }
+  };
+}
+
 export function makeHandler(sql, secret) {
   let ready = null;
 
   async function init() {
+    await initLeads(sql);
     await sql`create table if not exists clientes (
       id uuid primary key default gen_random_uuid(),
       empresa text not null, contacto text, puesto text, email text, whatsapp text, ciudad text, modalidad text,
@@ -145,6 +192,12 @@ export function makeHandler(sql, secret) {
         : await sql`select cita_id, to_char(fecha,'YYYY-MM-DD') fecha, texto from historial order by id`;
       return { clientes, citas, historial };
     },
+    async leads(req, u) {
+      need(u, 'master');
+      const leads = await sql`select id, to_char(creado at time zone 'America/Mexico_City','YYYY-MM-DD HH24:MI') creado,
+        nombre, puesto, empresa, whatsapp, servicios, ciudad, cobertura, modalidad, vendedor from leads order by id desc limit 500`;
+      return { leads };
+    },
     async cliente(req, u, b) {
       need(u, 'master');
       const email = clean(b.email);
@@ -202,7 +255,7 @@ export function makeHandler(sql, secret) {
       const fn = actions[a];
       if (!fn) return send(res, 404, { error: 'Acción desconocida' });
       if (!sql) return send(res, 503, { error: 'nodb' });
-      if (a !== 'me' && a !== 'data') {
+      if (a !== 'me' && a !== 'data' && a !== 'leads') {
         if (req.method !== 'POST' || !String(req.headers['content-type'] || '').includes('application/json')) return send(res, 405, { error: 'Usa POST con JSON' });
       }
       await (ready ??= init().catch((e) => { ready = null; throw e; }));
