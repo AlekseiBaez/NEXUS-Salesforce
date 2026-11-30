@@ -177,6 +177,80 @@ form.lead-form input,form.lead-form select{font:inherit;padding:13px;border:1px 
 footer{padding-block:32px;font-size:.85rem;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
+/* ===== Profundidad y realismo ===== */
+:root{
+  --sh-1:0 1px 2px rgba(19,35,63,.06),0 4px 12px -2px rgba(19,35,63,.08);
+  --sh-2:0 2px 4px rgba(19,35,63,.06),0 14px 32px -8px rgba(19,35,63,.18);
+  --sh-3:0 4px 8px rgba(9,17,32,.12),0 30px 60px -12px rgba(9,17,32,.45);
+}
+.grain{position:relative;isolation:isolate}
+.grain::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+header.top{box-shadow:0 10px 30px -18px rgba(0,0,0,.6);backdrop-filter:saturate(1.2)}
+.hero{background:radial-gradient(900px 520px at 85% 20%,rgba(255,106,26,.28),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(19,168,135,.16),transparent 60%),linear-gradient(180deg,#13233F,#0D1A30)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%)}
+.hero .wrap{position:relative}
+.btn-orange{background:linear-gradient(180deg,#FF8240,#FF6A1A 55%,#F05A0C);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 26px -10px rgba(255,106,26,.9)}
+.hero-visual{position:relative;min-width:0;padding:28px 0 36px 28px}
+.photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/4.3;background:linear-gradient(160deg,#2B4573,#1A2C4D);box-shadow:var(--sh-3);transform:perspective(1400px) rotateY(-6deg) rotateX(2deg);transform-origin:left center}
+.photo svg{position:absolute;inset:auto 0 0;width:100%;height:auto}
+.photo::before{content:"";position:absolute;inset:0;z-index:1;background:var(--img) center/cover no-repeat}
+.photo::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 45%,rgba(9,17,32,.55));pointer-events:none}
+.ui{position:absolute;z-index:3;background:#fff;color:#13233F;border-radius:18px;box-shadow:var(--sh-3);font-size:.9rem}
+.ui-agenda{top:0;left:0;width:min(250px,62%);overflow:hidden}
+.ui-agenda header{background:linear-gradient(180deg,#FF7A33,#FF6A1A);color:#fff;padding:12px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.ui-agenda header small{font:600 .7rem var(--f-mono);opacity:.85}
+.ui-agenda ul{list-style:none;margin:0;padding:10px;display:grid;gap:8px}
+.ui-agenda li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:#F3FBF8;font:500 .8rem/1.3 var(--f-body)}
+.ui-agenda li b{font:600 .75rem var(--f-mono);color:#0E7C63}
+.ui-agenda li.new{background:#FFF4DC}
+.ui-agenda li.new b{color:#A86B00}
+.ui-toast{top:38%;right:-8px;display:flex;gap:12px;align-items:center;padding:12px 16px 12px 12px;border-radius:999px;background:#13A887;color:#fff}
+.ui-toast i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;flex:none}
+.ui-toast b{display:block;font-weight:700}
+.ui-toast small{font:500 .72rem var(--f-mono);opacity:.9}
+.ui-meter{bottom:0;left:8%;width:min(270px,66%);padding:16px 18px;display:grid;gap:10px}
+.ui-meter .row{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.ui-meter .row b{font:800 1.6rem/1 var(--f-display)}
+.ui-meter .bar{height:10px;border-radius:99px;background:#FFE9DA;overflow:hidden}
+.ui-meter .bar span{display:block;height:100%;width:100%;border-radius:inherit;background:linear-gradient(90deg,#FFC23D,#FF6A1A);animation:grow 2.4s cubic-bezier(.2,.8,.2,1) both}
+.ui-meter .dots{display:flex;gap:6px}
+.ui-meter .dots span{flex:1;height:26px;border-radius:8px;background:#E5F7F2;display:grid;place-items:center;font:600 .7rem var(--f-mono);color:#0E7C63}
+@keyframes grow{from{width:0}}
+.stats{background:linear-gradient(180deg,#FF7A33,#FF6A1A);position:relative;box-shadow:0 24px 40px -30px rgba(255,106,26,.9)}
+.stats .wrap{position:relative}
+.stat{padding-left:16px;border-left:2px solid rgba(255,255,255,.35)}
+.seg,.plan,.calc,.city-info,.client,form.lead-form{box-shadow:var(--sh-1)}
+.seg{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.seg::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--orange),var(--sun))}
+.seg:hover{transform:translateY(-6px);box-shadow:var(--sh-2)}
+.seg svg{filter:drop-shadow(0 6px 10px rgba(19,35,63,.15))}
+.plan{transition:transform .25s ease,box-shadow .25s ease}
+.plan:hover{transform:translateY(-6px);box-shadow:var(--sh-2)}
+.plan.feat{transform:translateY(-10px);box-shadow:0 30px 60px -24px rgba(255,106,26,.6),var(--sh-2)}
+.guar{border:0;box-shadow:var(--sh-2),0 0 0 2px var(--ink);background:radial-gradient(500px 300px at 0% 50%,var(--soft),transparent 70%),var(--surface)}
+.seal{filter:drop-shadow(0 18px 24px rgba(255,106,26,.45));transform:rotate(-8deg)}
+section.dark{background:radial-gradient(800px 500px at 100% 0%,rgba(255,106,26,.16),transparent 60%),linear-gradient(180deg,#13233F,#0D1A30)}
+.funnel svg{filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
+.cov svg{box-shadow:var(--sh-2)}
+.cbar .track{box-shadow:inset 0 1px 3px rgba(19,35,63,.15)}
+/* Equipo real */
+.team{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.team figure{margin:0;position:relative;border-radius:24px;overflow:hidden;min-height:300px;background:linear-gradient(160deg,#2B4573,#13233F);box-shadow:var(--sh-2)}
+.team figure::before{content:"";position:absolute;inset:0;background:var(--img) center/cover no-repeat}
+.team figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(9,17,32,.8))}
+.team figcaption{position:absolute;z-index:1;left:20px;right:20px;bottom:18px;color:#fff;display:grid;gap:4px}
+.team figcaption b{font:700 1.15rem/1.2 var(--f-display)}
+.team figcaption span{font:500 .78rem var(--f-mono);color:#FFC23D;letter-spacing:.06em;text-transform:uppercase}
+.team .tall{grid-row:span 2;min-height:420px}
+.proof{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:28px}
+@media (max-width:920px){
+  .team{grid-template-columns:1fr}.team .tall{grid-row:auto;min-height:320px}
+  .hero-visual{padding:20px 0 30px 12px;max-width:520px}
+  .photo{transform:none}
+}
 @media (max-width:920px){
   .hero .wrap,.split,.cov,.system{grid-template-columns:1fr}
   .segs,.stats .wrap{grid-template-columns:1fr 1fr}
@@ -222,7 +296,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </header>
 
 <main id="top">
-<section class="hero">
+<section class="hero grain">
   <div class="wrap">
     <div class="hero-copy">
       <span class="kicker" style="color:var(--sun)">Consultoría de ventas · Sector logístico</span>
@@ -234,8 +308,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a class="btn btn-line" href="#sistema">Ver cómo funciona</a>
       </div>
     </div>
-    <div class="scene" aria-hidden="true">
-      <svg viewBox="0 0 560 440">
+    <div class="hero-visual" aria-hidden="true">
+      <div class="photo" style="--img:url('img/hero-almacen.jpg')">
+        <svg viewBox="0 0 560 440">
         <!-- road -->
         <path d="M0 360 H560" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
         <path d="M0 392 H560" stroke="rgba(255,255,255,.12)" stroke-width="2" stroke-dasharray="18 14"/>
@@ -256,31 +331,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <circle cx="92" cy="356" r="20" fill="#13233F" stroke="#FFF6EE" stroke-width="5"/>
           <circle cx="292" cy="356" r="20" fill="#13233F" stroke="#FFF6EE" stroke-width="5"/>
         </g>
-        <!-- calendar card -->
-        <g class="float1">
-          <rect x="66" y="40" width="190" height="168" rx="16" fill="#FFFFFF"/>
-          <rect x="66" y="40" width="190" height="42" rx="16" fill="#FF6A1A"/>
-          <rect x="66" y="66" width="190" height="16" fill="#FF6A1A"/>
-          <text x="84" y="68" font-family="DM Sans, sans-serif" font-weight="700" font-size="16" fill="#fff">Agenda · Semana 1</text>
-          <g font-family="JetBrains Mono, monospace" font-size="12" fill="#13233F">
-            <rect x="82" y="96" width="158" height="28" rx="8" fill="#E5F7F2"/><text x="92" y="115">Lun 10:00 · Cita</text>
-            <rect x="82" y="132" width="158" height="28" rx="8" fill="#E5F7F2"/><text x="92" y="151">Mié 12:30 · Cita</text>
-            <rect x="82" y="168" width="158" height="28" rx="8" fill="#FFF1D6"/><text x="92" y="187">Vie 09:00 · Cita</text>
-          </g>
-        </g>
-        <!-- confirmed bubble -->
-        <g class="float2">
-          <rect x="290" y="70" width="200" height="64" rx="32" fill="#13A887"/>
-          <circle cx="322" cy="102" r="16" fill="#fff"/><path d="M314 102l6 6 10-12" fill="none" stroke="#13A887" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="348" y="98" font-family="DM Sans, sans-serif" font-weight="700" font-size="16" fill="#fff">Cita confirmada</text>
-          <text x="348" y="118" font-family="JetBrains Mono, monospace" font-size="11" fill="#E5F7F2">320 envíos / mes</text>
-        </g>
-        <!-- boxes -->
-        <g class="float3">
-          <rect x="300" y="168" width="52" height="46" rx="6" fill="#FFC23D"/><path d="M300 184 H352 M326 168 V184" stroke="#C88F12" stroke-width="3"/>
-          <rect x="326" y="214" width="52" height="46" rx="6" fill="#FFC23D"/><path d="M326 230 H378 M352 214 V230" stroke="#C88F12" stroke-width="3"/>
-        </g>
-      </svg>
+        </svg>
+      </div>
+      <div class="ui ui-agenda float1">
+        <header>Agenda de citas <small>DIC</small></header>
+        <ul>
+          <li><b>LUN 10:00</b><span>Distribuidora del Bajío · León</span></li>
+          <li><b>MIÉ 12:30</b><span>E‑commerce de moda · GDL</span></li>
+          <li class="new"><b>VIE 09:00</b><span>Farmacéutica regional · MTY</span></li>
+        </ul>
+      </div>
+      <div class="ui ui-toast float2">
+        <i><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#13A887" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+        <span><b>Cita confirmada</b><small>320 envíos al mes</small></span>
+      </div>
+      <div class="ui ui-meter float3">
+        <div class="row"><span>Citas este mes</span><b>5/5</b></div>
+        <div class="bar"><span></span></div>
+        <div class="dots"><span>✓</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -322,8 +391,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section class="band soft">
   <div class="wrap">
-    <div class="sec-head" style="margin-bottom:24px"><span class="kicker">Empresas que han trabajado con nosotros</span><h2>Más de 15 años en el sector nos respaldan</h2></div>
-    <div class="clients">
+    <div class="sec-head"><span class="kicker">Un equipo real detrás de cada cita</span><h2>Más de 15 años en el sector nos respaldan</h2>
+      <p class="lead">Ejecutivos que conocen la logística: hablan de tarifas, rutas y volúmenes con quien decide.</p></div>
+    <div class="team">
+      <figure class="tall" style="--img:url('img/ejecutiva.jpg')"><figcaption><span>Prospección diaria</span><b>Llamadas, WhatsApp y seguimiento hasta confirmar la cita.</b></figcaption></figure>
+      <figure style="--img:url('img/cierre.jpg')"><figcaption><span>Cita efectiva</span><b>Te sentamos con quien decide los envíos.</b></figcaption></figure>
+      <figure style="--img:url('img/hero-almacen.jpg')"><figcaption><span>Cobertura nacional</span><b>De CDMX a Monterrey, Guadalajara, Bajío y más.</b></figcaption></figure>
+    </div>
+    <div class="proof">
+      <span class="kicker">Han confiado en nosotros</span>
       <span class="client">Mail Boxes Etc.</span>
     </div>
   </div>
