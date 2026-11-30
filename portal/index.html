@@ -1,3 +1,6 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
 <title>Nexus Portal</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -111,6 +114,9 @@ textarea{width:100%;min-height:80px;resize:vertical}
 .login .acct{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);cursor:pointer;text-align:left}
 .login .acct:hover{border-color:var(--accent)}
 .login .acct small{display:block;color:var(--muted)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;z-index:60;box-shadow:var(--sh-2);max-width:calc(100% - 32px);font-size:14px}
+.msg{margin:0;padding:10px 12px;border-radius:10px;background:var(--surface);font-size:14px}
+.cred{background:var(--surface);border-radius:12px;padding:14px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-family:Inter,sans-serif}
 @media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.f2{grid-template-columns:minmax(0,1fr)}
  .stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);color:var(--muted);font-size:13px}
@@ -118,6 +124,9 @@ textarea{width:100%;min-height:80px;resize:vertical}
 </style>
 
 <div id="app"></div>
+<div id="toast" role="status" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
 
 <script>
 {
@@ -158,13 +167,29 @@ function seed(){
  citas.push({id:'p1',clienteId:'c1',fecha:'',hora:'',prospecto:'Lácteos San Juan',contacto:'Rosa Díaz',puesto:'Compras',telefono:'',ciudad:'Irapuato',modalidad:'',estado:'',etapa:'prospecto',valor:18000,proximo:'Pedir a Nexus que agende cita',fechaSeg:addD(3),notas:'Referido por un cliente actual.',ejecutivo:'',origen:'cliente',hist:[{f:addD(-1),t:'Prospecto agregado por el cliente'}]});
  return {clientes,citas};
 }
+const CFG=window.NEXUS_CONFIG||{};
+const LIVE=!!(CFG.url&&CFG.key&&window.supabase);
+const sb=LIVE?window.supabase.createClient(CFG.url,CFG.key):null;
 const KEY='nexus-portal-demo-v1';
-let db;
-try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!db||!db.clientes)db=seed();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+let db={clientes:[],citas:[]};
+if(!LIVE){try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!db||!db.clientes)db=seed();}
+const save=()=>{if(LIVE)return;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const nz=x=>x===''||x==null?null:x;
+const toCli=r=>({id:r.id,empresa:r.empresa,contacto:r.contacto||'',puesto:r.puesto||'',email:r.email||'',whatsapp:r.whatsapp||'',ciudad:r.ciudad||'',modalidad:r.modalidad||'',inicio:r.inicio||'',estado:r.estado||'Activo'});
+const toCita=(r,h)=>({id:r.id,clienteId:r.cliente_id,fecha:r.fecha||'',hora:(r.hora||'').slice(0,5),prospecto:r.prospecto,contacto:r.contacto||'',puesto:r.puesto||'',telefono:r.telefono||'',ciudad:r.ciudad||'',modalidad:r.modalidad||'',estado:r.estado||'',etapa:r.etapa,valor:+r.valor||0,proximo:r.proximo||'',fechaSeg:r.fecha_seg||'',notas:r.notas||'',ejecutivo:r.ejecutivo||'',origen:r.origen,hist:h.filter(x=>x.cita_id===r.id).map(x=>({f:x.fecha,t:x.texto}))});
+async function load(){
+ const [c,a,h]=await Promise.all([sb.from('clientes').select('*').order('empresa'),sb.from('citas').select('*'),sb.from('historial').select('cita_id,fecha,texto').order('id')]);
+ const err=c.error||a.error||h.error;if(err)throw err;
+ db={clientes:c.data.map(toCli),citas:a.data.map(r=>toCita(r,h.data))};
+}
+const citaRow=a=>({fecha:nz(a.fecha),hora:nz(a.hora),prospecto:a.prospecto,contacto:a.contacto,puesto:a.puesto,telefono:a.telefono,ciudad:a.ciudad,modalidad:nz(a.modalidad),estado:nz(a.estado),ejecutivo:a.ejecutivo,etapa:a.etapa,valor:+a.valor||0,proximo:a.proximo,fecha_seg:nz(a.fechaSeg),notas:a.notas});
+let pend=[];
+async function flushHist(){if(!LIVE||!pend.length)return;const rows=pend;pend=[];const {error}=await sb.from('historial').insert(rows);if(error)throw error}
+let tt;function toast(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,4000)}
+function fail(e){console.error(e);toast('No se pudo guardar: '+(e&&e.message||e))}
+const genPass=()=>'Nx-'+Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
 
-let S={user:null,tab:'resumen',fCli:'',fEst:'',open:null,newCita:false,newProsp:false};
+let S={user:null,tab:'resumen',fCli:'',fEst:'',open:null,newCita:false,newProsp:false,newCli:false,chPass:false,created:null,msg:'',loading:LIVE};
 const app=document.getElementById('app');
 const cli=id=>db.clientes.find(c=>c.id===id);
 const citasDe=id=>db.citas.filter(c=>c.clienteId===id);
@@ -172,18 +197,26 @@ const mesNexus=id=>citasDe(id).filter(c=>c.origen==='nexus'&&c.fecha&&sameMonth(
 const meter=n=>`<div class="meter"><div class="bar"><i class="${n<GARANTIA?'low':''}" style="width:${Math.min(100,n/GARANTIA*100)}%"></i></div><b>${n} de ${GARANTIA}</b></div>`;
 
 function render(){
+ if(S.loading){app.innerHTML='<div class="login"><p class="sub">Cargando…</p></div>';return}
  if(!S.user){app.innerHTML=loginView();return}
  const isM=S.user.rol==='master';
  const c=isM?null:cli(S.user.clienteId);
  const tabs=isM?[['resumen','Clientes'],['citas','Citas'],['tablero','Tablero por cliente']]:[['resumen','Mis citas'],['tablero','Seguimiento']];
- app.innerHTML=`<div class="demo">Prototipo con datos de ejemplo. Los cambios se guardan solo en este navegador. <button class="btn link" data-a="reset">Restablecer datos</button></div>
+ app.innerHTML=`${LIVE?'':'<div class="demo">Modo demostración con datos de ejemplo. Los cambios se guardan solo en este navegador. <button class="btn link" data-a="reset">Restablecer datos</button></div>'}
  <header class="top"><div class="wrap"><div class="logo"><i>N</i>Nexus <small>${isM?'Portal interno':esc(c.empresa)}</small></div>
  <nav class="tabs">${tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</nav>
- <div class="who"><span>${esc(S.user.nombre)}</span><button class="btn sm" data-a="logout">Salir</button></div></div></header>
+ <div class="who"><span>${esc(S.user.nombre)}</span>${LIVE?'<button class="btn sm" data-a="pass">Contraseña</button>':''}<button class="btn sm" data-a="logout">Salir</button></div></div></header>
  <main class="wrap">${isM?masterView():clientView(c)}</main>${drawer()}`;
 }
 
 function loginView(){
+ if(LIVE)return `<div class="login"><form class="box" id="loginF"><div class="logo"><i>N</i>Nexus <small>Portal de citas</small></div>
+ <div><h1 style="font-size:28px">Entrar</h1><p class="sub" style="margin:6px 0 0">Usa el correo y la contraseña que te dio Nexus.</p></div>
+ <div class="f"><label for="lE">Correo</label><input id="lE" type="email" autocomplete="email" required></div>
+ <div class="f"><label for="lP">Contraseña</label><input id="lP" type="password" autocomplete="current-password" required></div>
+ ${S.msg?`<p class="msg">${esc(S.msg)}</p>`:''}
+ <button class="btn main" data-a="login" style="justify-content:center">Entrar</button>
+ <button class="btn link" data-a="signup">Primera vez del administrador: crear mi contraseña</button></form></div>`;
  return `<div class="login"><div class="box"><div class="logo"><i>N</i>Nexus <small>Portal de citas</small></div>
  <div><h1 style="font-size:28px">Entrar</h1><p class="sub" style="margin:6px 0 0">En la versión final cada usuario entra con su correo y un enlace de acceso. Aquí eliges una cuenta de ejemplo.</p></div>
  <div class="opt"><button class="acct" data-login="master"><span><b>Equipo Nexus</b><small>Portal interno: todos los clientes y citas</small></span><span class="tag">Master</span></button>
@@ -199,12 +232,12 @@ function masterView(){
  const prox=db.citas.filter(a=>a.fecha&&a.fecha>=iso(today)&&['Agendada','Confirmada','Reagendada'].includes(a.estado)).length;
  const kpis=`<div class="kpis"><div class="kpi"><b>${act.length}</b><span>Clientes activos</span></div><div class="kpi"><b>${mes.length}</b><span>Citas este mes</span></div><div class="kpi"><b>${prox}</b><span>Próximas citas</span></div><div class="kpi"><b>${cumplen}/${act.length}</b><span>Clientes con garantía cubierta</span></div><div class="kpi"><b>${noEf}</b><span>No efectivas por reponer</span></div></div>`;
  if(S.tab==='citas')return `<div class="head"><div><h1>Citas agendadas</h1><p>Todas las citas de todos los clientes. Haz clic en una para editarla.</p></div><button class="btn main" data-a="newcita">Nueva cita</button></div>${kpis}${citasTable()}`;
- if(S.tab==='tablero'){const id=S.fCli||db.clientes[0].id;return `<div class="head"><div><h1>Tablero por cliente</h1><p>Lo mismo que ve el cliente en su portal.</p></div><select id="selCli">${db.clientes.map(c=>`<option value="${c.id}" ${c.id===id?'selected':''}>${esc(c.empresa)}</option>`).join('')}</select></div>${board(id)}`}
+ if(S.tab==='tablero'){const id=S.fCli||(db.clientes[0]||{}).id;if(!id)return '<div class="head"><h1>Tablero por cliente</h1></div><div class="panel empty">Aún no hay clientes. Agrega el primero en la pestaña Clientes.</div>';return `<div class="head"><div><h1>Tablero por cliente</h1><p>Lo mismo que ve el cliente en su portal.</p></div><select id="selCli">${db.clientes.map(c=>`<option value="${c.id}" ${c.id===id?'selected':''}>${esc(c.empresa)}</option>`).join('')}</select></div>${board(id)}`}
  return `<div class="head"><div><h1>Clientes</h1><p>Avance de la garantía de ${GARANTIA} citas en ${today.toLocaleDateString('es-MX',{month:'long'})}.</p></div><button class="btn" data-a="newcli">Agregar cliente</button></div>${kpis}
  <div class="panel"><div class="scroll"><table class="stack"><thead><tr><th>Cliente</th><th>Contacto</th><th>Ciudad</th><th>Modalidad</th><th>Citas del mes</th><th>Pipeline</th><th>Estado</th><th></th></tr></thead><tbody>
  ${db.clientes.map(c=>{const cs=citasDe(c.id);const pipe=cs.filter(a=>['propuesta','negociacion'].includes(a.etapa)).reduce((s,a)=>s+(+a.valor||0),0);const won=cs.filter(a=>a.etapa==='ganado').length;
  return `<tr><td data-l="Cliente"><b>${esc(c.empresa)}</b><div class="sub">Desde ${fmt(c.inicio)}</div></td><td data-l="Contacto">${esc(c.contacto)}<div class="sub">${esc(c.puesto)}</div></td><td data-l="Ciudad">${esc(c.ciudad)}</td><td data-l="Modalidad">${esc(c.modalidad)}</td><td data-l="Citas del mes">${meter(mesNexus(c.id))}</td><td data-l="Pipeline" class="n">${money(pipe)}<div class="sub">${won} ganadas</div></td><td data-l="Estado"><span class="tag ${c.estado==='Activo'?'ok':'warn'}">${esc(c.estado)}</span></td><td><button class="btn sm" data-ver="${c.id}">Ver portal</button></td></tr>`}).join('')}
- </tbody></table></div></div>`;
+ ${db.clientes.length?'':'<tr><td colspan="8" class="empty">Aún no hay clientes. Usa Agregar cliente.</td></tr>'}</tbody></table></div></div>`;
 }
 
 function citasTable(){
@@ -244,7 +277,13 @@ function board(id){
 }
 
 function drawer(){
- if(S.newCli)return shell('Agregar cliente','',`<div class="f2"><div class="f"><label for="ne">Empresa</label><input id="ne" required></div><div class="f"><label for="nc">Contacto</label><input id="nc" required></div></div><div class="f2"><div class="f"><label for="nm">Correo de acceso al portal</label><input id="nm" type="email" required></div><div class="f"><label for="nw">WhatsApp</label><input id="nw"></div></div><div class="f2"><div class="f"><label for="nci">Ciudad</label><input id="nci"></div><div class="f"><label for="nmo">Modalidad</label><select id="nmo"><option>Online</option><option>Presencial</option><option>Según prospecto</option></select></div></div><p class="sub" style="margin:0">En la versión final, al guardar se envía al cliente un correo con su enlace de acceso.</p>`,'savecli');
+ if(S.created){const c=S.created;return shell('Cliente creado','Envíale estos datos por WhatsApp. La contraseña no se vuelve a mostrar.',`<pre class="cred">Hola ${esc(c.nombre)}, este es tu acceso al portal de citas de Nexus:
+
+${esc(location.href.split('#')[0])}
+Correo: ${esc(c.email)}
+${c.pass?'Contraseña: '+esc(c.pass)+'\n\nPuedes cambiarla en el botón Contraseña.':'(Este correo ya tenía cuenta: usa tu contraseña actual.)'}</pre><button class="btn" type="button" data-a="copycred">Copiar mensaje</button>`,'close')}
+ if(S.chPass)return shell('Cambiar contraseña','',`<div class="f"><label for="np1">Nueva contraseña (mínimo 8 caracteres)</label><input id="np1" type="password" minlength="8" autocomplete="new-password"></div>`,'savepass');
+ if(S.newCli)return shell('Agregar cliente','',`<div class="f2"><div class="f"><label for="ne">Empresa</label><input id="ne" required></div><div class="f"><label for="nc">Contacto</label><input id="nc" required></div></div><div class="f2"><div class="f"><label for="nm">Correo de acceso al portal</label><input id="nm" type="email" required></div><div class="f"><label for="nw">WhatsApp</label><input id="nw"></div></div><div class="f2"><div class="f"><label for="nci">Ciudad</label><input id="nci"></div><div class="f"><label for="nmo">Modalidad</label><select id="nmo"><option>Online</option><option>Presencial</option><option>Según prospecto</option></select></div></div><p class="sub" style="margin:0">Al guardar se crea su acceso al portal con una contraseña temporal que te muestro para que se la envíes.</p>`,'savecli');
  if(S.newCita||S.newProsp){const m=S.newCita;
   return shell(m?'Nueva cita':'Agregar prospecto',m?'La verá el cliente en su portal al guardar.':'Se agrega a la columna Prospecto propio.',`${m?`<div class="f"><label for="xc">Cliente</label><select id="xc">${db.clientes.map(c=>`<option value="${c.id}">${esc(c.empresa)}</option>`).join('')}</select></div>`:''}
   <div class="f2"><div class="f"><label for="xp">Empresa prospecto</label><input id="xp" required></div><div class="f"><label for="xn">Contacto</label><input id="xn"></div></div>
@@ -266,24 +305,74 @@ function drawer(){
 function shell(t,sub,body,act){return `<div class="shade" data-a="close"></div><aside class="drawer" role="dialog" aria-label="${esc(t)}"><div class="dh"><div><h2>${esc(t)}</h2>${sub?`<div class="sub">${sub}</div>`:''}</div><button class="btn sm" data-a="close">Cerrar</button></div><form class="db" id="frm">${body}</form><div class="df"><button class="btn" data-a="close">Cancelar</button><button class="btn main" data-a="${act}">Guardar</button></div></aside>`}
 
 const v=id=>(document.getElementById(id)||{}).value||'';
-const log=(a,t)=>a.hist.push({f:iso(today),t});
-function act(k){
- if(k==='logout'){S={...S,user:null,open:null};}
- else if(k==='reset'){db=seed();save();S.open=null;}
- else if(k==='close'){S.open=null;S.newCita=S.newProsp=S.newCli=false;}
+const log=(a,t)=>{a.hist.push({f:iso(today),t});pend.push({cita_id:a.id,texto:t})};
+let busy=false;
+async function act(k){
+ if(busy)return;busy=true;
+ try{await act2(k)}catch(e){fail(e);if(LIVE){try{await load()}catch(_){}}}
+ busy=false;render();
+}
+async function act2(k){
+ pend=[];
+ if(k==='logout'){if(LIVE)await sb.auth.signOut();S={...S,user:null,open:null,msg:''};}
+ else if(k==='reset'){if(!LIVE){db=seed();save();S.open=null;}}
+ else if(k==='close'){S.open=null;S.newCita=S.newProsp=S.newCli=S.chPass=false;S.created=null;}
  else if(k==='newcita')S.newCita=true;
  else if(k==='newprosp')S.newProsp=true;
  else if(k==='newcli')S.newCli=true;
- else if(k==='savecli'){if(!v('ne'))return;db.clientes.push({id:'c'+uid(),empresa:v('ne'),contacto:v('nc'),puesto:'',email:v('nm'),whatsapp:v('nw'),ciudad:v('nci'),modalidad:v('nmo'),inicio:iso(today),estado:'Activo'});S.newCli=false;save();}
- else if(k==='savecita'||k==='saveprosp'){if(!v('xp'))return;const m=k==='savecita';
-  db.citas.push({id:uid(),clienteId:m?v('xc'):S.user.clienteId,fecha:m?v('xf'):'',hora:m?v('xh'):'',prospecto:v('xp'),contacto:v('xn'),puesto:v('xu'),telefono:v('xt'),ciudad:v('xci'),modalidad:m?v('xm'):'',estado:m?'Agendada':'',etapa:m?'agendada':'prospecto',valor:0,proximo:'',fechaSeg:'',notas:v('xo'),ejecutivo:m?v('xe'):'',origen:m?'nexus':'cliente',hist:[{f:iso(today),t:m?'Cita agendada por Nexus':'Prospecto agregado por el cliente'}]});
-  S.newCita=S.newProsp=false;save();}
+ else if(k==='pass')S.chPass=true;
+ else if(k==='copycred'){try{await navigator.clipboard.writeText(document.querySelector('.cred').textContent);toast('Mensaje copiado')}catch(e){toast('Selecciona el texto y cópialo')}}
+ else if(k==='savepass'){const p=v('np1');if(p.length<8){toast('Usa al menos 8 caracteres');return}const {error}=await sb.auth.updateUser({password:p});if(error)throw error;S.chPass=false;toast('Contraseña actualizada');}
+ else if(k==='login'){S.msg='';const {error}=await sb.auth.signInWithPassword({email:v('lE').trim(),password:v('lP')});if(error){S.msg='Correo o contraseña incorrectos.';return}await boot(true);}
+ else if(k==='signup'){const email=v('lE').trim(),password=v('lP');if(!email||password.length<8){S.msg='Escribe tu correo y una contraseña de al menos 8 caracteres.';return}
+  const {data,error}=await sb.auth.signUp({email,password});if(error){S.msg=error.message;return}
+  if(!data.session){S.msg='Te enviamos un correo para confirmar. Ábrelo y luego entra aquí.';return}await boot(true);}
+ else if(k==='savecli'){if(!v('ne')||!v('nm')){toast('Empresa y correo son obligatorios');return}
+  const row={empresa:v('ne'),contacto:v('nc'),email:v('nm').trim().toLowerCase(),whatsapp:v('nw'),ciudad:v('nci'),modalidad:v('nmo'),inicio:iso(today),estado:'Activo'};
+  if(LIVE){
+   const {data:c,error}=await sb.from('clientes').insert(row).select().single();if(error)throw error;
+   const r2=await sb.from('accesos').insert({email:row.email,rol:'cliente',cliente_id:c.id});if(r2.error)throw r2.error;
+   const pass=genPass();
+   const tmp=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'nexus-tmp'}});
+   const r3=await tmp.auth.signUp({email:row.email,password:pass});
+   const existed=r3.error&&/registered|exists/i.test(r3.error.message);
+   if(r3.error&&!existed)throw r3.error;
+   S.created={nombre:row.contacto.split(' ')[0]||row.empresa,email:row.email,pass:existed?'':pass};
+   await load();
+  }else{db.clientes.push({id:'c'+uid(),puesto:'',...row});save();}
+  S.newCli=false;}
+ else if(k==='savecita'||k==='saveprosp'){if(!v('xp')){toast('Escribe la empresa del prospecto');return}const m=k==='savecita';
+  const a={id:uid(),clienteId:m?v('xc'):S.user.clienteId,fecha:m?v('xf'):'',hora:m?v('xh'):'',prospecto:v('xp'),contacto:v('xn'),puesto:v('xu'),telefono:v('xt'),ciudad:v('xci'),modalidad:m?v('xm'):'',estado:m?'Agendada':'',etapa:m?'agendada':'prospecto',valor:0,proximo:'',fechaSeg:'',notas:v('xo'),ejecutivo:m?v('xe'):'',origen:m?'nexus':'cliente',hist:[]};
+  if(LIVE){const {data,error}=await sb.from('citas').insert({...citaRow(a),cliente_id:a.clienteId,origen:a.origen}).select().single();if(error)throw error;a.id=data.id;}
+  log(a,m?'Cita agendada por Nexus':'Prospecto agregado por el cliente');
+  if(LIVE){await flushHist();await load()}else{db.citas.push(a);save();}
+  S.newCita=S.newProsp=false;}
  else if(k==='savecard'){const a=db.citas.find(x=>x.id===S.open);
   if(document.getElementById('eEs')){const ne=v('eEs');if(ne!==a.estado)log(a,'Estado: '+ne);a.estado=ne;if(v('eFe')!==a.fecha)log(a,'Cita movida al '+fmt(v('eFe')));a.fecha=v('eFe');a.hora=v('eHo');a.modalidad=v('eMo');}
   const et=v('eEt');if(et!==a.etapa)log(a,'Etapa: '+ETAPAS.find(e=>e.k===et).t);a.etapa=et;
   a.valor=+v('eVa')||0;a.proximo=v('ePr');a.fechaSeg=v('eFs');if(v('eNo')!==a.notas&&v('eNo'))log(a,'Notas actualizadas');a.notas=v('eNo');
-  S.open=null;save();}
- render();
+  if(LIVE){const {error}=await sb.from('citas').update(citaRow(a)).eq('id',a.id);if(error)throw error;await flushHist();await load();}else save();
+  S.open=null;}
+}
+async function moveCard(id,etapa){
+ const a=db.citas.find(x=>x.id===id);if(!a||a.etapa===etapa)return;pend=[];
+ a.etapa=etapa;log(a,'Etapa: '+ETAPAS.find(x=>x.k===etapa).t);render();
+ if(!LIVE){save();return}
+ try{const {error}=await sb.from('citas').update({etapa}).eq('id',id);if(error)throw error;await flushHist();}catch(e){fail(e);await load().catch(()=>{});render()}
+}
+async function boot(inAct){
+ try{
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){S.user=null;return}
+  let {data:acc,error}=await sb.rpc('mi_acceso');if(error)throw error;
+  if(!acc){const r=await sb.rpc('reclamar_master');if(r.error)throw r.error;if(r.data)acc={rol:'master'};}
+  if(!acc){await sb.auth.signOut();S.user=null;S.msg='Tu correo todavía no tiene acceso. Pide a Nexus que te dé de alta.';return}
+  await load();
+  const email=session.user.email;
+  S.user=acc.rol==='master'?{rol:'master',nombre:email}:{rol:'cliente',clienteId:acc.cliente_id,nombre:(cli(acc.cliente_id)||{}).contacto||email};
+  S.tab='resumen';S.msg='';
+ }catch(e){S.user=null;S.msg='No se pudo conectar: '+(e.message||e);}
+ finally{S.loading=false;if(!inAct)render();}
 }
 app.addEventListener('click',e=>{
  const t=e.target.closest('[data-a],[data-tab],[data-login],[data-ver],[data-open]');if(!t)return;
@@ -298,13 +387,13 @@ app.addEventListener('change',e=>{
  if(e.target.id==='fEst'){S.fEst=e.target.value;render()}
  if(e.target.id==='selCli'){S.fCli=e.target.value;render()}
 });
-app.addEventListener('submit',e=>e.preventDefault());
+app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='loginF')act('login')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(S.open||S.newCita||S.newProsp||S.newCli))act('close')});
 let dragId=null;
 app.addEventListener('dragstart',e=>{const c=e.target.closest('[data-card]');if(!c)return;dragId=c.dataset.card;c.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(_){}});
 app.addEventListener('dragend',e=>{const c=e.target.closest('[data-card]');if(c)c.classList.remove('drag');document.querySelectorAll('.col.over').forEach(x=>x.classList.remove('over'))});
 app.addEventListener('dragover',e=>{const col=e.target.closest('[data-col]');if(!col||!dragId)return;e.preventDefault();document.querySelectorAll('.col.over').forEach(x=>x!==col&&x.classList.remove('over'));col.classList.add('over')});
-app.addEventListener('drop',e=>{const col=e.target.closest('[data-col]');if(!col||!dragId)return;e.preventDefault();const a=db.citas.find(x=>x.id===dragId);if(a&&a.etapa!==col.dataset.col){a.etapa=col.dataset.col;log(a,'Etapa: '+ETAPAS.find(x=>x.k===a.etapa).t);save()}dragId=null;render()});
-render();
+app.addEventListener('drop',e=>{const col=e.target.closest('[data-col]');if(!col||!dragId)return;e.preventDefault();const id=dragId;dragId=null;moveCard(id,col.dataset.col)});
+if(LIVE){sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&S.user){S.user=null;render()}});boot()}else render();
 }
 </script>
