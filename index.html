@@ -638,10 +638,21 @@ footer nav a:hover{color:var(--ink)}
   const NS="http://www.w3.org/2000/svg";
   const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
   const svg=document.getElementById("cov-map");
-  for(let x=10;x<660;x+=20)for(let y=10;y<400;y+=20)svg.appendChild(el("circle",{cx:x,cy:y,r:1.1,fill:"var(--line)"}));
+  const MX=[[-117.1,32.5],[-114.7,32.7],[-111,31.3],[-108.2,31.3],[-108.2,31.8],[-106.5,31.8],[-104.9,30.6],[-104.4,29.6],[-103.1,29],[-102.4,29.8],[-101.4,29.8],[-100.3,28.3],[-99.5,27.5],[-99.1,26.4],[-97.5,25.9],[-97.4,24.5],[-97.7,22.3],[-97.2,20.7],[-96.1,19.1],[-94.6,18.2],[-92.6,18.6],[-91,19],[-90.6,19.9],[-90.3,21],[-88,21.6],[-86.8,21.4],[-87.4,19.6],[-87.9,18.2],[-89.1,17.8],[-91,17.8],[-90.9,16.8],[-91.7,16.1],[-92.2,14.5],[-93.9,16],[-95.2,16.2],[-96.5,15.7],[-98.6,16.5],[-99.9,16.8],[-101.5,17.6],[-102.2,17.9],[-104.3,19.1],[-105.3,20.4],[-105.6,21.9],[-106.4,23.2],[-107.6,24.7],[-109,25.6],[-109.4,26.6],[-110.6,27.9],[-111.9,28.9],[-112.8,30.2],[-113.1,31.2],[-114.8,31.7],[-114.5,30],[-113.2,28.5],[-112.3,27],[-111.5,25.8],[-110.4,24.2],[-109.4,23.2],[-110.2,22.9],[-111.7,24.5],[-112.2,25.9],[-114.1,27.6],[-115,28.3],[-115.7,29.9],[-116.7,31.3]];
+  const defs=el("defs",{});const pat=el("pattern",{id:"mxdots",width:10,height:10,patternUnits:"userSpaceOnUse"});pat.appendChild(el("circle",{cx:5,cy:5,r:1.3,fill:"var(--accent)","fill-opacity":.35}));defs.appendChild(pat);svg.appendChild(defs);
+  const mxd="M"+MX.map(c=>P(c[0],c[1]).map(v=>v.toFixed(1)).join(",")).join("L")+"Z";
+  svg.appendChild(el("path",{d:mxd,fill:"var(--accent-soft)",stroke:"var(--accent)","stroke-opacity":.45,"stroke-width":1.5,"stroke-linejoin":"round"}));
+  svg.appendChild(el("path",{d:mxd,fill:"url(#mxdots)"}));
+  const lg=el("g",{"font-family":"Inter, sans-serif","font-size":11,fill:"var(--muted)"});
+  [["Cobertura nacional",24,352,"var(--ink)",600,13]].forEach(([t,x,y,f,w,fs])=>{const e=el("text",{x,y,fill:f,"font-weight":w,"font-size":fs});e.textContent=t;lg.appendChild(e)});
+  lg.appendChild(el("circle",{cx:29,cy:370,r:5,fill:"var(--ink)"}));{const e=el("text",{x:40,y:374});e.textContent="Plaza disponible";lg.appendChild(e)}
+  lg.appendChild(el("circle",{cx:146,cy:370,r:5,fill:"var(--muted)"}));{const e=el("text",{x:157,y:374});e.textContent="Modelo probado";lg.appendChild(e)}
+  svg.appendChild(lg);
   const [hx,hy]=P(hub[0],hub[1]);
   const ring=el("circle",{r:16,fill:"none",stroke:"var(--accent)","stroke-width":2,"stroke-opacity":.5});svg.appendChild(ring);
-  cities.forEach(c=>{const [x,y]=P(c[1],c[2]);svg.appendChild(el("circle",{cx:x,cy:y,r:5,fill:"var(--ink)","data-dot":c[0]}))});
+  cities.forEach(c=>{const [x,y]=P(c[1],c[2]);svg.appendChild(el("circle",{cx:x,cy:y,r:5,fill:"var(--ink)",stroke:"var(--card)","stroke-width":1.5,"data-dot":c[0]}))});
+  const LBL={"Tijuana":[8,12],"Hermosillo":[8,4],"Chihuahua":[8,4],"Culiacán":[-58,4],"Monterrey":[8,4],"Guadalajara":[-76,6],"Mérida":[-14,-10],"Cancún":[-18,16],"Veracruz":[8,4],"Oaxaca":[8,12],"Villahermosa":[6,14]};
+  cities.forEach(c=>{const o=LBL[c[0]];if(!o)return;const [x,y]=P(c[1],c[2]);const t=el("text",{x:x+o[0],y:y+o[1],"font-size":10.5,"font-weight":500,"font-family":"Inter, sans-serif",fill:"var(--muted)","data-lbl":c[0]});t.textContent=c[0];svg.appendChild(t)});
   svg.appendChild(el("circle",{cx:hx,cy:hy,r:6,fill:"var(--muted)"}));
   const ht=el("text",{x:hx-30,y:hy+24,"font-size":11,"font-weight":600,"font-family":"Inter, sans-serif",fill:"var(--muted)"});ht.textContent="CDMX · modelo probado";svg.appendChild(ht);
   const tag=el("g",{}),tagBg=el("rect",{rx:6,height:24,fill:"var(--ink)"}),tagT=el("text",{"font-size":12,"font-weight":600,"font-family":"Inter, sans-serif",fill:"var(--bg)"});
@@ -651,7 +662,7 @@ footer nav a:hover{color:var(--ink)}
   const btns=document.getElementById("city-btns"),box=document.getElementById("city-info"),sel=document.getElementById("f-city");
   function pick(n){btns.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.city===n?"true":"false"));
     const cc=cities.find(c=>c[0]===n);if(cc){const [x,y]=P(cc[1],cc[2]);tagT.textContent=n;const w=n.length*7.2+16;const tx=Math.min(x+10,650-w);tagBg.setAttribute("x",tx);tagBg.setAttribute("y",y-30);tagBg.setAttribute("width",w);tagT.setAttribute("x",tx+8);tagT.setAttribute("y",y-14);ring.setAttribute("cx",x);ring.setAttribute("cy",y);
-      svg.querySelectorAll("circle[data-dot]").forEach(d=>{const on=d.dataset.dot===n;d.setAttribute("r",on?8:5);d.setAttribute("fill",on?"var(--accent)":"var(--ink)")})}
+      svg.querySelectorAll("text[data-lbl]").forEach(t=>t.style.display=t.dataset.lbl===n?"none":"");svg.querySelectorAll("circle[data-dot]").forEach(d=>{const on=d.dataset.dot===n;d.setAttribute("r",on?8:5);d.setAttribute("fill",on?"var(--accent)":"var(--ink)")})}
     box.innerHTML=`<strong>${n}</strong><br>${info[n]||"Plaza disponible. Armamos tu lista de prospectos con empresas que envían en tu zona."}<br><a href="#contacto">Pedir diagnóstico para ${n} →</a>`}
   const feat=["Monterrey","Guadalajara","Querétaro","León","Puebla","Tijuana","Mérida"];
   [...feat,...cities.map(c=>c[0]).filter(n=>!feat.includes(n))].forEach(n=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.dataset.city=n;b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>pick(n));btns.appendChild(b);
