@@ -29,11 +29,14 @@ El modo oscuro se define con `prefers-color-scheme` y con `[data-theme]`.
 - **Tabla del plan:** muestra qué incluye cada plan, seguida de "Cómo arrancamos" en 4 hitos.
 
 ## Fotos (carpeta `img/`)
-- `hero.jpg`: andén de un centro de distribución al amanecer.
-- `online.jpg`: gerente de logística en videollamada.
-- `presencial.jpg`: apretón de manos en bodega.
+Fotos reales de Unsplash que eligió Aleksei. Van integradas como fondo de las secciones, con una capa azul marino encima para que el texto se lea; nunca en un bloque aparte.
+- `hero.jpg`: carretera con tráileres. Logo del remolque difuminado.
+- `online.jpg`: sala de juntas con laptops y pantalla.
+- `presencial.jpg`: equipo en una mesa tomando notas.
+- `almacen.jpg`: racks con tarimas; es el fondo de la garantía.
+- `contacto.jpg`: tráiler al atardecer, recortado sin el logo del guardafango.
 
-Las fotos van en 16:9, con 1600px de ancho como mínimo y en JPG de calidad 80.
+No se usa la foto del repartidor porque tiene texto en coreano. Las fotos se exportan en JPG progresivo de 1600 a 2000px y pesan menos de 270 KB.
 
 ## Voz
 - Se habla de tú y se enfoca en el resultado del cliente (agenda llena), no en nosotros.

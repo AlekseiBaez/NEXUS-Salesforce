@@ -178,7 +178,8 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .saving{font:800 1.5rem/1.2 var(--f-display);color:var(--accent-text)}
 
 /* Garantía */
-.guar{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:var(--navy);color:var(--navy-fg);border-radius:24px;padding:48px}
+.guar{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;color:var(--navy-fg);border-radius:24px;padding:56px 48px;box-shadow:var(--sh-2)}
+.guar::before{background:linear-gradient(90deg,rgba(11,18,32,.93) 0%,rgba(11,18,32,.85) 55%,rgba(11,18,32,.6) 100%)}
 .seal{width:168px;height:168px}
 .guar ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .guar li{display:flex;gap:10px}
@@ -278,7 +279,7 @@ footer nav a:hover{color:var(--ink)}
 
 <main id="top">
 <section class="hero photo-bg">
-  <img class="bg" src="img/hero.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+  <img class="bg" src="img/hero.jpg" alt="" width="2000" height="1125" fetchpriority="high">
   <div class="wrap">
     <div class="hero-copy">
       <span class="eyebrow">Consultoría de ventas para logística · 15+ años</span>
@@ -316,7 +317,7 @@ footer nav a:hover{color:var(--ink)}
       <p class="lead">Definimos la modalidad en el diagnóstico. Puedes combinar ambas: videollamada para prospectos de otras ciudades y visita para los que están en tu plaza.</p></div>
     <div class="modes">
       <article class="mode photo-bg">
-        <img class="bg" src="img/online.jpg" alt="Gerente de logística en una videollamada desde su laptop junto al almacén" loading="lazy" width="1920" height="1080">
+        <img class="bg" src="img/online.jpg" alt="Sala de juntas con laptops y pantalla para presentación" loading="lazy" width="1600" height="1067">
         <div class="mode-body">
           <span class="tag">Cita online</span>
           <h3>Videollamada con quien decide</h3>
@@ -329,7 +330,7 @@ footer nav a:hover{color:var(--ink)}
         </div>
       </article>
       <article class="mode photo-bg">
-        <img class="bg" src="img/presencial.jpg" alt="Dos directivos dándose la mano dentro de un almacén" loading="lazy" width="1920" height="1080">
+        <img class="bg" src="img/presencial.jpg" alt="Reunión en persona alrededor de una mesa, tomando notas" loading="lazy" width="1600" height="1067">
         <div class="mode-body">
           <span class="tag">Cita presencial</span>
           <h3>Visita en las instalaciones del prospecto o en las tuyas</h3>
@@ -459,7 +460,8 @@ footer nav a:hover{color:var(--ink)}
 
 <section id="garantia">
   <div class="wrap">
-    <div class="guar">
+    <div class="guar photo-bg">
+      <img class="bg" src="img/almacen.jpg" alt="" loading="lazy" width="1800" height="1198">
       <svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Sello: primer mes garantizado">
         <circle cx="100" cy="100" r="96" fill="#E8611A"/>
         <circle cx="100" cy="100" r="80" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="4 6"/>
@@ -508,7 +510,7 @@ footer nav a:hover{color:var(--ink)}
 </section>
 
 <section class="contact photo-bg" id="contacto">
-  <img class="bg" src="img/prospeccion.jpg" style="object-position:50% 12%" alt="" loading="lazy" width="1920" height="1080">
+  <img class="bg" src="img/contacto.jpg" style="object-position:20% 50%" alt="" loading="lazy" width="1600" height="1067">
   <div class="wrap split">
     <div>
       <div class="sec-head" style="margin-bottom:0"><span class="eyebrow on-dark">Diagnóstico gratis</span><h2>En 30 minutos te decimos cuántas citas podemos generar en tu zona</h2>
