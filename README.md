@@ -4,6 +4,7 @@ Sitio web estático de Nexus, consultoría de ventas especializada en logística
 
 - `index.html`: página completa (HTML, CSS y JS en un solo archivo).
 - `favicon.svg`: icono provisional.
+- `portal/`: portal interno y de clientes (prototipo). Ver `portal/README.md`.
 
 ## Publicación
 

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Nexus Portal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: herramienta interna y portal de cliente
+   IDEA el tablero de agenda de un centro de llamadas: citas como tarjetas que avanzan
+   PICTURE el Kanban del cliente y la barra 5/5 de la garantía por cliente
+   COLOUR blanco y gris claro, tinta navy, naranja solo en la acción principal, verde ok
+   TYPE Manrope + Inter (guía Nexus)
+   LAYOUT barra superior, métricas en fila, tabla o tablero a todo el ancho; en celular todo apilado */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0B1220);--surface:light-dark(#F6F7F9,#111A2B);--card:light-dark(#FFFFFF,#152033);
+--ink:light-dark(#0F1B2D,#EEF2F7);--muted:light-dark(#5A6474,#A3AEBF);--line:light-dark(#E4E7EC,#24324A);
+--navy:#0F1B2D;--accent:#E8611A;--accent-text:light-dark(#C24E0F,#FF9A5C);--ok:light-dark(#12936F,#3CC79C);--warn:light-dark(#B4540A,#F0A35E);--bad:light-dark(#C0352B,#F07A70);
+--sh-1:0 1px 2px rgba(15,27,45,.05),0 2px 8px rgba(15,27,45,.04);--sh-2:0 2px 6px rgba(15,27,45,.05),0 16px 40px -12px rgba(15,27,45,.22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--surface);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-.025em;margin:0;line-height:1.1}
+h1{font-size:clamp(26px,3.2vw,36px);font-weight:800}
+h2{font-size:20px;font-weight:700}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:9px 14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.main:hover{filter:brightness(.95)}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn.link{border:0;background:none;padding:4px 6px;color:var(--accent-text)}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap;padding-block:8px}
+.logo{display:flex;align-items:center;gap:8px;font:800 18px Manrope,sans-serif;letter-spacing:-.02em}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--navy);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+.logo small{font:500 13px Inter;color:var(--muted);letter-spacing:0}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:8px 12px;border-radius:8px;font-weight:600;color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--surface);color:var(--ink)}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.demo{background:color-mix(in srgb,var(--accent) 10%,var(--bg));color:var(--ink);font-size:13px;text-align:center;padding:6px 16px;border-bottom:1px solid var(--line)}
+main{padding-block:28px 60px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.head p{margin:6px 0 0;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--sh-1)}
+.kpi b{display:block;font:800 30px Manrope,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-1);margin-bottom:20px}
+.panel>.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:13px;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--surface)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sub{color:var(--muted);font-size:13px}
+.meter{display:flex;align-items:center;gap:8px;min-width:150px}
+.meter .bar{flex:1;height:8px;border-radius:99px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--ok)}
+.meter .bar i.low{background:var(--warn)}
+.meter b{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap;background:var(--surface)}
+.tag.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.tag.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.tag.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+select,input,textarea{border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:8px 10px;font-size:15px}
+textarea{width:100%;min-height:80px;resize:vertical}
+/* kanban */
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:360px;display:flex;flex-direction:column;gap:8px}
+.col.over{outline:2px dashed var(--accent);outline-offset:-4px}
+.col h3{font-size:14px;display:flex;justify-content:space-between;align-items:center;padding:2px 4px 6px}
+.col h3 span{color:var(--muted);font:600 12px Inter}
+.col h3 em{font-style:normal;color:var(--muted);font:500 12px Inter}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--sh-1);cursor:grab;display:grid;gap:4px}
+.card:hover{border-color:var(--muted)}
+.card.drag{opacity:.4}
+.card b{font-size:14px}
+.card .row{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.card .nx{font-size:12px;color:var(--ink);background:var(--surface);border-radius:8px;padding:4px 8px}
+.card .nx.late{color:var(--bad)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.date{text-align:center;width:52px;border:1px solid var(--line);border-radius:10px;padding:4px 0;line-height:1.1}
+.date b{display:block;font:800 20px Manrope}
+.date span{font-size:11px;color:var(--muted);text-transform:capitalize}
+.empty{padding:28px 18px;color:var(--muted);text-align:center}
+/* drawer */
+.shade{position:fixed;inset:0;background:rgba(11,18,32,.45);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--bg);z-index:41;box-shadow:var(--sh-2);display:flex;flex-direction:column}
+.drawer .dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px calc(14px);padding-top:calc(18px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--line)}
+.drawer .db{padding:18px 20px;overflow-y:auto;flex:1;display:grid;gap:14px;align-content:start}
+.drawer .df{padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.f{display:grid;gap:5px}
+.f label{font-size:13px;font-weight:600;color:var(--muted)}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ro{background:var(--surface);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:14px}
+.ro dt{color:var(--muted)}.ro dd{margin:0}
+.ro h3{grid-column:1/-1;font-size:13px;color:var(--muted);font-family:Inter;letter-spacing:0;margin-bottom:4px}
+.hist{font-size:13px;color:var(--muted);display:grid;gap:4px;margin:0;padding-left:18px}
+/* login */
+.login{min-height:100svh;display:grid;place-items:center;padding:24px 16px;background:var(--surface)}
+.login .box{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-2);padding:28px;width:min(460px,100%);display:grid;gap:16px}
+.login .opt{display:grid;gap:8px}
+.login .acct{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);cursor:pointer;text-align:left}
+.login .acct:hover{border-color:var(--accent)}
+.login .acct small{display:block;color:var(--muted)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;z-index:60;box-shadow:var(--sh-2);max-width:calc(100% - 32px);font-size:14px}
+.msg{margin:0;padding:10px 12px;border-radius:10px;background:var(--surface);font-size:14px}
+.cred{background:var(--surface);border-radius:12px;padding:14px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-family:Inter,sans-serif}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.f2{grid-template-columns:minmax(0,1fr)}
+ .stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);color:var(--muted);font-size:13px}
+ .who span{display:none}}
+</style>
+
+<div id="app"></div>
+<div id="toast" role="status" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+
+<script>
+{
+const ETAPAS=[
+ {k:'prospecto',t:'Prospecto propio'},
+ {k:'agendada',t:'Cita agendada'},
+ {k:'realizada',t:'Cita realizada'},
+ {k:'propuesta',t:'Propuesta enviada'},
+ {k:'negociacion',t:'Negociación'},
+ {k:'ganado',t:'Ganado'},
+ {k:'perdido',t:'Perdido'}];
+const ESTADOS=['Agendada','Confirmada','Realizada','No efectiva','Reagendada','Cancelada'];
+const estClass=e=>({Realizada:'ok',Confirmada:'ok','No efectiva':'bad',Cancelada:'bad',Reagendada:'warn'}[e]||'');
+const GARANTIA=5;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>n?'$'+Number(n).toLocaleString('es-MX'):'—';
+const today=new Date();today.setHours(0,0,0,0);
+const iso=d=>d.toISOString().slice(0,10);
+const addD=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return iso(d)};
+const fmt=s=>s?new Date(s+'T12:00').toLocaleDateString('es-MX',{day:'numeric',month:'short'}):'—';
+const sameMonth=s=>{const d=new Date(s+'T12:00');return d.getMonth()===today.getMonth()&&d.getFullYear()===today.getFullYear()};
+const uid=()=>Math.random().toString(36).slice(2,9);
+
+function seed(){
+ const clientes=[
+  {id:'c1',empresa:'Paquetería del Bajío',contacto:'Laura Méndez',puesto:'Directora comercial',email:'laura@ejemplo-bajio.mx',whatsapp:'477 555 0142',ciudad:'León, Gto.',modalidad:'Presencial',inicio:addD(-70),estado:'Activo'},
+  {id:'c2',empresa:'Transportes Norte Express',contacto:'Ricardo Garza',puesto:'Dueño',email:'ricardo@ejemplo-norte.mx',whatsapp:'81 555 0198',ciudad:'Monterrey, N.L.',modalidad:'Online',inicio:addD(-40),estado:'Activo'},
+  {id:'c3',empresa:'Envíos Peninsulares',contacto:'Ana Canul',puesto:'Gerente de ventas',email:'ana@ejemplo-peninsular.mx',whatsapp:'999 555 0123',ciudad:'Mérida, Yuc.',modalidad:'Según prospecto',inicio:addD(-15),estado:'Activo'},
+  {id:'c4',empresa:'Carga Occidente',contacto:'Jorge Ibarra',puesto:'Director general',email:'jorge@ejemplo-occidente.mx',whatsapp:'33 555 0177',ciudad:'Guadalajara, Jal.',modalidad:'Presencial',inicio:addD(-120),estado:'En pausa'}];
+ const P=[['Grupo Textil Alfa','Mario Ruiz','Gerente de compras'],['Refacciones Centro','Sofía León','Directora de operaciones'],['Farmacias Vida','Pedro Salas','Jefe de logística'],['Muebles Sierra','Elena Ortiz','Dueña'],['Electro Hogar MX','Luis Pardo','Gerente de e-commerce'],['Agroexport Lagos','Diana Cruz','Directora de exportación'],['Café Altura','Tomás Vega','Dueño'],['Distribuidora Omega','Karla Ríos','Gerente comercial'],['Ferretera Mayo','Hugo Marín','Jefe de almacén'],['Cosméticos Lumi','Paola Gil','Directora de e-commerce'],['Autopartes Rayo','Iván Soto','Gerente de compras'],['Vinos del Valle','Marta Peña','Dueña'],['Plásticos Unión','Raúl Lara','Director de planta'],['Dulces Reyna','Gaby Torres','Gerente de distribución'],['Moda Urbana MX','Nico Valdés','Jefe de e-commerce']];
+ const plan=[ // cliente, dias, estado, etapa, valor, prox
+  ['c1',-24,'Realizada','ganado',38000,''],['c1',-12,'Realizada','negociacion',52000,'Enviar contrato ajustado'],['c1',-6,'Realizada','propuesta',24000,'Llamar para resolver dudas de tarifa'],['c1',-3,'No efectiva','perdido',0,''],['c1',2,'Confirmada','agendada',0,''],['c1',6,'Agendada','agendada',0,''],
+  ['c2',-9,'Realizada','propuesta',65000,'Seguimiento por WhatsApp'],['c2',-4,'Realizada','realizada',0,'Preparar cotización'],['c2',1,'Confirmada','agendada',0,''],
+  ['c3',-2,'Realizada','realizada',0,'Pedir volumen mensual'],['c3',4,'Agendada','agendada',0,''],
+  ['c4',-35,'Realizada','ganado',41000,''],['c4',-30,'Realizada','perdido',0,''],
+  ['c2',9,'Agendada','agendada',0,''],['c1',-18,'Realizada','negociacion',30000,'Reunión con su director']];
+ const citas=plan.map((p,i)=>({id:'a'+i,clienteId:p[0],fecha:addD(p[1]),hora:['10:00','11:30','13:00','16:00','17:30'][i%5],prospecto:P[i][0],contacto:P[i][1],puesto:P[i][2],telefono:'55 5550 '+String(1000+i*37).slice(-4),ciudad:['León','Querétaro','Monterrey','Saltillo','Mérida','Guadalajara'][i%6],modalidad:i%3?'Online':'Presencial',estado:p[2],etapa:p[3],valor:p[4],proximo:p[5],fechaSeg:p[5]?addD((i%4)-1):'',notas:p[1]<0?'Interesado en envíos nacionales recurrentes. Hoy trabaja con otra paquetería y busca mejor tiempo de entrega.':'',ejecutivo:['Fernanda','Óscar','Itzel'][i%3],origen:'nexus',hist:[{f:addD(p[1]-7),t:'Cita agendada por Nexus'}]}));
+ citas.push({id:'p1',clienteId:'c1',fecha:'',hora:'',prospecto:'Lácteos San Juan',contacto:'Rosa Díaz',puesto:'Compras',telefono:'',ciudad:'Irapuato',modalidad:'',estado:'',etapa:'prospecto',valor:18000,proximo:'Pedir a Nexus que agende cita',fechaSeg:addD(3),notas:'Referido por un cliente actual.',ejecutivo:'',origen:'cliente',hist:[{f:addD(-1),t:'Prospecto agregado por el cliente'}]});
+ return {clientes,citas};
+}
+const CFG=window.NEXUS_CONFIG||{};
+const LIVE=!!(CFG.url&&CFG.key&&window.supabase);
+const sb=LIVE?window.supabase.createClient(CFG.url,CFG.key):null;
+const KEY='nexus-portal-demo-v1';
+let db={clientes:[],citas:[]};
+if(!LIVE){try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!db||!db.clientes)db=seed();}
+const save=()=>{if(LIVE)return;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const nz=x=>x===''||x==null?null:x;
+const toCli=r=>({id:r.id,empresa:r.empresa,contacto:r.contacto||'',puesto:r.puesto||'',email:r.email||'',whatsapp:r.whatsapp||'',ciudad:r.ciudad||'',modalidad:r.modalidad||'',inicio:r.inicio||'',estado:r.estado||'Activo'});
+const toCita=(r,h)=>({id:r.id,clienteId:r.cliente_id,fecha:r.fecha||'',hora:(r.hora||'').slice(0,5),prospecto:r.prospecto,contacto:r.contacto||'',puesto:r.puesto||'',telefono:r.telefono||'',ciudad:r.ciudad||'',modalidad:r.modalidad||'',estado:r.estado||'',etapa:r.etapa,valor:+r.valor||0,proximo:r.proximo||'',fechaSeg:r.fecha_seg||'',notas:r.notas||'',ejecutivo:r.ejecutivo||'',origen:r.origen,hist:h.filter(x=>x.cita_id===r.id).map(x=>({f:x.fecha,t:x.texto}))});
+async function load(){
+ const [c,a,h]=await Promise.all([sb.from('clientes').select('*').order('empresa'),sb.from('citas').select('*'),sb.from('historial').select('cita_id,fecha,texto').order('id')]);
+ const err=c.error||a.error||h.error;if(err)throw err;
+ db={clientes:c.data.map(toCli),citas:a.data.map(r=>toCita(r,h.data))};
+}
+const citaRow=a=>({fecha:nz(a.fecha),hora:nz(a.hora),prospecto:a.prospecto,contacto:a.contacto,puesto:a.puesto,telefono:a.telefono,ciudad:a.ciudad,modalidad:nz(a.modalidad),estado:nz(a.estado),ejecutivo:a.ejecutivo,etapa:a.etapa,valor:+a.valor||0,proximo:a.proximo,fecha_seg:nz(a.fechaSeg),notas:a.notas});
+let pend=[];
+async function flushHist(){if(!LIVE||!pend.length)return;const rows=pend;pend=[];const {error}=await sb.from('historial').insert(rows);if(error)throw error}
+let tt;function toast(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,4000)}
+function fail(e){console.error(e);toast('No se pudo guardar: '+(e&&e.message||e))}
+const genPass=()=>'Nx-'+Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
+
+let S={user:null,tab:'resumen',fCli:'',fEst:'',open:null,newCita:false,newProsp:false,newCli:false,chPass:false,created:null,msg:'',loading:LIVE};
+const app=document.getElementById('app');
+const cli=id=>db.clientes.find(c=>c.id===id);
+const citasDe=id=>db.citas.filter(c=>c.clienteId===id);
+const mesNexus=id=>citasDe(id).filter(c=>c.origen==='nexus'&&c.fecha&&sameMonth(c.fecha)&&['Realizada','Agendada','Confirmada'].includes(c.estado)).length;
+const meter=n=>`<div class="meter"><div class="bar"><i class="${n<GARANTIA?'low':''}" style="width:${Math.min(100,n/GARANTIA*100)}%"></i></div><b>${n} de ${GARANTIA}</b></div>`;
+
+function render(){
+ if(S.loading){app.innerHTML='<div class="login"><p class="sub">Cargando…</p></div>';return}
+ if(!S.user){app.innerHTML=loginView();return}
+ const isM=S.user.rol==='master';
+ const c=isM?null:cli(S.user.clienteId);
+ const tabs=isM?[['resumen','Clientes'],['citas','Citas'],['tablero','Tablero por cliente']]:[['resumen','Mis citas'],['tablero','Seguimiento']];
+ app.innerHTML=`${LIVE?'':'<div class="demo">Modo demostración con datos de ejemplo. Los cambios se guardan solo en este navegador. <button class="btn link" data-a="reset">Restablecer datos</button></div>'}
+ <header class="top"><div class="wrap"><div class="logo"><i>N</i>Nexus <small>${isM?'Portal interno':esc(c.empresa)}</small></div>
+ <nav class="tabs">${tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</nav>
+ <div class="who"><span>${esc(S.user.nombre)}</span>${LIVE?'<button class="btn sm" data-a="pass">Contraseña</button>':''}<button class="btn sm" data-a="logout">Salir</button></div></div></header>
+ <main class="wrap">${isM?masterView():clientView(c)}</main>${drawer()}`;
+}
+
+function loginView(){
+ if(LIVE)return `<div class="login"><form class="box" id="loginF"><div class="logo"><i>N</i>Nexus <small>Portal de citas</small></div>
+ <div><h1 style="font-size:28px">Entrar</h1><p class="sub" style="margin:6px 0 0">Usa el correo y la contraseña que te dio Nexus.</p></div>
+ <div class="f"><label for="lE">Correo</label><input id="lE" type="email" autocomplete="email" required></div>
+ <div class="f"><label for="lP">Contraseña</label><input id="lP" type="password" autocomplete="current-password" required></div>
+ ${S.msg?`<p class="msg">${esc(S.msg)}</p>`:''}
+ <button class="btn main" data-a="login" style="justify-content:center">Entrar</button>
+ <button class="btn link" data-a="signup">Primera vez del administrador: crear mi contraseña</button></form></div>`;
+ return `<div class="login"><div class="box"><div class="logo"><i>N</i>Nexus <small>Portal de citas</small></div>
+ <div><h1 style="font-size:28px">Entrar</h1><p class="sub" style="margin:6px 0 0">En la versión final cada usuario entra con su correo y un enlace de acceso. Aquí eliges una cuenta de ejemplo.</p></div>
+ <div class="opt"><button class="acct" data-login="master"><span><b>Equipo Nexus</b><small>Portal interno: todos los clientes y citas</small></span><span class="tag">Master</span></button>
+ ${db.clientes.map(c=>`<button class="acct" data-login="${c.id}"><span><b>${esc(c.empresa)}</b><small>${esc(c.contacto)} · ${esc(c.email)}</small></span><span class="tag">Cliente</span></button>`).join('')}</div>
+ <p class="sub" style="margin:0">Datos de ejemplo. Las empresas no son clientes reales.</p></div></div>`;
+}
+
+function masterView(){
+ const mes=db.citas.filter(a=>a.origen==='nexus'&&a.fecha&&sameMonth(a.fecha));
+ const act=db.clientes.filter(c=>c.estado==='Activo');
+ const cumplen=act.filter(c=>mesNexus(c.id)>=GARANTIA).length;
+ const noEf=mes.filter(a=>a.estado==='No efectiva').length;
+ const prox=db.citas.filter(a=>a.fecha&&a.fecha>=iso(today)&&['Agendada','Confirmada','Reagendada'].includes(a.estado)).length;
+ const kpis=`<div class="kpis"><div class="kpi"><b>${act.length}</b><span>Clientes activos</span></div><div class="kpi"><b>${mes.length}</b><span>Citas este mes</span></div><div class="kpi"><b>${prox}</b><span>Próximas citas</span></div><div class="kpi"><b>${cumplen}/${act.length}</b><span>Clientes con garantía cubierta</span></div><div class="kpi"><b>${noEf}</b><span>No efectivas por reponer</span></div></div>`;
+ if(S.tab==='citas')return `<div class="head"><div><h1>Citas agendadas</h1><p>Todas las citas de todos los clientes. Haz clic en una para editarla.</p></div><button class="btn main" data-a="newcita">Nueva cita</button></div>${kpis}${citasTable()}`;
+ if(S.tab==='tablero'){const id=S.fCli||(db.clientes[0]||{}).id;if(!id)return '<div class="head"><h1>Tablero por cliente</h1></div><div class="panel empty">Aún no hay clientes. Agrega el primero en la pestaña Clientes.</div>';return `<div class="head"><div><h1>Tablero por cliente</h1><p>Lo mismo que ve el cliente en su portal.</p></div><select id="selCli">${db.clientes.map(c=>`<option value="${c.id}" ${c.id===id?'selected':''}>${esc(c.empresa)}</option>`).join('')}</select></div>${board(id)}`}
+ return `<div class="head"><div><h1>Clientes</h1><p>Avance de la garantía de ${GARANTIA} citas en ${today.toLocaleDateString('es-MX',{month:'long'})}.</p></div><button class="btn" data-a="newcli">Agregar cliente</button></div>${kpis}
+ <div class="panel"><div class="scroll"><table class="stack"><thead><tr><th>Cliente</th><th>Contacto</th><th>Ciudad</th><th>Modalidad</th><th>Citas del mes</th><th>Pipeline</th><th>Estado</th><th></th></tr></thead><tbody>
+ ${db.clientes.map(c=>{const cs=citasDe(c.id);const pipe=cs.filter(a=>['propuesta','negociacion'].includes(a.etapa)).reduce((s,a)=>s+(+a.valor||0),0);const won=cs.filter(a=>a.etapa==='ganado').length;
+ return `<tr><td data-l="Cliente"><b>${esc(c.empresa)}</b><div class="sub">Desde ${fmt(c.inicio)}</div></td><td data-l="Contacto">${esc(c.contacto)}<div class="sub">${esc(c.puesto)}</div></td><td data-l="Ciudad">${esc(c.ciudad)}</td><td data-l="Modalidad">${esc(c.modalidad)}</td><td data-l="Citas del mes">${meter(mesNexus(c.id))}</td><td data-l="Pipeline" class="n">${money(pipe)}<div class="sub">${won} ganadas</div></td><td data-l="Estado"><span class="tag ${c.estado==='Activo'?'ok':'warn'}">${esc(c.estado)}</span></td><td><button class="btn sm" data-ver="${c.id}">Ver portal</button></td></tr>`}).join('')}
+ ${db.clientes.length?'':'<tr><td colspan="8" class="empty">Aún no hay clientes. Usa Agregar cliente.</td></tr>'}</tbody></table></div></div>`;
+}
+
+function citasTable(){
+ let rows=db.citas.filter(a=>a.origen==='nexus');
+ if(S.fCli)rows=rows.filter(a=>a.clienteId===S.fCli);
+ if(S.fEst)rows=rows.filter(a=>a.estado===S.fEst);
+ rows.sort((a,b)=>b.fecha.localeCompare(a.fecha));
+ return `<div class="panel"><div class="ph"><h2>${rows.length} citas</h2><div class="filters"><select id="fCli"><option value="">Todos los clientes</option>${db.clientes.map(c=>`<option value="${c.id}" ${S.fCli===c.id?'selected':''}>${esc(c.empresa)}</option>`).join('')}</select><select id="fEst"><option value="">Todos los estados</option>${ESTADOS.map(e=>`<option ${S.fEst===e?'selected':''}>${e}</option>`).join('')}</select></div></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Cliente</th><th>Prospecto</th><th>Ciudad</th><th>Modalidad</th><th>Estado</th><th>Etapa del cliente</th><th>Ejecutivo</th></tr></thead><tbody>
+ ${rows.map(a=>`<tr data-open="${a.id}" style="cursor:pointer"><td data-l="Fecha" class="n"><b>${fmt(a.fecha)}</b> ${esc(a.hora)}</td><td data-l="Cliente">${esc(cli(a.clienteId).empresa)}</td><td data-l="Prospecto"><b>${esc(a.prospecto)}</b><div class="sub">${esc(a.contacto)}, ${esc(a.puesto)}</div></td><td data-l="Ciudad">${esc(a.ciudad)}</td><td data-l="Modalidad">${esc(a.modalidad)}</td><td data-l="Estado"><span class="tag ${estClass(a.estado)}">${esc(a.estado)}</span></td><td data-l="Etapa del cliente">${esc(ETAPAS.find(e=>e.k===a.etapa).t)}</td><td data-l="Ejecutivo">${esc(a.ejecutivo)}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">No hay citas con estos filtros.</td></tr>'}
+ </tbody></table></div></div>`;
+}
+
+function clientView(c){
+ const cs=citasDe(c.id);
+ const n=mesNexus(c.id);
+ const prox=cs.filter(a=>a.fecha&&a.fecha>=iso(today)&&['Agendada','Confirmada','Reagendada'].includes(a.estado)).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+ const pipe=cs.filter(a=>['propuesta','negociacion'].includes(a.etapa)).reduce((s,a)=>s+(+a.valor||0),0);
+ const ganado=cs.filter(a=>a.etapa==='ganado').reduce((s,a)=>s+(+a.valor||0),0);
+ const pend=cs.filter(a=>a.fechaSeg&&a.fechaSeg<=iso(today)&&!['ganado','perdido'].includes(a.etapa));
+ const kpis=`<div class="kpis"><div class="kpi"><b>${n} de ${GARANTIA}</b><span>Citas garantizadas este mes</span></div><div class="kpi"><b>${prox.length}</b><span>Próximas citas</span></div><div class="kpi"><b>${money(pipe)}</b><span>En propuesta y negociación</span></div><div class="kpi"><b>${money(ganado)}</b><span>Ganado (valor mensual)</span></div><div class="kpi"><b style="color:${pend.length?'var(--bad)':'inherit'}">${pend.length}</b><span>Seguimientos para hoy o vencidos</span></div></div>`;
+ if(S.tab==='tablero')return `<div class="head"><div><h1>Seguimiento de prospectos</h1><p>Arrastra cada tarjeta a su etapa. Abre una tarjeta para anotar el resultado y el próximo paso.</p></div><button class="btn main" data-a="newprosp">Agregar prospecto</button></div>${kpis}${board(c.id)}`;
+ const past=cs.filter(a=>a.origen==='nexus'&&a.fecha&&a.fecha<iso(today)).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+ const li=a=>{const d=new Date(a.fecha+'T12:00');return `<li data-open="${a.id}" style="cursor:pointer"><div class="date"><b>${d.getDate()}</b><span>${d.toLocaleDateString('es-MX',{month:'short'})}</span></div><div><b>${esc(a.prospecto)}</b><div class="sub">${esc(a.contacto)}, ${esc(a.puesto)} · ${esc(a.hora)} · ${esc(a.modalidad)}</div></div><span class="tag ${estClass(a.estado)}">${esc(a.estado)}</span></li>`};
+ return `<div class="head"><div><h1>Hola, ${esc(c.contacto.split(' ')[0])}</h1><p>Estas son las citas que Nexus ha agendado para ${esc(c.empresa)}.</p></div><button class="btn main" data-tab="tablero">Abrir seguimiento</button></div>${kpis}
+ <div class="panel" style="padding:16px 18px"><h2 style="margin-bottom:10px">Garantía de ${today.toLocaleDateString('es-MX',{month:'long'})}</h2>${meter(n)}<p class="sub" style="margin:8px 0 0">Las citas no efectivas se reponen sin costo y no cuentan para la garantía.</p></div>
+ <div class="split"><div class="panel"><div class="ph"><h2>Próximas citas</h2></div><ul class="list">${prox.map(li).join('')||'<li class="empty" style="display:block">No hay citas próximas.</li>'}</ul></div>
+ <div class="panel"><div class="ph"><h2>Citas pasadas</h2></div><ul class="list">${past.map(li).join('')||'<li class="empty" style="display:block">Aún no hay citas pasadas.</li>'}</ul></div></div>`;
+}
+
+function board(id){
+ const cs=citasDe(id);
+ return `<div class="board">${ETAPAS.map(e=>{const items=cs.filter(a=>a.etapa===e.k);const tot=items.reduce((s,a)=>s+(+a.valor||0),0);
+ return `<section class="col" data-col="${e.k}"><h3>${e.t} <span>${items.length}</span></h3>${tot?`<h3 style="padding-top:0"><em>${money(tot)}</em></h3>`:''}
+ ${items.map(a=>{const late=a.fechaSeg&&a.fechaSeg<=iso(today)&&!['ganado','perdido'].includes(a.etapa);
+ return `<article class="card" draggable="true" data-card="${a.id}" data-open="${a.id}"><b>${esc(a.prospecto)}</b><div class="row"><span>${esc(a.contacto)}</span><span>${a.fecha?fmt(a.fecha)+' '+esc(a.hora):'Sin cita'}</span></div>${a.valor?`<div class="row"><span>${money(a.valor)} / mes</span>${a.origen==='cliente'?'<span class="tag">Propio</span>':''}</div>`:(a.origen==='cliente'?'<div class="row"><span class="tag">Propio</span></div>':'')}${a.proximo?`<div class="nx ${late?'late':''}">${esc(a.proximo)}${a.fechaSeg?' · '+fmt(a.fechaSeg):''}</div>`:''}</article>`}).join('')}</section>`}).join('')}</div>`;
+}
+
+function drawer(){
+ if(S.created){const c=S.created;return shell('Cliente creado','Envíale estos datos por WhatsApp. La contraseña no se vuelve a mostrar.',`<pre class="cred">Hola ${esc(c.nombre)}, este es tu acceso al portal de citas de Nexus:
+
+${esc(location.href.split('#')[0])}
+Correo: ${esc(c.email)}
+${c.pass?'Contraseña: '+esc(c.pass)+'\n\nPuedes cambiarla en el botón Contraseña.':'(Este correo ya tenía cuenta: usa tu contraseña actual.)'}</pre><button class="btn" type="button" data-a="copycred">Copiar mensaje</button>`,'close')}
+ if(S.chPass)return shell('Cambiar contraseña','',`<div class="f"><label for="np1">Nueva contraseña (mínimo 8 caracteres)</label><input id="np1" type="password" minlength="8" autocomplete="new-password"></div>`,'savepass');
+ if(S.newCli)return shell('Agregar cliente','',`<div class="f2"><div class="f"><label for="ne">Empresa</label><input id="ne" required></div><div class="f"><label for="nc">Contacto</label><input id="nc" required></div></div><div class="f2"><div class="f"><label for="nm">Correo de acceso al portal</label><input id="nm" type="email" required></div><div class="f"><label for="nw">WhatsApp</label><input id="nw"></div></div><div class="f2"><div class="f"><label for="nci">Ciudad</label><input id="nci"></div><div class="f"><label for="nmo">Modalidad</label><select id="nmo"><option>Online</option><option>Presencial</option><option>Según prospecto</option></select></div></div><p class="sub" style="margin:0">Al guardar se crea su acceso al portal con una contraseña temporal que te muestro para que se la envíes.</p>`,'savecli');
+ if(S.newCita||S.newProsp){const m=S.newCita;
+  return shell(m?'Nueva cita':'Agregar prospecto',m?'La verá el cliente en su portal al guardar.':'Se agrega a la columna Prospecto propio.',`${m?`<div class="f"><label for="xc">Cliente</label><select id="xc">${db.clientes.map(c=>`<option value="${c.id}">${esc(c.empresa)}</option>`).join('')}</select></div>`:''}
+  <div class="f2"><div class="f"><label for="xp">Empresa prospecto</label><input id="xp" required></div><div class="f"><label for="xn">Contacto</label><input id="xn"></div></div>
+  <div class="f2"><div class="f"><label for="xu">Puesto</label><input id="xu"></div><div class="f"><label for="xt">Teléfono</label><input id="xt"></div></div>
+  ${m?`<div class="f2"><div class="f"><label for="xf">Fecha</label><input id="xf" type="date" value="${addD(3)}"></div><div class="f"><label for="xh">Hora</label><input id="xh" type="time" value="11:00"></div></div><div class="f2"><div class="f"><label for="xm">Modalidad</label><select id="xm"><option>Online</option><option>Presencial</option></select></div><div class="f"><label for="xe">Ejecutivo Nexus</label><input id="xe" value="Fernanda"></div></div>`:''}
+  <div class="f"><label for="xci">Ciudad</label><input id="xci"></div><div class="f"><label for="xo">Notas</label><textarea id="xo"></textarea></div>`,m?'savecita':'saveprosp');}
+ if(!S.open)return '';
+ const a=db.citas.find(x=>x.id===S.open);if(!a)return '';
+ const isM=S.user.rol==='master';const c=cli(a.clienteId);
+ const nexusFields=isM&&a.origen==='nexus'?`<div class="f2"><div class="f"><label for="eFe">Fecha</label><input id="eFe" type="date" value="${a.fecha}"></div><div class="f"><label for="eHo">Hora</label><input id="eHo" type="time" value="${esc(a.hora)}"></div></div><div class="f2"><div class="f"><label for="eEs">Estado de la cita</label><select id="eEs">${ESTADOS.map(e=>`<option ${a.estado===e?'selected':''}>${e}</option>`).join('')}</select></div><div class="f"><label for="eMo">Modalidad</label><select id="eMo">${['Online','Presencial'].map(e=>`<option ${a.modalidad===e?'selected':''}>${e}</option>`).join('')}</select></div></div>`:'';
+ return shell(a.prospecto,`${esc(a.contacto)}${a.puesto?', '+esc(a.puesto):''}${isM?' · Cliente: '+esc(c.empresa):''}`,`
+ <dl class="ro"><h3>${a.origen==='nexus'?'Datos de la cita (agendada por Nexus)':'Prospecto agregado por el cliente'}</h3>${a.fecha?`<dt>Fecha</dt><dd>${fmt(a.fecha)} · ${esc(a.hora)}</dd>`:''}${a.modalidad?`<dt>Modalidad</dt><dd>${esc(a.modalidad)}</dd>`:''}<dt>Ciudad</dt><dd>${esc(a.ciudad)||'—'}</dd>${a.telefono?`<dt>Teléfono</dt><dd>${esc(a.telefono)}</dd>`:''}${a.estado?`<dt>Estado</dt><dd><span class="tag ${estClass(a.estado)}">${esc(a.estado)}</span></dd>`:''}${a.ejecutivo?`<dt>Ejecutivo</dt><dd>${esc(a.ejecutivo)}</dd>`:''}</dl>
+ ${nexusFields}
+ <div class="f2"><div class="f"><label for="eEt">Etapa</label><select id="eEt">${ETAPAS.map(e=>`<option value="${e.k}" ${a.etapa===e.k?'selected':''}>${e.t}</option>`).join('')}</select></div><div class="f"><label for="eVa">Valor estimado mensual (MXN)</label><input id="eVa" type="number" min="0" step="500" value="${a.valor||''}"></div></div>
+ <div class="f2"><div class="f"><label for="ePr">Próximo paso</label><input id="ePr" value="${esc(a.proximo)}"></div><div class="f"><label for="eFs">Fecha de seguimiento</label><input id="eFs" type="date" value="${a.fechaSeg||''}"></div></div>
+ <div class="f"><label for="eNo">Notas de seguimiento</label><textarea id="eNo">${esc(a.notas)}</textarea></div>
+ <div><b style="font-size:13px">Historial</b><ul class="hist">${a.hist.slice().reverse().map(h=>`<li>${fmt(h.f)}: ${esc(h.t)}</li>`).join('')}</ul></div>`,'savecard');
+}
+function shell(t,sub,body,act){return `<div class="shade" data-a="close"></div><aside class="drawer" role="dialog" aria-label="${esc(t)}"><div class="dh"><div><h2>${esc(t)}</h2>${sub?`<div class="sub">${sub}</div>`:''}</div><button class="btn sm" data-a="close">Cerrar</button></div><form class="db" id="frm">${body}</form><div class="df"><button class="btn" data-a="close">Cancelar</button><button class="btn main" data-a="${act}">Guardar</button></div></aside>`}
+
+const v=id=>(document.getElementById(id)||{}).value||'';
+const log=(a,t)=>{a.hist.push({f:iso(today),t});pend.push({cita_id:a.id,texto:t})};
+let busy=false;
+async function act(k){
+ if(busy)return;busy=true;
+ try{await act2(k)}catch(e){fail(e);if(LIVE){try{await load()}catch(_){}}}
+ busy=false;render();
+}
+async function act2(k){
+ pend=[];
+ if(k==='logout'){if(LIVE)await sb.auth.signOut();S={...S,user:null,open:null,msg:''};}
+ else if(k==='reset'){if(!LIVE){db=seed();save();S.open=null;}}
+ else if(k==='close'){S.open=null;S.newCita=S.newProsp=S.newCli=S.chPass=false;S.created=null;}
+ else if(k==='newcita')S.newCita=true;
+ else if(k==='newprosp')S.newProsp=true;
+ else if(k==='newcli')S.newCli=true;
+ else if(k==='pass')S.chPass=true;
+ else if(k==='copycred'){try{await navigator.clipboard.writeText(document.querySelector('.cred').textContent);toast('Mensaje copiado')}catch(e){toast('Selecciona el texto y cópialo')}}
+ else if(k==='savepass'){const p=v('np1');if(p.length<8){toast('Usa al menos 8 caracteres');return}const {error}=await sb.auth.updateUser({password:p});if(error)throw error;S.chPass=false;toast('Contraseña actualizada');}
+ else if(k==='login'){S.msg='';const {error}=await sb.auth.signInWithPassword({email:v('lE').trim(),password:v('lP')});if(error){S.msg='Correo o contraseña incorrectos.';return}await boot(true);}
+ else if(k==='signup'){const email=v('lE').trim(),password=v('lP');if(!email||password.length<8){S.msg='Escribe tu correo y una contraseña de al menos 8 caracteres.';return}
+  const {data,error}=await sb.auth.signUp({email,password});if(error){S.msg=error.message;return}
+  if(!data.session){S.msg='Te enviamos un correo para confirmar. Ábrelo y luego entra aquí.';return}await boot(true);}
+ else if(k==='savecli'){if(!v('ne')||!v('nm')){toast('Empresa y correo son obligatorios');return}
+  const row={empresa:v('ne'),contacto:v('nc'),email:v('nm').trim().toLowerCase(),whatsapp:v('nw'),ciudad:v('nci'),modalidad:v('nmo'),inicio:iso(today),estado:'Activo'};
+  if(LIVE){
+   const {data:c,error}=await sb.from('clientes').insert(row).select().single();if(error)throw error;
+   const r2=await sb.from('accesos').insert({email:row.email,rol:'cliente',cliente_id:c.id});if(r2.error)throw r2.error;
+   const pass=genPass();
+   const tmp=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'nexus-tmp'}});
+   const r3=await tmp.auth.signUp({email:row.email,password:pass});
+   const existed=r3.error&&/registered|exists/i.test(r3.error.message);
+   if(r3.error&&!existed)throw r3.error;
+   S.created={nombre:row.contacto.split(' ')[0]||row.empresa,email:row.email,pass:existed?'':pass};
+   await load();
+  }else{db.clientes.push({id:'c'+uid(),puesto:'',...row});save();}
+  S.newCli=false;}
+ else if(k==='savecita'||k==='saveprosp'){if(!v('xp')){toast('Escribe la empresa del prospecto');return}const m=k==='savecita';
+  const a={id:uid(),clienteId:m?v('xc'):S.user.clienteId,fecha:m?v('xf'):'',hora:m?v('xh'):'',prospecto:v('xp'),contacto:v('xn'),puesto:v('xu'),telefono:v('xt'),ciudad:v('xci'),modalidad:m?v('xm'):'',estado:m?'Agendada':'',etapa:m?'agendada':'prospecto',valor:0,proximo:'',fechaSeg:'',notas:v('xo'),ejecutivo:m?v('xe'):'',origen:m?'nexus':'cliente',hist:[]};
+  if(LIVE){const {data,error}=await sb.from('citas').insert({...citaRow(a),cliente_id:a.clienteId,origen:a.origen}).select().single();if(error)throw error;a.id=data.id;}
+  log(a,m?'Cita agendada por Nexus':'Prospecto agregado por el cliente');
+  if(LIVE){await flushHist();await load()}else{db.citas.push(a);save();}
+  S.newCita=S.newProsp=false;}
+ else if(k==='savecard'){const a=db.citas.find(x=>x.id===S.open);
+  if(document.getElementById('eEs')){const ne=v('eEs');if(ne!==a.estado)log(a,'Estado: '+ne);a.estado=ne;if(v('eFe')!==a.fecha)log(a,'Cita movida al '+fmt(v('eFe')));a.fecha=v('eFe');a.hora=v('eHo');a.modalidad=v('eMo');}
+  const et=v('eEt');if(et!==a.etapa)log(a,'Etapa: '+ETAPAS.find(e=>e.k===et).t);a.etapa=et;
+  a.valor=+v('eVa')||0;a.proximo=v('ePr');a.fechaSeg=v('eFs');if(v('eNo')!==a.notas&&v('eNo'))log(a,'Notas actualizadas');a.notas=v('eNo');
+  if(LIVE){const {error}=await sb.from('citas').update(citaRow(a)).eq('id',a.id);if(error)throw error;await flushHist();await load();}else save();
+  S.open=null;}
+}
+async function moveCard(id,etapa){
+ const a=db.citas.find(x=>x.id===id);if(!a||a.etapa===etapa)return;pend=[];
+ a.etapa=etapa;log(a,'Etapa: '+ETAPAS.find(x=>x.k===etapa).t);render();
+ if(!LIVE){save();return}
+ try{const {error}=await sb.from('citas').update({etapa}).eq('id',id);if(error)throw error;await flushHist();}catch(e){fail(e);await load().catch(()=>{});render()}
+}
+async function boot(inAct){
+ try{
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){S.user=null;return}
+  let {data:acc,error}=await sb.rpc('mi_acceso');if(error)throw error;
+  if(!acc){const r=await sb.rpc('reclamar_master');if(r.error)throw r.error;if(r.data)acc={rol:'master'};}
+  if(!acc){await sb.auth.signOut();S.user=null;S.msg='Tu correo todavía no tiene acceso. Pide a Nexus que te dé de alta.';return}
+  await load();
+  const email=session.user.email;
+  S.user=acc.rol==='master'?{rol:'master',nombre:email}:{rol:'cliente',clienteId:acc.cliente_id,nombre:(cli(acc.cliente_id)||{}).contacto||email};
+  S.tab='resumen';S.msg='';
+ }catch(e){S.user=null;S.msg='No se pudo conectar: '+(e.message||e);}
+ finally{S.loading=false;if(!inAct)render();}
+}
+app.addEventListener('click',e=>{
+ const t=e.target.closest('[data-a],[data-tab],[data-login],[data-ver],[data-open]');if(!t)return;
+ if(t.dataset.a){e.preventDefault();act(t.dataset.a);return}
+ if(t.dataset.tab){S.tab=t.dataset.tab;render();scrollTo(0,0);return}
+ if(t.dataset.login){const id=t.dataset.login;S.user=id==='master'?{rol:'master',nombre:'Equipo Nexus'}:{rol:'cliente',clienteId:id,nombre:cli(id).contacto};S.tab='resumen';render();return}
+ if(t.dataset.ver){S.tab='tablero';S.fCli=t.dataset.ver;render();return}
+ if(t.dataset.open){S.open=t.dataset.open;render();}
+});
+app.addEventListener('change',e=>{
+ if(e.target.id==='fCli'){S.fCli=e.target.value;render()}
+ if(e.target.id==='fEst'){S.fEst=e.target.value;render()}
+ if(e.target.id==='selCli'){S.fCli=e.target.value;render()}
+});
+app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='loginF')act('login')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(S.open||S.newCita||S.newProsp||S.newCli))act('close')});
+let dragId=null;
+app.addEventListener('dragstart',e=>{const c=e.target.closest('[data-card]');if(!c)return;dragId=c.dataset.card;c.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(_){}});
+app.addEventListener('dragend',e=>{const c=e.target.closest('[data-card]');if(c)c.classList.remove('drag');document.querySelectorAll('.col.over').forEach(x=>x.classList.remove('over'))});
+app.addEventListener('dragover',e=>{const col=e.target.closest('[data-col]');if(!col||!dragId)return;e.preventDefault();document.querySelectorAll('.col.over').forEach(x=>x!==col&&x.classList.remove('over'));col.classList.add('over')});
+app.addEventListener('drop',e=>{const col=e.target.closest('[data-col]');if(!col||!dragId)return;e.preventDefault();const id=dragId;dragId=null;moveCard(id,col.dataset.col)});
+if(LIVE){sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&S.user){S.user=null;render()}});boot()}else render();
+}
+</script>
