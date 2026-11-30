@@ -236,6 +236,22 @@ section.dark{background:radial-gradient(800px 500px at 100% 0%,rgba(255,106,26,.
 .funnel svg{filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
 .cov svg{box-shadow:var(--sh-2)}
 .cbar .track{box-shadow:inset 0 1px 3px rgba(19,35,63,.15)}
+.trust{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--navy-muted);font-size:.92rem}
+.trust li{display:flex;gap:8px;align-items:center}
+.trust li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2L11.5 5.7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.stat span{font-size:.95rem;line-height:1.35}
+footer nav a{text-decoration:none;color:var(--muted);padding:4px 8px}
+footer nav a:hover{color:var(--ink)}
+.wa-float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border-radius:999px;background:#13A887;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 14px 30px -10px rgba(19,168,135,.8),var(--sh-2);transition:transform .2s ease}
+.wa-float:hover{transform:translateY(-3px)}
+.m-cta{display:none}
+@media (max-width:640px){
+  .wa-float span{display:none}.wa-float{padding:14px;bottom:84px}
+  .m-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:39;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(19,35,63,.92);backdrop-filter:blur(8px)}
+  .m-cta .btn{width:100%}
+  body{padding-bottom:76px}
+  header.top nav{display:none}
+}
 /* Equipo real */
 .team{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
 .team figure{margin:0;position:relative;border-radius:24px;overflow:hidden;min-height:300px;background:linear-gradient(160deg,#2B4573,#13233F);box-shadow:var(--sh-2)}
@@ -299,14 +315,15 @@ section.dark{background:radial-gradient(800px 500px at 100% 0%,rgba(255,106,26,.
 <section class="hero grain">
   <div class="wrap">
     <div class="hero-copy">
-      <span class="kicker" style="color:var(--sun)">Consultoría de ventas · Sector logístico</span>
-      <h1>Más de 15 años llenando la agenda de <em>empresas de logística</em>.</h1>
-      <p class="lead">Generamos citas de venta para paqueterías, transportistas y operadores logísticos. Lo hicimos en CDMX por más de 15 años. Ahora llevamos nuestro sistema a todo México.</p>
+      <span class="kicker" style="color:var(--sun)">15+ años generando citas para logística</span>
+      <h1>Tu agenda llena de citas con empresas que <em>sí envían</em>.</h1>
+      <p class="lead">Buscamos, filtramos y te sentamos con quien decide los envíos en e‑commerce, distribuidoras y manufactura de tu ciudad. El mismo sistema que llenó agendas en CDMX por más de 15 años, ahora en todo México.</p>
       <span class="guarantee-pill"><svg width="22" height="22" aria-hidden="true"><use href="#i-check"/></svg>5 citas garantizadas al mes. Primer mes garantizado o te devolvemos tu dinero.</span>
       <div class="hero-ctas">
         <a class="btn btn-orange" href="#contacto">Quiero mis 5 citas</a>
         <a class="btn btn-line" href="#sistema">Ver cómo funciona</a>
       </div>
+      <ul class="trust"><li>Deducible de impuestos</li><li>Sin IMSS ni comisiones</li><li>Reponemos las citas no efectivas</li></ul>
     </div>
     <div class="hero-visual" aria-hidden="true">
       <div class="photo" style="--img:url('img/hero-almacen.jpg')">
@@ -356,10 +373,10 @@ section.dark{background:radial-gradient(800px 500px at 100% 0%,rgba(255,106,26,.
 
 <section class="stats" aria-label="Resultados">
   <div class="wrap">
-    <div class="stat"><b>15+</b><span>años generando citas</span></div>
-    <div class="stat"><b><span class="ph">[X]</span></b><span>citas generadas</span></div>
-    <div class="stat"><b><span class="ph">[X]%</span></b><span>asistencia a las citas</span></div>
-    <div class="stat"><b>5</b><span>citas garantizadas al mes</span></div>
+    <div class="stat"><b>15+</b><span>años generando citas en logística</span></div>
+    <div class="stat"><b>5</b><span>citas garantizadas cada mes</span></div>
+    <div class="stat"><b>100%</b><span>de tu dinero de vuelta si el primer mes no cumplimos</span></div>
+    <div class="stat"><b>$8,000</b><span>al mes, deducible. Sin nómina.</span></div>
   </div>
 </section>
 
@@ -382,9 +399,9 @@ section.dark{background:radial-gradient(800px 500px at 100% 0%,rgba(255,106,26,.
         <h3>Envíos internacionales</h3><p>Agentes de carga, importación y exportación.</p></div>
     </div>
     <div class="pain">
-      <div><svg aria-hidden="true"><use href="#i-x"/></svg>Tu equipo opera, pero nadie prospecta.</div>
-      <div><svg aria-hidden="true"><use href="#i-x"/></svg>Contrataste vendedores y no llenaron la agenda.</div>
-      <div><svg aria-hidden="true"><use href="#i-x"/></svg>Tienes capacidad libre en rutas, unidades o bodega.</div>
+      <div><svg aria-hidden="true"><use href="#i-x"/></svg>Tu equipo opera todo el día y nadie tiene tiempo de prospectar.</div>
+      <div><svg aria-hidden="true"><use href="#i-x"/></svg>Contrataste vendedores, te costaron meses y la agenda siguió vacía.</div>
+      <div><svg aria-hidden="true"><use href="#i-x"/></svg>Tienes rutas, unidades o bodega con capacidad que no estás cobrando.</div>
     </div>
   </div>
 </section>
@@ -530,7 +547,7 @@ section.dark{background:radial-gradient(800px 500px at 100% 0%,rgba(255,106,26,.
 <section class="band dark" id="contacto">
   <div class="wrap split">
     <div class="sec-head"><span class="kicker" style="color:var(--sun)">Diagnóstico gratis</span><h2>En 20 minutos te decimos cuántas citas podemos generar en tu zona.</h2>
-      <p class="lead">Te contactamos en menos de 24 horas hábiles.</p>
+      <p class="lead">Sin costo y sin compromiso. Te contactamos en menos de 24 horas hábiles con una lista de empresas de tu zona que podrían enviar contigo.</p>
       <p class="wa">WhatsApp: <span class="ph">[número por definir]</span></p></div>
     <form class="lead-form" id="lead-form" novalidate>
       <label>Nombre<input id="f-name" name="name" required autocomplete="name"></label>
@@ -545,7 +562,15 @@ section.dark{background:radial-gradient(800px 500px at 100% 0%,rgba(255,106,26,.
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Nexus · Consultoría de ventas para logística. Nombre y logo provisionales.</span><span>Prototipo · el formulario aún no envía datos</span></div></footer>
+<footer><div class="wrap">
+  <span>© 2026 Nexus · Consultoría de ventas especializada en logística</span>
+  <nav aria-label="Pie"><a href="#a-quien">A quién ayudamos</a><a href="#garantia">Garantía</a><a href="#planes">Planes</a><a href="#contacto">Diagnóstico gratis</a></nav>
+</div></footer>
+<a class="wa-float" href="#contacto" aria-label="Hablar con un asesor">
+  <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5l-.3-.2z"/></svg>
+  <span>¿Hablamos?</span>
+</a>
+<div class="m-cta"><a class="btn btn-orange" href="#contacto">Quiero mis 5 citas</a></div>
 
 <script>
 (function(){
@@ -563,15 +588,19 @@ section.dark{background:radial-gradient(800px 500px at 100% 0%,rgba(255,106,26,.
   cities.forEach(c=>{const [x,y]=P(c[1],c[2]);const mx=(hx+x)/2,my=(hy+y)/2-Math.hypot(x-hx,y-hy)*.22;
     svg.appendChild(el("path",{d:`M${hx},${hy} Q${mx},${my} ${x},${y}`,fill:"none",stroke:"var(--orange)","stroke-width":1.5,"stroke-opacity":.45,"stroke-dasharray":"5 5","data-city":c[0]}))});
   cities.forEach(c=>{const [x,y]=P(c[1],c[2]);svg.appendChild(el("circle",{cx:x,cy:y,r:5.5,fill:"var(--ink)"}));
-    const t=el("text",{x:x+8,y:y+4,"font-size":11,"font-family":"JetBrains Mono, monospace",fill:"var(--muted)"});t.textContent=c[0];svg.appendChild(t)});
+    svg.lastChild.setAttribute("data-dot",c[0])});
+  const tag=el("g",{}),tagBg=el("rect",{rx:8,height:24,fill:"var(--ink)"}),tagT=el("text",{"font-size":12,"font-weight":600,"font-family":"JetBrains Mono, monospace",fill:"var(--bg)"});
+  tag.append(tagBg,tagT);
   svg.appendChild(el("circle",{cx:hx,cy:hy,r:18,fill:"var(--orange)","fill-opacity":.2}));
   svg.appendChild(el("circle",{cx:hx,cy:hy,r:9,fill:"var(--orange)"}));
-  const ht=el("text",{x:hx-14,y:hy+32,"font-size":12,"font-weight":600,"font-family":"JetBrains Mono, monospace",fill:"var(--ink)"});ht.textContent="CDMX · 15+ años";svg.appendChild(ht);
+  const ht=el("text",{x:hx-14,y:hy+32,"font-size":12,"font-weight":600,"font-family":"JetBrains Mono, monospace",fill:"var(--ink)"});ht.textContent="CDMX · 15+ años";svg.appendChild(ht);svg.appendChild(tag);
 
   const info={"Monterrey":"Corredor industrial del norte: manufactura, autopartes y comercio con EUA.","Guadalajara":"E-commerce, alimentos y electrónica con alto volumen de envíos.","Querétaro":"Parques industriales y centros de distribución del Bajío.","León":"Calzado, cuero y distribución hacia todo el Bajío.","Puebla":"Automotriz, textil y paso hacia el sureste.","Tijuana":"Maquiladoras y logística transfronteriza.","Mérida":"Centro logístico de la península."};
   const btns=document.getElementById("city-btns"),box=document.getElementById("city-info"),sel=document.getElementById("f-city");
   function pick(n){btns.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.city===n?"true":"false"));
     svg.querySelectorAll("path[data-city]").forEach(p=>{const on=p.dataset.city===n;p.setAttribute("stroke-opacity",on?1:.35);p.setAttribute("stroke-width",on?3:1.5);p.setAttribute("stroke-dasharray",on?"0":"5 5")});
+    const cc=cities.find(c=>c[0]===n);if(cc){const [x,y]=P(cc[1],cc[2]);tagT.textContent=n;const w=n.length*7.4+16;const tx=Math.min(x+10,650-w);tagBg.setAttribute("x",tx);tagBg.setAttribute("y",y-30);tagBg.setAttribute("width",w);tagT.setAttribute("x",tx+8);tagT.setAttribute("y",y-14);
+      svg.querySelectorAll("circle[data-dot]").forEach(d=>{const on=d.dataset.dot===n;d.setAttribute("r",on?8:5);d.setAttribute("fill",on?"var(--orange)":"var(--ink)")})}
     box.innerHTML=`<strong>${n}</strong><br>${info[n]||"Plaza disponible. Armamos tu lista de prospectos con empresas que envían en tu zona."}<br><a href="#contacto">Pedir diagnóstico para ${n} →</a>`}
   const feat=["Monterrey","Guadalajara","Querétaro","León","Puebla","Tijuana","Mérida"];
   [...feat,...cities.map(c=>c[0]).filter(n=>!feat.includes(n))].forEach(n=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.dataset.city=n;b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>pick(n));btns.appendChild(b);
