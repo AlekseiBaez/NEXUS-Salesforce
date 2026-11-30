@@ -125,8 +125,7 @@ textarea{width:100%;min-height:80px;resize:vertical}
 
 <div id="app"></div>
 <div id="toast" role="status" hidden></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js"></script>
+
 
 <script>
 {
@@ -167,29 +166,27 @@ function seed(){
  citas.push({id:'p1',clienteId:'c1',fecha:'',hora:'',prospecto:'Lácteos San Juan',contacto:'Rosa Díaz',puesto:'Compras',telefono:'',ciudad:'Irapuato',modalidad:'',estado:'',etapa:'prospecto',valor:18000,proximo:'Pedir a Nexus que agende cita',fechaSeg:addD(3),notas:'Referido por un cliente actual.',ejecutivo:'',origen:'cliente',hist:[{f:addD(-1),t:'Prospecto agregado por el cliente'}]});
  return {clientes,citas};
 }
-const CFG=window.NEXUS_CONFIG||{};
-const LIVE=!!(CFG.url&&CFG.key&&window.supabase);
-const sb=LIVE?window.supabase.createClient(CFG.url,CFG.key):null;
+// LIVE: el sitio corre en Vercel con la API /api/portal y la base Neon. Si no hay API (GitHub Pages o archivo local), modo demostración.
+let LIVE=false;
 const KEY='nexus-portal-demo-v1';
 let db={clientes:[],citas:[]};
-if(!LIVE){try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!db||!db.clientes)db=seed();}
+const loadDemo=()=>{try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!db||!db.clientes)db=seed();};
 const save=()=>{if(LIVE)return;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
-const nz=x=>x===''||x==null?null:x;
-const toCli=r=>({id:r.id,empresa:r.empresa,contacto:r.contacto||'',puesto:r.puesto||'',email:r.email||'',whatsapp:r.whatsapp||'',ciudad:r.ciudad||'',modalidad:r.modalidad||'',inicio:r.inicio||'',estado:r.estado||'Activo'});
-const toCita=(r,h)=>({id:r.id,clienteId:r.cliente_id,fecha:r.fecha||'',hora:(r.hora||'').slice(0,5),prospecto:r.prospecto,contacto:r.contacto||'',puesto:r.puesto||'',telefono:r.telefono||'',ciudad:r.ciudad||'',modalidad:r.modalidad||'',estado:r.estado||'',etapa:r.etapa,valor:+r.valor||0,proximo:r.proximo||'',fechaSeg:r.fecha_seg||'',notas:r.notas||'',ejecutivo:r.ejecutivo||'',origen:r.origen,hist:h.filter(x=>x.cita_id===r.id).map(x=>({f:x.fecha,t:x.texto}))});
-async function load(){
- const [c,a,h]=await Promise.all([sb.from('clientes').select('*').order('empresa'),sb.from('citas').select('*'),sb.from('historial').select('cita_id,fecha,texto').order('id')]);
- const err=c.error||a.error||h.error;if(err)throw err;
- db={clientes:c.data.map(toCli),citas:a.data.map(r=>toCita(r,h.data))};
+async function api(a,body){
+ const r=await fetch('/api/portal?a='+a,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),credentials:'same-origin'}:{credentials:'same-origin'});
+ let j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok){const e=new Error((j&&j.error)||('Error '+r.status));e.status=r.status;throw e}
+ return j;
 }
-const citaRow=a=>({fecha:nz(a.fecha),hora:nz(a.hora),prospecto:a.prospecto,contacto:a.contacto,puesto:a.puesto,telefono:a.telefono,ciudad:a.ciudad,modalidad:nz(a.modalidad),estado:nz(a.estado),ejecutivo:a.ejecutivo,etapa:a.etapa,valor:+a.valor||0,proximo:a.proximo,fecha_seg:nz(a.fechaSeg),notas:a.notas});
+const toCli=r=>({id:r.id,empresa:r.empresa,contacto:r.contacto||'',puesto:r.puesto||'',email:r.email||'',whatsapp:r.whatsapp||'',ciudad:r.ciudad||'',modalidad:r.modalidad||'',inicio:r.inicio||'',estado:r.estado||'Activo'});
+const toCita=(r,h)=>({id:r.id,clienteId:r.cliente_id,fecha:r.fecha||'',hora:r.hora||'',prospecto:r.prospecto,contacto:r.contacto||'',puesto:r.puesto||'',telefono:r.telefono||'',ciudad:r.ciudad||'',modalidad:r.modalidad||'',estado:r.estado||'',etapa:r.etapa,valor:+r.valor||0,proximo:r.proximo||'',fechaSeg:r.fecha_seg||'',notas:r.notas||'',ejecutivo:r.ejecutivo||'',origen:r.origen,hist:h.filter(x=>x.cita_id===r.id).map(x=>({f:x.fecha,t:x.texto}))});
+async function load(){const d=await api('data');db={clientes:d.clientes.map(toCli),citas:d.citas.map(r=>toCita(r,d.historial))};}
 let pend=[];
-async function flushHist(){if(!LIVE||!pend.length)return;const rows=pend;pend=[];const {error}=await sb.from('historial').insert(rows);if(error)throw error}
 let tt;function toast(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,4000)}
-function fail(e){console.error(e);toast('No se pudo guardar: '+(e&&e.message||e))}
+function fail(e){console.error(e);if(e&&e.status===401&&S.user){S.user=null;S.msg=e.message}toast('No se pudo guardar: '+(e&&e.message||e))}
 const genPass=()=>'Nx-'+Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
 
-let S={user:null,tab:'resumen',fCli:'',fEst:'',open:null,newCita:false,newProsp:false,newCli:false,chPass:false,created:null,msg:'',loading:LIVE};
+let S={user:null,tab:'resumen',fCli:'',fEst:'',open:null,newCita:false,newProsp:false,newCli:false,chPass:false,created:null,msg:'',loading:true,needsSetup:false};
 const app=document.getElementById('app');
 const cli=id=>db.clientes.find(c=>c.id===id);
 const citasDe=id=>db.citas.filter(c=>c.clienteId===id);
@@ -213,10 +210,9 @@ function loginView(){
  if(LIVE)return `<div class="login"><form class="box" id="loginF"><div class="logo"><i>N</i>Nexus <small>Portal de citas</small></div>
  <div><h1 style="font-size:28px">Entrar</h1><p class="sub" style="margin:6px 0 0">Usa el correo y la contraseña que te dio Nexus.</p></div>
  <div class="f"><label for="lE">Correo</label><input id="lE" type="email" autocomplete="email" required></div>
- <div class="f"><label for="lP">Contraseña</label><input id="lP" type="password" autocomplete="current-password" required></div>
+ <div class="f"><label for="lP">Contraseña</label><input id="lP" type="password" autocomplete="current-password" minlength="8" required></div>
  ${S.msg?`<p class="msg">${esc(S.msg)}</p>`:''}
- <button class="btn main" data-a="login" style="justify-content:center">Entrar</button>
- <button class="btn link" data-a="signup">Primera vez del administrador: crear mi contraseña</button></form></div>`;
+ ${S.needsSetup?'<p class="msg">Todavía no hay administrador. Escribe tu correo y una contraseña nueva y da clic en Crear administrador.</p><button class="btn main" data-a="signup" style="justify-content:center">Crear administrador</button>':'<button class="btn main" data-a="login" style="justify-content:center">Entrar</button>'}</form></div>`;
  return `<div class="login"><div class="box"><div class="logo"><i>N</i>Nexus <small>Portal de citas</small></div>
  <div><h1 style="font-size:28px">Entrar</h1><p class="sub" style="margin:6px 0 0">En la versión final cada usuario entra con su correo y un enlace de acceso. Aquí eliges una cuenta de ejemplo.</p></div>
  <div class="opt"><button class="acct" data-login="master"><span><b>Equipo Nexus</b><small>Portal interno: todos los clientes y citas</small></span><span class="tag">Master</span></button>
@@ -314,7 +310,7 @@ async function act(k){
 }
 async function act2(k){
  pend=[];
- if(k==='logout'){if(LIVE)await sb.auth.signOut();S={...S,user:null,open:null,msg:''};}
+ if(k==='logout'){if(LIVE)await api('logout',{});S={...S,user:null,open:null,msg:''};}
  else if(k==='reset'){if(!LIVE){db=seed();save();S.open=null;}}
  else if(k==='close'){S.open=null;S.newCita=S.newProsp=S.newCli=S.chPass=false;S.created=null;}
  else if(k==='newcita')S.newCita=true;
@@ -322,57 +318,48 @@ async function act2(k){
  else if(k==='newcli')S.newCli=true;
  else if(k==='pass')S.chPass=true;
  else if(k==='copycred'){try{await navigator.clipboard.writeText(document.querySelector('.cred').textContent);toast('Mensaje copiado')}catch(e){toast('Selecciona el texto y cópialo')}}
- else if(k==='savepass'){const p=v('np1');if(p.length<8){toast('Usa al menos 8 caracteres');return}const {error}=await sb.auth.updateUser({password:p});if(error)throw error;S.chPass=false;toast('Contraseña actualizada');}
- else if(k==='login'){S.msg='';const {error}=await sb.auth.signInWithPassword({email:v('lE').trim(),password:v('lP')});if(error){S.msg='Correo o contraseña incorrectos.';return}await boot(true);}
- else if(k==='signup'){const email=v('lE').trim(),password=v('lP');if(!email||password.length<8){S.msg='Escribe tu correo y una contraseña de al menos 8 caracteres.';return}
-  const {data,error}=await sb.auth.signUp({email,password});if(error){S.msg=error.message;return}
-  if(!data.session){S.msg='Te enviamos un correo para confirmar. Ábrelo y luego entra aquí.';return}await boot(true);}
+ else if(k==='savepass'){const p=v('np1');if(p.length<8){toast('Usa al menos 8 caracteres');return}await api('password',{password:p});S.chPass=false;toast('Contraseña actualizada');}
+ else if(k==='login'||k==='signup'){S.msg='';const email=v('lE').trim(),password=v('lP');
+  if(!email||password.length<8){S.msg='Escribe tu correo y una contraseña de al menos 8 caracteres.';return}
+  try{const r=await api(k==='signup'?'setup':'login',{email,password});await enter(r.user)}catch(e){S.msg=e.message;if(e.status===403)S.needsSetup=false}}
  else if(k==='savecli'){if(!v('ne')||!v('nm')){toast('Empresa y correo son obligatorios');return}
-  const row={empresa:v('ne'),contacto:v('nc'),email:v('nm').trim().toLowerCase(),whatsapp:v('nw'),ciudad:v('nci'),modalidad:v('nmo'),inicio:iso(today),estado:'Activo'};
-  if(LIVE){
-   const {data:c,error}=await sb.from('clientes').insert(row).select().single();if(error)throw error;
-   const r2=await sb.from('accesos').insert({email:row.email,rol:'cliente',cliente_id:c.id});if(r2.error)throw r2.error;
-   const pass=genPass();
-   const tmp=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'nexus-tmp'}});
-   const r3=await tmp.auth.signUp({email:row.email,password:pass});
-   const existed=r3.error&&/registered|exists/i.test(r3.error.message);
-   if(r3.error&&!existed)throw r3.error;
-   S.created={nombre:row.contacto.split(' ')[0]||row.empresa,email:row.email,pass:existed?'':pass};
-   await load();
-  }else{db.clientes.push({id:'c'+uid(),puesto:'',...row});save();}
+  const row={empresa:v('ne'),contacto:v('nc'),email:v('nm').trim().toLowerCase(),whatsapp:v('nw'),ciudad:v('nci'),modalidad:v('nmo')};
+  if(LIVE){const r=await api('cliente',row);S.created={nombre:row.contacto.split(' ')[0]||row.empresa,email:r.email,pass:r.pass};await load();}
+  else{db.clientes.push({id:'c'+uid(),puesto:'',inicio:iso(today),estado:'Activo',...row});save();}
   S.newCli=false;}
  else if(k==='savecita'||k==='saveprosp'){if(!v('xp')){toast('Escribe la empresa del prospecto');return}const m=k==='savecita';
   const a={id:uid(),clienteId:m?v('xc'):S.user.clienteId,fecha:m?v('xf'):'',hora:m?v('xh'):'',prospecto:v('xp'),contacto:v('xn'),puesto:v('xu'),telefono:v('xt'),ciudad:v('xci'),modalidad:m?v('xm'):'',estado:m?'Agendada':'',etapa:m?'agendada':'prospecto',valor:0,proximo:'',fechaSeg:'',notas:v('xo'),ejecutivo:m?v('xe'):'',origen:m?'nexus':'cliente',hist:[]};
-  if(LIVE){const {data,error}=await sb.from('citas').insert({...citaRow(a),cliente_id:a.clienteId,origen:a.origen}).select().single();if(error)throw error;a.id=data.id;}
   log(a,m?'Cita agendada por Nexus':'Prospecto agregado por el cliente');
-  if(LIVE){await flushHist();await load()}else{db.citas.push(a);save();}
+  if(LIVE){await api('cita',{cliente_id:a.clienteId,fecha:a.fecha,hora:a.hora,prospecto:a.prospecto,contacto:a.contacto,puesto:a.puesto,telefono:a.telefono,ciudad:a.ciudad,modalidad:a.modalidad,estado:a.estado,ejecutivo:a.ejecutivo,notas:a.notas,hist:pend.map(x=>x.texto)});await load()}
+  else{db.citas.push(a);save();}
   S.newCita=S.newProsp=false;}
- else if(k==='savecard'){const a=db.citas.find(x=>x.id===S.open);
-  if(document.getElementById('eEs')){const ne=v('eEs');if(ne!==a.estado)log(a,'Estado: '+ne);a.estado=ne;if(v('eFe')!==a.fecha)log(a,'Cita movida al '+fmt(v('eFe')));a.fecha=v('eFe');a.hora=v('eHo');a.modalidad=v('eMo');}
+ else if(k==='savecard'){const a=db.citas.find(x=>x.id===S.open);const f={};
+  if(document.getElementById('eEs')){const ne=v('eEs');if(ne!==a.estado)log(a,'Estado: '+ne);a.estado=ne;if(v('eFe')!==a.fecha)log(a,'Cita movida al '+fmt(v('eFe')));a.fecha=v('eFe');a.hora=v('eHo');a.modalidad=v('eMo');Object.assign(f,{estado:a.estado,fecha:a.fecha,hora:a.hora,modalidad:a.modalidad});}
   const et=v('eEt');if(et!==a.etapa)log(a,'Etapa: '+ETAPAS.find(e=>e.k===et).t);a.etapa=et;
   a.valor=+v('eVa')||0;a.proximo=v('ePr');a.fechaSeg=v('eFs');if(v('eNo')!==a.notas&&v('eNo'))log(a,'Notas actualizadas');a.notas=v('eNo');
-  if(LIVE){const {error}=await sb.from('citas').update(citaRow(a)).eq('id',a.id);if(error)throw error;await flushHist();await load();}else save();
+  Object.assign(f,{etapa:a.etapa,valor:a.valor,proximo:a.proximo,fecha_seg:a.fechaSeg,notas:a.notas});
+  if(LIVE){await api('editar',{id:a.id,fields:f,hist:pend.map(x=>x.texto)});await load();}else save();
   S.open=null;}
 }
 async function moveCard(id,etapa){
  const a=db.citas.find(x=>x.id===id);if(!a||a.etapa===etapa)return;pend=[];
  a.etapa=etapa;log(a,'Etapa: '+ETAPAS.find(x=>x.k===etapa).t);render();
  if(!LIVE){save();return}
- try{const {error}=await sb.from('citas').update({etapa}).eq('id',id);if(error)throw error;await flushHist();}catch(e){fail(e);await load().catch(()=>{});render()}
+ try{await api('editar',{id,fields:{etapa},hist:pend.map(x=>x.texto)})}catch(e){fail(e);await load().catch(()=>{});render()}
 }
-async function boot(inAct){
- try{
-  const {data:{session}}=await sb.auth.getSession();
-  if(!session){S.user=null;return}
-  let {data:acc,error}=await sb.rpc('mi_acceso');if(error)throw error;
-  if(!acc){const r=await sb.rpc('reclamar_master');if(r.error)throw r.error;if(r.data)acc={rol:'master'};}
-  if(!acc){await sb.auth.signOut();S.user=null;S.msg='Tu correo todavía no tiene acceso. Pide a Nexus que te dé de alta.';return}
-  await load();
-  const email=session.user.email;
-  S.user=acc.rol==='master'?{rol:'master',nombre:email}:{rol:'cliente',clienteId:acc.cliente_id,nombre:(cli(acc.cliente_id)||{}).contacto||email};
-  S.tab='resumen';S.msg='';
- }catch(e){S.user=null;S.msg='No se pudo conectar: '+(e.message||e);}
- finally{S.loading=false;if(!inAct)render();}
+async function enter(u){
+ await load();
+ S.user=u.rol==='master'?{rol:'master',nombre:u.nombre}:{rol:'cliente',clienteId:u.cliente_id,nombre:u.nombre};
+ S.tab='resumen';S.msg='';S.needsSetup=false;
+}
+async function boot(){
+ try{const me=await api('me');LIVE=true;S.needsSetup=me.needsSetup;if(me.user)await enter(me.user);}
+ catch(e){
+  if(e.status===503){LIVE=true;S.msg='Falta conectar la base de datos Neon en Vercel.';}
+  else if(LIVE||e.status===500){LIVE=true;S.msg='No se pudo conectar: '+e.message;}
+  else{LIVE=false;loadDemo();}
+ }
+ S.loading=false;render();
 }
 app.addEventListener('click',e=>{
  const t=e.target.closest('[data-a],[data-tab],[data-login],[data-ver],[data-open]');if(!t)return;
@@ -394,6 +381,6 @@ app.addEventListener('dragstart',e=>{const c=e.target.closest('[data-card]');if(
 app.addEventListener('dragend',e=>{const c=e.target.closest('[data-card]');if(c)c.classList.remove('drag');document.querySelectorAll('.col.over').forEach(x=>x.classList.remove('over'))});
 app.addEventListener('dragover',e=>{const col=e.target.closest('[data-col]');if(!col||!dragId)return;e.preventDefault();document.querySelectorAll('.col.over').forEach(x=>x!==col&&x.classList.remove('over'));col.classList.add('over')});
 app.addEventListener('drop',e=>{const col=e.target.closest('[data-col]');if(!col||!dragId)return;e.preventDefault();const id=dragId;dragId=null;moveCard(id,col.dataset.col)});
-if(LIVE){sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&S.user){S.user=null;render()}});boot()}else render();
+boot();
 }
 </script>

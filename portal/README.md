@@ -7,14 +7,17 @@
 
 ## Cómo funciona
 
-- La página se publica con GitHub Pages en `/portal/`.
-- Login y base de datos: Supabase (`supabase/schema.sql`). Las reglas de la base hacen que cada cliente solo vea lo suyo.
-- `config.js` lleva la URL y la llave pública del proyecto de Supabase. Si está vacío, la página funciona en modo demostración con datos de ejemplo.
-- El primer usuario que entra (con "Primera vez del administrador") queda como master. Después, cada cliente se da de alta desde el portal interno y recibe una contraseña temporal.
+Mismo stack que BIZ2BIZ:
 
-## Configurar Supabase (una sola vez)
+- **Hosting:** Vercel sirve todo el sitio (la web pública y `/portal/`).
+- **API:** `api/portal.js` (Vercel Function). El login está programado aquí mismo: contraseñas con scrypt y sesión en una cookie firmada.
+- **Base de datos:** Neon (PostgreSQL), conectada con la integración de Vercel (`DATABASE_URL`). Las tablas se crean solas la primera vez.
+- **Separación por cliente:** la API solo entrega y deja editar las citas del cliente que inició sesión. El cliente solo cambia los campos de seguimiento.
+- Sin API (GitHub Pages o abriendo el archivo) la página funciona en modo demostración.
 
-1. Crear el proyecto en supabase.com.
-2. SQL Editor: pegar `supabase/schema.sql` y correrlo.
-3. Authentication > Sign In / Providers > Email: apagar "Confirm email".
-4. Copiar la Project URL y la llave pública (anon o publishable) a `config.js`.
+## Primer uso
+
+1. El primer usuario crea la cuenta de administrador desde la pantalla de entrada.
+2. El administrador da de alta a cada cliente con su correo. El portal genera una contraseña temporal y un mensaje para enviarlo por WhatsApp.
+
+Opcional: la variable `SESSION_SECRET` en Vercel fija el secreto de las sesiones. Si no existe, se deriva de `DATABASE_URL`.
